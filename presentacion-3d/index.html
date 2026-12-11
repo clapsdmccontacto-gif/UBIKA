@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>UBIKA en 3D</title>
-<meta name="claude:search" content="Presentación interactiva de UBIKA, un software de gestión de bodega: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos naranjos sobre el modelo abren la descripción y la pantalla real de cada módulo, y se puede girar la bodega. Termina con los módulos, una propuesta de planes y preguntas frecuentes. Parecida a una landing page de producto con recorrido 3D guiado.">
+<meta name="claude:search" content="Presentación interactiva de UBIKA, un software de gestión de bodega: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos naranjos sobre el modelo abren la descripción y la pantalla real de cada módulo, y se puede girar la bodega. Termina con los módulos, tres planes con precio mensual y preguntas frecuentes. Parecida a una landing page de producto con recorrido 3D guiado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
@@ -159,8 +159,11 @@ img{max-width:100%}
 .plan .badge{align-self:flex-start;font-size:13px;font-weight:700;color:#1a0d02;background:var(--org);padding:3px 10px;border-radius:999px;margin-bottom:12px}
 .plan h3{font-size:30px}
 .plan>p{color:var(--mute);margin:8px 0 0;min-height:3.2em}
-.price{font:850 26px Archivo,sans-serif;font-stretch:112%;margin:18px 0 4px;color:#fff}
-.price small{display:block;font:500 14px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.price{font:900 44px/1 Archivo,sans-serif;font-stretch:112%;letter-spacing:-.02em;margin:20px 0 4px;color:#fff}
+.price span{font:600 15px Inter,sans-serif;letter-spacing:0;color:var(--mute);margin-left:6px;white-space:nowrap;display:inline-block}
+.plan.hot .price{color:var(--org2)}
+.plan>p.price{min-height:0}
+.price small{display:block;font:600 14.5px Inter,sans-serif;letter-spacing:0;color:#dfe6ef;margin-top:10px}
 .plan ul{list-style:none;margin:18px 0 0;padding:18px 0 0;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:10px}
 .plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px}
 .plan li::before{content:'';width:20px;height:20px;margin-top:2px;border-radius:6px;background:rgba(255,116,23,.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff9a52' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
@@ -307,9 +310,9 @@ footer .logo{width:28px}
 
 <section class="sec pad" id="planes" aria-labelledby="plT">
   <div class="wrap">
-    <div class="head"><h2 id="plT">Elige cómo empezar.</h2><p>Tres planes con los módulos que ya están en la app. Todos funcionan sin internet y se pueden ampliar después sin perder lo cargado.</p></div>
+    <div class="head"><h2 id="plT">Elige cómo empezar.</h2><p>Precio mensual por bodega, en pesos chilenos. Todos funcionan sin internet, se sincronizan en la nube y se pueden subir de plan sin perder lo cargado.</p></div>
     <div class="plans" id="plans"></div>
-    <p class="plnote">Propuesta de planes armada con los módulos actuales; los precios y límites se completan antes de publicar.</p>
+    <p class="plnote">Pago anual: pagas 10 meses y usas 12. Valores netos, más IVA.</p>
   </div>
 </section>
 
@@ -322,6 +325,7 @@ footer .logo{width:28px}
       <details><summary>¿Sirve para mi tipo de bodega?</summary><p>Sí. Se configura con tus medidas, tus racks, estanterías o góndolas, y tus productos. Sirve para distribuidoras, ferreterías, repuestos, alimentos o la trastienda de un local.</p></details>
       <details><summary>¿Las facturas y boletas tienen validez tributaria?</summary><p>Son documentos internos de UBIKA. Para validez ante el SII se emiten como DTE en un facturador certificado.</p></details>
       <details><summary>¿Cómo cargo mis productos y ubicaciones?</summary><p>Desde una planilla CSV o uno por uno en el maestro de productos. Las ubicaciones también se importan, y todo se respalda y exporta en CSV o JSON.</p></details>
+      <details><summary>¿Puedo cambiar de plan?</summary><p>Sí. Puedes subir o bajar de plan cuando quieras y tus productos, ubicaciones y movimientos se mantienen. Si pasas a Empresa, cada bodega extra cuesta $49.990 + IVA al mes.</p></details>
       <details><summary>¿Quién ve qué?</summary><p>Cada usuario tiene un rol: Administrador, Supervisor, Operario o Vendedor. Cada uno entra directo a lo suyo y solo ve lo que le corresponde.</p></details>
     </div>
   </div>
@@ -423,11 +427,11 @@ const GROUPS = [
 ];
 $('#groups').innerHTML = GROUPS.map(([h, li]) => `<div><h3>${h}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
 const PLANS = [
-  { n: 'Bodega', d: 'Para ordenar una bodega y saber dónde está cada cosa.', li: ['Resumen de bodega', 'Maestro de productos', 'Recepción con guía de entrada', 'Ubicar con código de posición', 'Picking guiado y despacho', 'Conteo cíclico', 'Etiquetas LPN', 'Funciona sin internet'] },
-  { n: 'Operación', hot: 1, d: 'Para vender en el mesón y despachar desde la misma app.', li: ['Todo lo de Bodega, y además:', 'Ventas y caja con clientes', 'Pedidos desde cada venta', 'Factura, boleta y guías internas', 'Layout y mapa de calor', 'Abastecimiento y órdenes de compra', 'Pallets con su contenido', 'Usuarios por rol'] },
-  { n: 'Empresa', d: 'Para varias bodegas, sucursales y equipos conectados.', li: ['Todo lo de Operación, y además:', 'Diseño 3D de la nave y sus racks', 'Varias bodegas y sucursales', 'Modo nube entre equipos', 'Alertas y tablero para TV', 'Importar productos y ubicaciones', 'Respaldo y exportación CSV o JSON'] }
+  { n: 'Bodega', pr: '$39.990', lim: '1 bodega · hasta 3 usuarios', d: 'Para ordenar la bodega y saber dónde está cada cosa.', li: ['Diseño 3D de la nave y sus racks', 'Maestro de productos y stock por ubicación', 'Recepción con guía de entrada', 'Ubicar con código de posición', 'Picking guiado por recorrido', 'Despacho con guía', 'Conteo cíclico con ajustes', 'Etiquetas LPN', 'Sin internet y sincronizada en la nube'] },
+  { n: 'Operación', hot: 1, pr: '$89.990', lim: '1 bodega · hasta 10 usuarios', d: 'Para vender en el mesón y despachar desde la misma app.', li: ['Todo lo de Bodega, y además:', 'Ventas y caja con clientes', 'Pedidos desde cada venta', 'Factura, boleta y guías internas', 'Layout y mapa de calor con ABC', 'Abastecimiento y órdenes de compra', 'Pallets con su contenido', 'Usuarios por rol', 'Tablero de pedidos para TV'] },
+  { n: 'Empresa', pr: '$179.990', lim: 'Hasta 3 bodegas · usuarios sin límite', d: 'Para varias bodegas o sucursales que trabajan conectadas.', li: ['Todo lo de Operación, y además:', 'Varias bodegas y sucursales', 'Abastecimiento por sucursal', 'Alertas de stock', 'Importar productos y ubicaciones', 'Respaldo y exportación CSV o JSON', 'Bodega adicional: $49.990 + IVA al mes'] }
 ];
-$('#plans').innerHTML = PLANS.map(p => `<article class="plan${p.hot ? ' hot' : ''}"><span class="badge"${p.hot ? '' : ' style="visibility:hidden" aria-hidden="true"'}>Recomendado</span><h3>${p.n}</h3><p>${p.d}</p><p class="price">Precio por definir<small>Mensual, por bodega</small></p><ul>${p.li.map(x => `<li${/y además/.test(x) ? ' class="all"' : ''}>${x}</li>`).join('')}</ul></article>`).join('');
+$('#plans').innerHTML = PLANS.map(p => `<article class="plan${p.hot ? ' hot' : ''}"><span class="badge"${p.hot ? '' : ' style="visibility:hidden" aria-hidden="true"'}>Recomendado</span><h3>${p.n}</h3><p>${p.d}</p><p class="price">${p.pr}<span> + IVA al mes</span><small>${p.lim}</small></p><ul>${p.li.map(x => `<li${/y además/.test(x) ? ' class="all"' : ''}>${x}</li>`).join('')}</ul></article>`).join('');
 
 /* ---------- pasos, riel y fichas ---------- */
 const steps = $$('.step'), N = steps.length;
