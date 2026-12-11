@@ -3914,6 +3914,311 @@ table.ubi-tx td.ubi-code small{display:block;margin-top:0;font-size:12.5px;line-
 #view-layout .lyh-abcsum>span{display:inline-flex;align-items:center;gap:6px}
 #view-layout .lyh-legsub,#view-layout .lyh-legempty{margin:-4px 0 10px;font-size:12px;color:var(--muted)}
 @media (max-width:680px){.w3-tools .btn>span{display:none}.w3-tools .btn{padding:6px 9px}}
+/* ===== css/ubika-v2.css ===== */
+/* ===================== UBIKA 2.0: lienzo gris, tarjetas blancas y navegación en píldoras =====================
+   Lienzo gris muy claro, tarjetas blancas muy redondeadas sin bordes, botón principal negro en píldora,
+   dock de íconos a la izquierda y las áreas arriba. Cuatro paletas (UBIKA, Laguna, Violeta, Berry) y
+   modo oscuro. Los colores de estado (verde, ámbar, rojo) no cambian con la paleta. */
+:root{
+  --shell:#f4f4f4;--card:#ffffff;--soft:#f3f3f3;--soft2:#ebebeb;--soft3:#e1e1e1;
+  --c1:#ff7417;--c2:#ffb43d;--c3:#2db57b;--c4:#7d58cb;
+  --bg:var(--shell);--bg2:#efefef;--panel:var(--card);--panel2:#f7f7f7;--panel3:#f3f3f3;--line:#ececec;--line-strong:#e1e1e1;
+  --ink:#141414;--txt:#232323;--txt-dim:#3b3b3b;--muted:#6e6e73;
+  --brand:var(--c1);--brand-ink:color-mix(in srgb,var(--c1) 80%,#000);--brand-soft:color-mix(in srgb,var(--c1) 11%,#fff);--brand-soft2:color-mix(in srgb,var(--c1) 20%,#fff);
+  --brand-ring:color-mix(in srgb,var(--c1) 24%,transparent);--brand-grad:linear-gradient(140deg,color-mix(in srgb,var(--c1) 72%,#fff),var(--c1));--shadow-brand:none;
+  --r-lg:24px;--r-md:16px;--r-sm:12px;
+  --shadow-sm:none;--shadow-md:none;--shadow-lg:0 24px 60px -18px rgba(20,20,20,.24),0 4px 14px -6px rgba(20,20,20,.08);
+  --btn:#141414;--on-btn:#ffffff;
+}
+html[data-palette=laguna]{--c1:#0f9d8c;--c2:#35c495;--c3:#2db57b;--c4:#8b5cf6}
+html[data-palette=violeta]{--c1:#6d4cf2;--c2:#8d5cf6;--c3:#2db57b;--c4:#ffb43d}
+html[data-palette=berry]{--c1:#d63a7b;--c2:#ff5f8a;--c3:#2db57b;--c4:#a073ff}
+html.dark{
+  --shell:#0f0f11;--card:#18181b;--soft:#222226;--soft2:#2a2a2f;--soft3:#34343a;
+  --bg:#0f0f11;--bg2:#141417;--panel:#18181b;--panel2:#1e1e22;--panel3:#222226;--line:#26262b;--line-strong:#303036;
+  --ink:#f4f4f5;--txt:#e4e4e7;--txt-dim:#d0d0d5;--muted:#a1a1aa;
+  --brand-ink:color-mix(in srgb,var(--c1) 62%,#fff);--brand-soft:color-mix(in srgb,var(--c1) 17%,#18181b);--brand-soft2:color-mix(in srgb,var(--c1) 26%,#18181b);
+  --btn:#f4f4f5;--on-btn:#141414;--shadow-lg:0 28px 70px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.05);
+}
+body{background:var(--bg);color:var(--txt);letter-spacing:-.005em}
+:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+
+/* ---------- marco: dock a la izquierda, barra de áreas arriba ---------- */
+.app,.app.sidebar-collapsed{grid-template-columns:72px minmax(0,1fr);gap:0 20px;padding:14px 22px 0 16px;max-width:1720px;margin:0 auto}
+.side{background:transparent;color:var(--ink);padding:0;top:14px;height:calc(100vh - 28px);gap:12px;align-items:center;box-shadow:none}
+@supports(height:100dvh){.side{height:calc(100dvh - 28px)}}
+.side .brand{padding:0;width:62px;height:62px;border-radius:50%;background:var(--card);justify-content:center;flex:none;margin:0}
+.side .brandmark .logo{height:34px;width:auto}
+.brandtxt,.collapseBtn,.sidefoot{display:none!important}
+.side .nav{background:var(--card);border-radius:36px;padding:8px;gap:3px;width:62px;flex:0 1 auto;margin:0;align-content:start}
+.side .nav button{width:46px;height:46px;min-height:46px;padding:0;border-radius:50%;justify-content:center;color:var(--muted);background:transparent;box-shadow:none;gap:0}
+.side .nav .ico{width:auto;height:auto;background:transparent!important;color:inherit!important;border-radius:0}
+.side .nav .ico svg{width:20px;height:20px}
+.side .nav .txt,.side .nav .gtxt{display:none}
+.side .nav button:hover{background:var(--soft);color:var(--ink)}
+.side .nav button.active{background:var(--btn);color:var(--on-btn);box-shadow:none}
+.side .nav .navsep{display:block;height:1px;background:var(--line);margin:5px 9px}
+.side .nav .nbadge{position:absolute;top:1px;right:1px;margin:0;min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:10.5px;line-height:18px;background:var(--c1)!important;color:#fff!important;border:2px solid var(--card)}
+.dockfoot{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:36px;padding:8px;width:62px;margin-top:auto;flex:none}
+.dockfoot button{width:46px;height:46px;border-radius:50%;border:0;background:transparent;color:var(--muted);display:grid;place-items:center}
+.dockfoot button:hover{background:var(--soft);color:var(--ink)}
+.dockfoot button.on{background:var(--soft2);color:var(--ink)}
+.dockfoot svg{width:20px;height:20px}
+.palDots{display:grid;grid-template-columns:9px 9px;gap:3px}
+.palDots i{width:9px;height:9px;border-radius:50%}
+.navTip{position:fixed;z-index:300;pointer-events:none;background:var(--btn);color:var(--on-btn);padding:6px 10px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translate(-4px,-50%);transition:opacity .12s,transform .12s}
+.navTip.on{opacity:1;transform:translate(0,-50%)}
+.palPop{position:fixed;z-index:310;background:var(--card);border-radius:20px;padding:10px;box-shadow:var(--shadow-lg);display:grid;gap:4px;min-width:190px}
+.palPop button{display:flex;align-items:center;gap:10px;border:0;background:transparent;border-radius:12px;padding:8px 10px;font-weight:600;color:var(--ink);text-align:left}
+.palPop button:hover,.palPop button.on{background:var(--soft)}
+.palPop i{width:22px;height:22px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}
+
+.main{min-width:0}
+.top,.top.titled{position:sticky;top:14px;z-index:15;margin:0 0 4px;padding:0;background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;gap:10px;min-height:62px;border-radius:0}
+.top h1,.top.titled h1{display:none}
+.topLogo{display:none}
+.pillnav{order:-4;display:flex;gap:2px;background:var(--card);border-radius:999px;padding:7px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:0 1 auto}
+.pillnav::-webkit-scrollbar{display:none}
+.pillnav button{flex:none;border:0;background:transparent;border-radius:999px;padding:0 17px;height:46px;font-size:15px;font-weight:500;color:var(--txt-dim);white-space:nowrap}
+.pillnav button:hover{background:var(--soft);color:var(--ink)}
+.pillnav button.on{background:var(--btn);color:var(--on-btn)}
+.globalSearch,.top.titled .globalSearch{order:0;flex:0 1 300px;min-width:170px}
+.globalSearch input,.top.titled .globalSearch input{background:var(--card);border:0;border-radius:999px;min-height:62px;padding-left:48px}
+.globalSearch input:focus{background:var(--card);box-shadow:0 0 0 3px var(--brand-ring)}
+.globalSearch .ic,.top.titled .globalSearch .ic{top:22px;left:20px}
+.globalSearch kbd,.top.titled .globalSearch kbd{display:inline-block;top:19px;right:16px;background:var(--soft);border:0}
+.top .grow{order:-1}
+.status-pill,.top.titled .status-pill{background:var(--card);border:0;border-radius:999px;min-height:62px;padding:0 18px;font-weight:600}
+.iconbtn,.top.titled .iconbtn{width:62px;height:62px;border-radius:50%;border:0;background:var(--card);color:var(--ink)}
+.iconbtn:hover{background:var(--soft2)}
+.badge-dot{top:17px;right:19px;background:var(--c1);border-color:var(--card)}
+#dataBtn,.top.titled #dataBtn{min-height:62px;border-radius:999px;background:var(--card);padding:0 20px;font-size:14.5px}
+.clockPill,#themeTop{display:none!important}
+.userPill{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:999px;padding:7px 16px 7px 7px;min-height:62px;cursor:pointer;flex:none}
+.userPill:hover{background:var(--soft2)}
+.userPill .up-t{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.userPill b{font-size:14.5px;font-weight:600;color:var(--ink);white-space:nowrap}
+.userPill small{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.avatarDot,.top.titled .avatarDot{width:48px;height:48px;border:0;background:var(--c1);color:#fff;font-size:15px}
+.content{padding:6px 0 40px;max-width:none;margin:0}
+.subnav{display:none}
+
+/* ---------- encabezados de página: saludo grande, sin ilustraciones ---------- */
+.phead{min-height:0;margin:14px 0 22px;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.phead-ic,.phead-art,.dsp-banner,.ly-info-ic{display:none!important}
+.ptitle{font-size:clamp(30px,3.4vw,46px);font-weight:600;letter-spacing:-.035em;line-height:1.06;color:var(--ink)}
+.psub{font-size:15px;color:var(--muted);margin-top:8px;line-height:1.55}
+.psub b{color:var(--ink);font-weight:600}
+.hero h2{font-weight:600;letter-spacing:-.03em}
+
+/* ---------- tarjetas, tablas, botones y campos ---------- */
+.card{background:var(--card);border:0;border-radius:var(--r-lg);box-shadow:none}
+.kpi{background:var(--card);border:0;border-radius:22px;box-shadow:none}
+.kpi:hover{transform:none;box-shadow:none}
+.kpi .label{text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--txt-dim)}
+.kpi .value{font-weight:650;letter-spacing:-.03em}
+.tablewrap{border:0;border-radius:18px;background:var(--panel2)}
+.tablewrap table{background:var(--card)}
+th{background:var(--panel2);color:var(--txt-dim);text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+th,td{border-bottom:1px solid var(--line)}
+tbody tr:hover{background:var(--panel2)}
+.btn{border:0;background:var(--soft);color:var(--ink);border-radius:999px;font-weight:600;box-shadow:none}
+.btn:hover{background:var(--soft2);border-color:transparent}
+.btn.primary,.btn.dark{background:var(--btn);color:var(--on-btn);box-shadow:none}
+.btn.primary:hover,.btn.dark:hover{background:var(--btn);filter:none;opacity:.88}
+.btn.ok{background:var(--c3);color:#fff;box-shadow:none}
+.btn.outline{background:var(--brand-soft);color:var(--brand-ink)}
+.btn.outline:hover{background:var(--brand-soft2)}
+.btn.danger{background:var(--bad-soft);color:var(--bad-ink)}
+.btn.danger.solid{background:var(--red);color:#fff}
+.btn.ghost{background:transparent}
+.btn.small{border-radius:999px}
+.btn.xl{border-radius:22px}
+.btn:not(.primary):not(.ok):not(.dark):not(.solid) .ripple{background:var(--soft3)}
+.cbtn{border:0;background:var(--soft);border-radius:999px}
+.cbtn:hover{background:var(--soft2)}
+.field input,.field select,.field textarea,select.sel,input.inp{background:var(--panel2);border:1px solid transparent;border-radius:14px}
+.field input:focus,.field select:focus,.field textarea:focus,select.sel:focus,input.inp:focus{border-color:var(--c1);background:var(--card);box-shadow:0 0 0 3px var(--brand-ring)}
+.field label{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600;color:var(--txt-dim)}
+.seg{background:var(--soft);border:0;border-radius:999px;padding:5px}
+.seg button{border-radius:999px;border:0;font-weight:600}
+.seg button.on,html.dark .seg button.on{background:var(--card);border-color:transparent;box-shadow:0 1px 3px rgba(0,0,0,.08);color:var(--ink)}
+html.dark .seg button.on{background:var(--soft3)}
+.tabs{border-bottom:0;gap:6px;flex-wrap:nowrap;padding-bottom:2px}
+.tabs button{border-radius:999px;border-bottom:0;margin:0;padding:9px 16px;background:var(--card);color:var(--txt-dim);min-height:42px}
+.tabs button.on{background:var(--btn);color:var(--on-btn)}
+.tabs button.on .ic{color:inherit}
+.st,.pill{border-radius:999px}
+.modalbox{border:0;border-radius:28px}
+.ifield{border-radius:999px}
+.loginCard{border:0;border-radius:28px}
+.toast{border-radius:18px}
+.illu.box{border:0;background:var(--panel2);border-radius:20px}
+.chd-ic{background:var(--soft)!important;color:var(--ink)!important;border-radius:50%!important}
+.tile-ic{border-radius:50%}
+
+/* ---------- tablet ---------- */
+@media (max-width:1180px){.userPill .up-t,#dataBtn{display:none}.userPill{padding-right:7px}.globalSearch{flex-basis:200px}}
+@media (max-width:1050px){.app,.app.sidebar-collapsed{grid-template-columns:72px minmax(0,1fr)}.side .brand,.side .nav button{justify-content:center}.globalSearch,#syncPill{display:none}.searchBtn{display:grid}}
+/* ---------- teléfono: barra inferior por áreas y pestañas del área arriba ---------- */
+@media (max-width:680px){
+  .app,.app.sidebar-collapsed{display:block;padding:0}
+  .side{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));top:auto;height:auto;padding:0;z-index:40;flex-direction:row;box-shadow:none}
+  .side .brand,.dockfoot{display:none!important}
+  .side .nav{display:flex;flex-direction:row;width:100%;border-radius:999px;padding:6px;gap:2px;overflow-x:auto;box-shadow:var(--shadow-lg)}
+  .side .nav button{display:none;flex:1 0 58px;width:auto;height:54px;border-radius:999px;flex-direction:column;gap:2px;font-size:10.5px}
+  .side .nav button.lead{display:flex}
+  .side .nav button.lead.grpOn{background:var(--btn);color:var(--on-btn)}
+  .side .nav .gtxt{display:block!important;font-weight:600;font-size:10.5px}
+  .side .nav .navsep{display:none}
+  .side .nav .nbadge{display:none!important}
+  .top,.top.titled{margin:8px 10px 4px;top:8px;min-height:52px;gap:6px}
+  .topLogo{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--card)}
+  .topLogo .logo{height:30px}
+  .pillnav{display:none}
+  .iconbtn,.top.titled .iconbtn{width:48px;height:48px}
+  .userPill{min-height:52px;padding:2px}.userPill .up-t{display:none}
+  .avatarDot,.top.titled .avatarDot{width:44px;height:44px}
+  .status-pill{display:none}
+  .subnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:4px 10px 6px;padding:5px;background:var(--card);border-radius:999px}
+  .subnav:empty{display:none}
+  .subnav button{flex:1 0 auto;border:0;background:transparent;border-radius:999px;height:40px;padding:0 14px;font-weight:600;font-size:14px;color:var(--txt-dim);white-space:nowrap}
+  .subnav button.on{background:var(--btn);color:var(--on-btn)}
+  .content{padding:4px 12px calc(100px + env(safe-area-inset-bottom))}
+  .ptitle{font-size:28px}
+  .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+}
+/* ---------- Inicio ---------- */
+.ini-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:14px 0 22px}
+.ini-hd .ptitle{margin:0}
+.ini-period{width:auto}
+.ini-period button{min-height:42px;padding:0 16px;font-size:14px}
+.ini-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1.05fr);gap:18px;align-items:stretch}
+.ini-grid h3{margin:0;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.ini-sh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ini-p{margin:4px 0 0;color:var(--muted);font-size:13.5px}
+.ini-unit{font-size:13px;color:var(--muted);background:var(--soft);padding:5px 12px;border-radius:999px}
+.ini-big{font-size:clamp(32px,3vw,42px);font-weight:600;letter-spacing:-.035em;color:var(--ink);margin-top:14px;font-variant-numeric:tabular-nums}
+.ini-cmp{display:flex;align-items:center;gap:8px;margin-top:6px;color:var(--muted);font-size:13.5px}
+.ini-chip{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--soft);color:var(--txt-dim)}
+.ini-chip .ic{width:13px;height:13px;stroke-width:2.6}
+.ini-chip.up{background:var(--ok-soft);color:var(--ok-ink)}
+.ini-chip.down{background:var(--bad-soft);color:var(--bad-ink)}
+.ini-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.ini-acts .btn{min-height:52px;font-size:15px}
+.ini-zones{margin-top:16px;background:var(--panel2);border-radius:20px;padding:12px}
+.ini-zt{display:flex;gap:8px;align-items:baseline;font-size:13.5px;padding:0 4px 10px}
+.ini-zt b{color:var(--ink);font-weight:600}.ini-zt span{color:var(--muted)}
+.ini-zrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.ini-zone{background:var(--card);border-radius:16px;padding:11px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.ini-zh{display:flex;align-items:center;gap:6px;font-size:13px}.ini-zh .ic{width:15px;height:15px;color:var(--muted)}
+.ini-zv{font-size:18px;font-weight:650;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums}
+.ini-zone small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ini-zs{font-size:12px;font-weight:600;margin-top:4px}
+.ini-zs.ok{color:var(--ok-ink)}.ini-zs.warn{color:var(--warn-ink)}.ini-zs.bad{color:var(--bad-ink)}.ini-zs.info{color:var(--info-ink)}
+.ini-tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+.ini-tile{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:10px;min-height:168px;padding:16px;border-radius:20px;background:var(--panel2);color:var(--ink);transition:transform .2s cubic-bezier(.34,1.56,.64,1),background .15s}
+.ini-tile:hover{transform:translateY(-2px);background:var(--soft2)}
+.ini-tile:focus-visible{outline:2px solid var(--c1);outline-offset:2px}
+.ini-th{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;font-size:14px;font-weight:500;color:var(--txt-dim)}
+.ini-th i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--tc,var(--c2)) 18%,transparent);color:color-mix(in srgb,var(--tc,var(--c2)) 80%,#000)}
+html.dark .ini-th i{color:var(--tc,var(--c2))}
+.ini-th i .ic{width:16px;height:16px}
+.ini-tile>b{font-size:clamp(26px,2.4vw,32px);font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.ini-tf{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.ini-tile.t2{--tc:var(--c2)}.ini-tile.t3{--tc:var(--c3)}.ini-tile.t4{--tc:var(--c4)}
+.ini-tile.hero{background:linear-gradient(150deg,color-mix(in srgb,var(--c1) 70%,#fff) 0%,var(--c1) 55%,color-mix(in srgb,var(--c1) 82%,#000) 100%);color:#fff}
+.ini-tile.hero:hover{background:linear-gradient(150deg,color-mix(in srgb,var(--c1) 64%,#fff) 0%,var(--c1) 55%,color-mix(in srgb,var(--c1) 78%,#000) 100%)}
+.ini-tile.hero .ini-th,.ini-tile.hero .ini-tf{color:rgba(255,255,255,.88)}
+.ini-tile.hero .ini-th i{background:rgba(255,255,255,.22);color:#fff}
+.ini-tile.hero .ini-chip{background:rgba(255,255,255,.22);color:#fff}
+.ini-chartbox{margin-top:14px;background:var(--panel2);border-radius:20px;padding:14px}
+.ini-ch{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:13.5px}
+.ini-ch b{font-weight:600;color:var(--ink)}
+.ini-lg{display:flex;align-items:center;gap:6px;color:var(--txt-dim)}
+.ini-lg i{width:10px;height:10px;border-radius:3px;margin-left:6px}
+.hatch{background:repeating-linear-gradient(135deg,var(--c1) 0 3px,color-mix(in srgb,var(--c1) 55%,#fff) 3px 6px)}
+html.dark .hatch{background:repeating-linear-gradient(135deg,var(--c1) 0 3px,color-mix(in srgb,var(--c1) 45%,#18181b) 3px 6px)}
+.solid{background:var(--btn)}
+.ini-chart{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;height:230px;margin-top:12px}
+.ini-y{display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;color:var(--muted);text-align:right;padding-bottom:22px;font-variant-numeric:tabular-nums}
+.ini-cols{display:flex;gap:6px;align-items:stretch}
+.ini-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.ini-col.fut{opacity:.35}
+.ini-bars{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:3px}
+.ini-bars i{width:min(18px,40%);border-radius:6px 6px 4px 4px;min-height:3px;transition:height .5s cubic-bezier(.22,.9,.28,1)}
+.ini-col span{font-size:11.5px;color:var(--muted);white-space:nowrap}
+.ini-col:hover .ini-bars i{filter:brightness(1.1)}
+.ini-colA{display:flex;flex-direction:column;gap:18px;min-width:0}
+.ini-stack{display:flex;gap:3px;height:14px;border-radius:999px;overflow:hidden;margin-top:16px}
+.ini-stack i{min-width:6px;border-radius:999px}
+.ini-legend{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.ini-legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;align-items:center;gap:8px;font-size:13.5px;color:var(--txt-dim)}
+.ini-legend i{width:10px;height:10px;border-radius:50%}
+.ini-legend b{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.ini-alist{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.ini-alist li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;font-size:13px}
+.ini-alist li>span{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--warn-soft);color:var(--warn-ink)}
+.ini-alist li.bad>span{background:var(--bad-soft);color:var(--bad-ink)}
+.ini-alist .ic{width:16px;height:16px}
+.ini-alist b{display:block;color:var(--ink);font-weight:600}
+.ini-alist small{color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ini-ok{display:flex;gap:8px;align-items:center;color:var(--ok-ink);margin:12px 0 0;font-size:14px}
+.ini-act{grid-column:span 2;min-width:0}
+.ini-acthd{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ini-tools{display:flex;gap:8px;flex-wrap:wrap}
+.ini-search,.ini-filter{display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:999px;border:1px solid var(--line-strong);background:var(--card)}
+.ini-search .ic,.ini-filter .ic{width:17px;height:17px;color:var(--muted)}
+.ini-search input,.ini-filter select{border:0;background:transparent;outline:none;font-size:14px;color:var(--ink);min-width:0}
+.ini-search input{width:220px}
+.ini-search:focus-within,.ini-filter:focus-within{border-color:var(--c1);box-shadow:0 0 0 3px var(--brand-ring)}
+.ini-table td{padding:11px 14px}
+.ini-sub{display:block;color:var(--muted);font-size:12px;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ini-type{display:inline-flex;align-items:center;gap:7px;font-weight:600;font-size:13.5px}
+.ini-type .ic{width:28px;height:28px;padding:6px;border-radius:50%;background:color-mix(in srgb,var(--tc,#888) 16%,transparent);color:color-mix(in srgb,var(--tc,#888) 82%,#000)}
+html.dark .ini-type .ic{color:var(--tc,#aaa)}
+.ini-type.c1{--tc:var(--c1)}.ini-type.c2{--tc:var(--c2)}.ini-type.c3{--tc:var(--c3)}.ini-type.c4{--tc:var(--c4)}.ini-type.mut{--tc:#8c8c8c}
+.ini-route{font-size:13px;white-space:nowrap}.ini-route .ic{width:13px;height:13px;color:var(--muted);vertical-align:-2px}
+.ini-who{color:var(--txt-dim);white-space:nowrap}
+.ini-empty{text-align:center;color:var(--muted);padding:28px}
+@media (max-width:1280px){.ini-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ini-flow{grid-column:span 2}.ini-act{grid-column:span 2}}
+@media (max-width:760px){.ini-grid{grid-template-columns:minmax(0,1fr)}.ini-flow,.ini-act{grid-column:auto}.ini-search input{width:140px}.ini-period{width:100%}.ini-period button{flex:1}}
+@media (max-width:420px){.ini-tiles{grid-template-columns:1fr 1fr;padding:10px;gap:8px}.ini-tile{min-height:140px;padding:12px}}
+/* ---------- ajustes: barra superior con fondo al desplazarse y áreas que siempre caben ---------- */
+.top,.top.titled{top:0;background:var(--bg);padding:14px 0 10px;margin-top:-14px}
+.ini-period button{white-space:nowrap}
+@media (max-width:1560px){#dataBtn,.top.titled #dataBtn{font-size:0;width:62px;padding:0;gap:0}#dataBtn svg{width:19px;height:19px}.status-pill span{display:none}.status-pill .ic.chev{display:none}.pillnav button{padding:0 13px;font-size:14.5px}.globalSearch{flex-basis:220px}}
+@media (max-width:1320px){.globalSearch{display:none}.searchBtn{display:grid}}
+@media (max-width:680px){.top,.top.titled{margin:0;padding:8px 10px 6px;top:0}.ini-zrow{gap:6px}.ini-zone{padding:9px}.ini-zv{font-size:16px}}
+@media (max-width:680px){
+  .side .nav .txt{display:none!important}
+  .side .nav{overflow:hidden}
+  .side .nav button{flex:1 1 0;min-width:0;padding:0 2px}
+  .side .nav .gtxt{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
+  .phead{align-items:stretch}
+  .phead-actions{width:100%;display:flex;flex-wrap:wrap;gap:8px}
+  .phead-actions>.btn,.phead-actions>button{flex:1 1 auto;min-width:0;justify-content:center}
+}
+.phead{display:flex!important;flex-wrap:wrap;align-items:flex-end;justify-content:space-between}
+.phead>.phead-txt{flex:1 1 360px;min-width:0}
+.phead>.phead-actions{display:flex!important;flex-wrap:wrap;width:auto;margin:0;align-items:center;justify-content:flex-end}
+@media (max-width:680px){.phead>.phead-txt{flex-basis:100%}.phead>.phead-actions{width:100%;justify-content:stretch}}
+.btn.primary,.phead-actions .btn.primary{color:var(--on-btn)!important}
+@media (max-width:680px){.phead-actions .tabs{max-width:100%;flex-wrap:wrap;width:100%}.phead-actions .tabs button{flex:1 1 auto}}
+@media (min-width:681px){
+  .side .nav{min-height:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;flex-wrap:nowrap}
+  .side .nav::-webkit-scrollbar{display:none}
+  .side .nav button{flex:none}
+}
+@media (min-width:681px) and (max-height:1000px){
+  .side{gap:8px}
+  .side .brand{width:54px;height:54px}.side .brandmark .logo{height:30px}
+  .side .nav,.dockfoot{width:54px;padding:6px;gap:2px}
+  .side .nav button,.dockfoot button{width:42px;height:42px;min-height:42px}
+  .side .nav .navsep{margin:3px 8px}
+  .side .nav button{width:42px;height:40px;min-height:40px;border-radius:20px}
+  .app,.app.sidebar-collapsed{grid-template-columns:64px minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -3943,6 +4248,7 @@ table.ubi-tx td.ubi-code small{display:block;margin-top:0;font-size:12.5px;line-
   <main class="main">
     <header class="top">
       <span class="topLogo" data-logo="icon" data-h="34"></span>
+      <nav class="pillnav" id="pillNav" aria-label="Áreas"></nav>
       <h1 id="viewTitle">Resumen</h1>
       <div class="globalSearch"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input id="globalSearch" placeholder="Buscar código, descripción o LPN..." autocomplete="off" aria-label="Buscar stock" aria-keyshortcuts="Control+K Meta+K"><kbd id="searchKbd">⌘ K</kbd></div>
       <div class="grow"></div>
@@ -3954,6 +4260,7 @@ table.ubi-tx td.ubi-code small{display:block;margin-top:0;font-size:12.5px;line-
       <button class="iconbtn" id="themeTop" type="button" title="Modo oscuro / claro" aria-label="Cambiar tema"></button>
       <button class="avatarDot" id="avatarBtn" type="button" title="Mi cuenta" aria-label="Mi cuenta"></button>
     </header>
+    <nav class="subnav" id="subNav" aria-label="Módulos del área"></nav>
     <div class="content" id="content"></div>
   </main>
 </div>
@@ -8796,7 +9103,7 @@ function emptyState(msg, icon = 'inbox') { return `<div class="empty">${ic(icon)
 /* ===================== Catálogos estándar: tipos de rack y plantillas por rubro =====================
    Todo lo que hace que UBIKA sirva para cualquier empresa vive aquí, como datos:
    - RACK_CATALOG: los modelos de rack más usados en bodegas chilenas. La letra es el prefijo del
-     código de ubicación (R01-S03-A2, D02-S01-A1…). «base» indica cómo se dibuja en 3D (R, E o C).
+     código de ubicación (R1-S3-A2, D2-S1-A1…). «base» indica cómo se dibuja en 3D (R, E o C).
    - RUBROS: plantillas por rubro con familias y racks sugeridos para partir rápido.
    Para agregar un tipo de rack: una entrada nueva con una letra libre. No usar P (piso), ni letras
    que ya existan. Las letras quedan en los códigos impresos: no cambiarlas una vez en uso. */
@@ -8870,8 +9177,8 @@ function rubroRacks(key, existing = []) {
   const used = new Set(existing.map(x => x.id)), out = [];
   r.racks.forEach(([type, name, sections, levels], i) => {
     const c = RACK_CATALOG[type] || RACK_CATALOG.R;
-    let n = 1; while (used.has(type + String(n).padStart(2, '0'))) n++;
-    const id = type + String(n).padStart(2, '0'); used.add(id);
+    let n = 1; while (used.has(type + String(n))) n++;
+    const id = type + String(n); used.add(id);
     out.push({ id, type, name, sections: sections || c.sections, levels: levels || c.levels, capacity: c.capacity, capUnit: c.capUnit, families: [], dock: existing.length + i + 1, active: true });
   });
   return out;
@@ -9073,8 +9380,8 @@ function initialState() {
 }
 
 /* ---- ubicaciones ----
-   Rack: letra del tipo + número + sección + altura (R01-S03-A2, E04-S02-A3, D02-S01-A1…; ver RACK_CATALOG)
-   Piso P-12 · Recepción REC · Despacho DES-01 · Fuera de ubicación FUERA
+   Rack: letra del tipo + número + sección + altura (R1-S3-A2, E4-S2-A3, D2-S1-A1…; ver RACK_CATALOG)
+   Piso P-12 · Recepción REC · Despacho DES-1 · Fuera de ubicación FUERA
    Se acepta también el formato antiguo R1-S1-A1. */
 function parseLoc(raw) {
   const x = norm(raw).replace(/\s+/g, '');
@@ -9083,11 +9390,11 @@ function parseLoc(raw) {
   if ((m = x.match(LOC_RACK_RE))) {
     const type = m[1], n = +m[2], s = +m[3], a = +m[4];
     if (!n || !s || !a) return null;
-    const rack = type + pad(n);
-    return { kind: 'rack', type, rack, n, s, a, code: `${rack}-S${pad(s)}-A${a}` };
+    const rack = type + n;
+    return { kind: 'rack', type, rack, n, s, a, code: `${rack}-S${s}-A${a}` };
   }
-  if ((m = x.match(/^P-?0*(\d{1,3})$/)) && +m[1]) return { kind: 'floor', n: +m[1], code: `P-${pad(+m[1])}` };
-  if ((m = x.match(/^DES-?0*(\d{1,2})$/)) && +m[1]) return { kind: 'des', n: +m[1], code: `DES-${pad(+m[1])}` };
+  if ((m = x.match(/^P-?0*(\d{1,3})$/)) && +m[1]) return { kind: 'floor', n: +m[1], code: `P-${+m[1]}` };
+  if ((m = x.match(/^DES-?0*(\d{1,2})$/)) && +m[1]) return { kind: 'des', n: +m[1], code: `DES-${+m[1]}` };
   if (/^(REC|RECEPCION)$/.test(x)) return { kind: 'rec', code: REC };
   if (/^FUERA($|\||DELAYOUT|DEUBICACION)/.test(x)) return { kind: 'out', code: OUT };
   return null;
@@ -9124,9 +9431,9 @@ function locLabel(code) {
 }
 function isStorage(code) { const p = parseLoc(code); return !!p && (p.kind === 'rack' || p.kind === 'floor'); }
 function isDes(code) { return /^DES-\d+$/.test(code || ''); }
-function rackPositions(r) { const a = []; for (let s = 1; s <= r.sections; s++) for (let l = 1; l <= r.levels; l++) a.push(`${r.id}-S${pad(s)}-A${l}`); return a; }
-function floorPositions(s) { const a = []; for (let i = 1; i <= (s.config.floorCount || 0); i++) a.push(`P-${pad(i)}`); return a; }
-function desZones(s) { const a = []; for (let i = 1; i <= (s.config.desCount || 0); i++) a.push(`DES-${pad(i)}`); return a; }
+function rackPositions(r) { const a = []; for (let s = 1; s <= r.sections; s++) for (let l = 1; l <= r.levels; l++) a.push(`${r.id}-S${s}-A${l}`); return a; }
+function floorPositions(s) { const a = []; for (let i = 1; i <= (s.config.floorCount || 0); i++) a.push(`P-${i}`); return a; }
+function desZones(s) { const a = []; for (let i = 1; i <= (s.config.desCount || 0); i++) a.push(`DES-${i}`); return a; }
 function storagePositions(s, includeInactive = false) {
   return [...(s.config.racks || []).filter(r => includeInactive || r.active !== false).flatMap(rackPositions), ...floorPositions(s)];
 }
@@ -9433,7 +9740,7 @@ function upgradeState(x) {
   s.transactions = (x.transactions || []).map(t => ({ ...t, id: String(t.id), from: t.from ? mapLoc(t.from) : null, to: t.to ? mapLoc(t.to) : null }));
   s.guides = (x.guides || []).map(g => ({ ...g, items: (g.items || []).map(i => ({ ...i, loc: mapLoc(i.loc) })) }));
   s.seq.guide = +x.seq || 0;
-  return s;
+  return typeof migrateCodes === 'function' ? migrateCodes(s) : s;
 }
 function fillState(x) {
   const base = initialState();
@@ -9442,7 +9749,7 @@ function fillState(x) {
   if (!Array.isArray(x.config.families) || !x.config.families.length) x.config.families = [...DEFAULT_FAMILIES];
   x.locations.REC ||= {};
   x.seq = Object.assign(base.seq, typeof x.seq === 'object' ? x.seq : {});
-  return x;
+  return typeof migrateCodes === 'function' ? migrateCodes(x) : x;
 }
 
 /* ===================== Abastecimiento: disponibilidad, compras y ventas perdidas =====================
@@ -9843,7 +10150,9 @@ const REDUCERS = {
 function applyEvent(s, ev) {
   const h = REDUCERS[ev.t];
   if (!h) return;
-  try { h(s, ev.d || {}, ev); } catch (e) { console.error('Evento no aplicado', ev.t, e); }
+  /* eventos antiguos con R01-S01-A1: se aplican con los códigos cortos (ver 34-codigos-cortos.js) */
+  const d = typeof normCodes === 'function' ? normCodes(ev.d || {}) : (ev.d || {});
+  try { h(s, d, ev); } catch (e) { console.error('Evento no aplicado', ev.t, e); }
 }
 function mkEvent(t, d) {
   return { id: uid(), t, d: d || {}, at: new Date().toISOString(), by: currentUser ? { u: currentUser.user, n: currentUser.name } : { u: 'sistema', n: 'Sistema' }, dev: DEVICE.id };
@@ -10039,22 +10348,6 @@ function buildViews() {
   const c = $('content'); c.innerHTML = '';
   for (const id of VIEW_ORDER) { const s = document.createElement('section'); s.className = 'view'; s.id = 'view-' + id; c.appendChild(s); }
 }
-function buildNav() {
-  const nav = $('nav'); nav.innerHTML = '';
-  const add = (id, label, icon, action) => {
-    const b = document.createElement('button');
-    b.type = 'button'; b.dataset.view = id;
-    b.innerHTML = `<span class="ico">${ic(icon)}</span><span class="txt">${esc(label)}</span>`;
-    b.onclick = action || (() => goto(id));
-    nav.appendChild(b);
-  };
-  for (const id of VIEW_ORDER) {
-    const v = VIEWS[id];
-    if (!v || !can(v.perm || id)) continue;
-    add(id, v.label, v.icon);
-    if (id === 'pedidos' && can('tablero')) add('tablero', 'Tablero', 'tv', () => openBoard());
-  }
-}
 function defaultView() {
   if (can('dashboard')) return 'dashboard';
   if (can('ventas') && !can('recepcion')) return 'ventas';
@@ -10069,7 +10362,7 @@ function goto(id, opts) {
   if (!el._mounted) { v.mount(el); el._mounted = true; }
   currentView = id;
   $$('.view').forEach(x => x.classList.toggle('active', x === el));
-  $$('#nav button').forEach(x => x.classList.toggle('active', x.dataset.view === id));
+  navSync(id);
   $('viewTitle').textContent = v.title || v.label;
   /* en las vistas sin encabezado propio el título va en la barra superior */
   $$('.top')[0].classList.toggle('titled', !!v.topTitle);
@@ -10091,6 +10384,7 @@ function refresh() {
 
 /* ---- barra superior ---- */
 function renderChrome() {
+  userPill(); dockSync();
   renderSyncPill();
   const unread = S.alerts.filter(a => !a.read).length;
   const bell = $('bellBtn');
@@ -10474,6 +10768,7 @@ async function fullMovements() {
   const cut = load(ARCHIVE_CUT_KEY, '') || '', byId = new Map();
   for (const t of await Archivo.all('mov')) if (t && (!cut || String(t.date) >= cut) && S.products[t.code]) byId.set(String(t.id), t);
   for (const t of S.transactions) byId.set(String(t.id), t);
+  for (const [k, t] of byId) if (t && (t.from || t.to)) byId.set(k, Object.assign({}, t, { from: t.from && normLocStr(t.from), to: t.to && normLocStr(t.to) }));
   return [...byId.values()].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 }
 async function fullDocs() {
@@ -10559,7 +10854,7 @@ async function exportWorkbook(opts = {}) {
    La primera hoja es la que se importa (Productos → «Importar Excel o CSV»; Stock → «Cargar ubicaciones»). */
 function downloadTemplate(kind) {
   const fam = S.config.families, ex = fam[0] || 'General';
-  const racks = (S.config.racks || []).filter(r => r.active !== false), loc1 = racks[0] ? `${racks[0].id}-S01-A1` : 'R01-S01-A1', loc2 = racks[1] ? `${racks[1].id}-S02-A1` : 'E01-S02-A3';
+  const racks = (S.config.racks || []).filter(r => r.active !== false), loc1 = racks[0] ? `${racks[0].id}-S01-A1` : 'R1-S1-A1', loc2 = racks[1] ? `${racks[1].id}-S02-A1` : 'E1-S2-A3';
   if (kind === 'productos') {
     download(fileName('plantilla_productos', 'xlsx'), xlsxBuild([
       { name: 'Productos', rows: [['Código', 'Descripción', 'Familia', 'Unidad', 'Código de barras', 'Unidades por pallet', '1 CJ', 'Rotación', 'Punto de reorden', 'Stock de seguridad', 'Días de reposición', 'Proveedor', 'Precio venta', 'Estado'],
@@ -10577,7 +10872,7 @@ function downloadTemplate(kind) {
       { name: 'Stock inicial', rows: [['Código', 'Ubicación', 'Cantidad', 'Unidad'], ['PRD-001', loc1, 96, 'UN'], ['PRD-001', loc2, 3, 'CJ']] },
       { name: 'Instrucciones', filter: false, rows: [['Campo', 'Qué poner'],
         ['Código', 'Código del producto (o su código de barras). Debe existir: cargue primero los productos.'],
-        ['Ubicación', 'Código de la posición: ' + (racks.length ? racks.slice(0, 4).map(r => `${r.id}-S01-A1`).join(', ') + '…' : 'cree los racks en Configuración') + ', piso P-01, recepción REC.'],
+        ['Ubicación', 'Código de la posición: ' + (racks.length ? racks.slice(0, 4).map(r => `${r.id}-S01-A1`).join(', ') + '…' : 'cree los racks en Configuración') + ', piso P-1, recepción REC.'],
         ['Cantidad', 'Cantidad física contada en esa ubicación.'], ['Unidad', 'Opcional. Si no es la unidad base, debe existir la conversión en el producto (ej. 1 CJ = 12).'],
         ['Cómo cargar', 'Productos → «Cargar ubicaciones» y elija este archivo. Puede sumar al stock o reemplazarlo. Queda registrado como ajuste en los movimientos.'],
         ['Consejo', 'Haga el conteo inicial por pasillo y cargue un archivo por pasillo: es más fácil revisar diferencias.']] }
@@ -10867,79 +11162,6 @@ function renderCaps() {
   }
   openModal('capsModal');
 }
-
-defView('dashboard', {
-  label: 'Resumen', title: 'Resumen de bodega', icon: 'grid', perm: 'dashboard',
-  mount(el) {
-    const sel = (id, icon, label, opts, val) => `<label class="dsh-sel">${ic(icon)}<select id="${id}" aria-label="${label}">${opts.map(([v, t]) => `<option value="${v}" ${String(v) === String(val) ? 'selected' : ''}>${t}</option>`).join('')}</select>${ic('chevD', 'ic dsh-chev')}</label>`;
-    const actions = sel('kpiDays', 'calendar', 'Período de los indicadores', [[1, 'Hoy'], [7, 'Últimos 7 días'], [30, 'Últimos 30 días']], DSH.days)
-      + `<button class="btn" id="kpiExport" type="button">${ic('download')}Exportar CSV</button><button class="btn" id="editCaps" type="button">${ic('sliders')}Capacidades</button>`;
-    el.innerHTML = pageHead({ icon: 'dshBars', plain: true, title: 'Resumen', sub: 'Indicadores de picking, exactitud de inventario, pallets fuera de ubicación y ocupación por rack.', actions })
-      + `<div class="kpis dsh-kpis" id="kpis"></div>
-      <div class="grid2 dsh-row dsh-row1">
-        <section class="card dsh-rack" aria-label="Ocupación por rack">${cardHead({ icon: 'dshStack', title: 'Ocupación por rack', right: cbtn('Ver todos', 'id="dshRackAll"') })}<div id="rackOcc"></div></section>
-        <section class="card dsh-alerts" aria-label="Alertas"><div class="chd"><span class="chd-ic">${ic('bell')}</span><div class="chd-txt"><h3>Alertas <span class="count brand" id="dshAlertN" hidden></span></h3></div><div class="chd-right">${cbtn('Ver todas', 'id="dshAllAlerts"')}</div></div><div id="alerts" class="dsh-abody"></div></section>
-      </div>
-      <div class="grid2 dsh-row dsh-row2">
-        <section class="card dsh-mov" aria-label="Movimientos de la semana"><div class="dsh-mhd"><span class="chd-ic">${ic('dshBars')}</span><h3>Movimientos de la semana</h3><p id="dshMovSub">Unidades recibidas y despachadas en los últimos 7 días.</p>${sel('dshMovMode', 'barChart', 'Medida del gráfico', [['u', 'Unidades'], ['m', 'Movimientos']], DSH.mode)}</div>
-          <div class="dsh-legend"><span><i class="r"></i>Recepción</span><span><i class="d"></i>Despacho</span></div><div id="weekChart" class="dsh-chart"></div></section>
-        <section class="card dsh-stock" aria-label="Resumen de stock">${cardHead({ icon: 'cube', title: 'Resumen de stock' })}<div id="dshStock" class="dsh-slist"></div></section>
-      </div>`;
-    $('kpiDays').onchange = e => { DSH.days = +e.target.value || 7; this.render(el); };
-    $('dshMovMode').onchange = e => { DSH.mode = e.target.value; renderWeekChart(); };
-    $('kpiExport').onclick = kpiCSV;
-    $('editCaps').onclick = renderCaps;
-    $('dshAllAlerts').onclick = dshAlertsModal;
-    $('dshRackAll').onclick = () => goto('layout');
-    el.addEventListener('click', e => { const b = e.target.closest('[data-goto]'); if (b && el.contains(b)) goto(b.dataset.goto); });
-    if (window.ResizeObserver) {
-      DSH.ro = new ResizeObserver(() => { const c = $('weekChart'); if (c && c.offsetParent && Math.abs(Math.round(c.clientWidth) - DSH.w) > 2) renderWeekChart(); });
-      DSH.ro.observe($('weekChart'));
-    }
-  },
-  render() {
-    const k = kpiData(+$('kpiDays').value || 7), per = DSH_PERIODS[k.days], sr = dshSeries(k), tm = dshTime(k.avgLine);
-    const lpnAct = Object.values(S.lpns).filter(l => l.status === 'activo');
-    const nProd = Object.keys(S.products).length;
-    $('kpis').innerHTML = [
-      dshKpi({ c: 'k-or', icon: 'clock', label: 'Tiempo por línea <br>de picking', value: tm.value, unit: tm.unit, tr: trend(k.avgLine, k.prev.avgLine, 'down'), sub: `${fmtN(k.lines)} líneas · ${per}`, chart: dshArea(sr.time, sr.B, 'Tiempo promedio por línea de picking, por tramo') }),
-      dshKpi({ c: 'k-gr', icon: 'checkCircle', label: 'Pedidos completos <br>hoy', value: fmtN(k.doneToday), tr: trend(k.doneToday, k.prev.doneToday, 'up'), sub: 'sin faltantes', link: dshLink('Ver pedidos', 'pedidos'), chart: dshBars(sr.done, sr.B, 'Pedidos completos sin faltantes por tramo', v => `${fmtN(v)} pedidos`) }),
-      dshKpi({ c: 'k-rd', icon: 'alertT', label: 'Pedidos con error <br>o faltante', value: fmtPct(k.errPct), tr: trend(k.errPct, k.prev.errPct, 'down'), sub: `${k.withErr} de ${k.finished} · ${per}`, chart: dshBars(sr.err, sr.B, 'Pedidos con error o faltante por tramo', v => `${fmtN(v)} pedidos`) }),
-      dshKpi({ c: 'k-bl', icon: 'cube', label: 'Exactitud de <br>inventario', value: fmtPct(k.accuracy), tr: trend(k.accuracy, k.prev.accuracy, 'up'), sub: k.countLines ? `${fmtN(k.countLines)} líneas contadas (90 días)` : 'sin conteos cerrados', link: dshLink('Conteos', 'conteo'), chart: dshBars(sr.acc, sr.B, 'Exactitud de los conteos aprobados por tramo', v => fmtPct(v), 1) }),
-      dshKpi({ c: 'k-pu', icon: 'pallet', label: 'Pallets fuera <br>de ubicación', value: fmtN(k.outLpn), tr: trend(k.outLpn, k.prev.outLpn, 'down'), sub: `${k.oldLpn} con más de 24 h · ${fmtN(k.looseOut)} un. sueltas`, link: dshLink('Ubicar', 'ubicacion'), chart: dshBars(sr.out, sr.B, 'Pallets fuera de ubicación al cierre de cada tramo', v => `${fmtN(v)} pallets`) }),
-      dshKpi({ c: 'k-gy', icon: 'cube', label: 'Stock total', value: fmtN(k.total), sub: `${fmtN(nProd)} productos · ${fmtN(lpnAct.length)} LPN activos`, chart: dshBars(sr.stock, sr.B, 'Stock total al cierre de cada tramo', v => `${fmtN(v)} unidades`) })
-    ].join('');
-
-    /* ocupación por rack: los primeros tres racks (activos primero); el detalle completo está en Layout */
-    const racks = [...k.racks].sort((a, b) => b.active - a.active).slice(0, 3);
-    $('rackOcc').innerHTML = racks.length ? `<div class="dsh-rtable"><table><colgroup><col class="c1"><col class="c2"><col><col class="c4"></colgroup>
-      <thead><tr><th>Rack</th><th class="dsh-tcol">Tipo</th><th>Posiciones ocupadas</th><th class="num">Capacidad usada</th></tr></thead><tbody>${racks.map((r, i) => {
-        const p = r.capPct == null ? r.pct : r.capPct, cls = p >= .9 ? 'bad' : p >= .75 ? 'warn' : 'good', pc = p > 0 && p < .01 ? '<1%' : Math.round(p * 100) + '%';
-        const type = DSH_RACK_TYPES[r.type] || rackTypeName(r.type);
-        return `<tr${r.name ? ` title="${esc(r.name)}"` : ''}><td class="dsh-rid"><b>${esc(r.id)}</b>${r.active ? '' : '<small>desactivado</small>'}<small class="dsh-rsub">${esc(type)}</small></td><td class="dsh-tcol dsh-rtype">${esc(type)}</td>
-          <td><div class="dsh-pos">${bar(r.pct * 100, ['o', 'b', 'g'][i % 3])}<span>${r.used} / ${r.positions}</span></div></td>
-          <td class="dsh-cap"><span class="dsh-pct ${cls}" title="${cls === 'bad' ? 'Ocupación crítica' : cls === 'warn' ? 'Ocupación alta' : 'Ocupación normal'}">${pc}</span></td></tr>`;
-      }).join('')}</tbody></table></div>`
-      : illu('rackMini', { title: 'Sin racks configurados', text: 'Agréguelos en Configuración para ver su ocupación.' });
-    $('dshRackAll').hidden = !can('layout');
-
-    /* alertas */
-    const alerts = dshAlerts(k), n = $('dshAlertN');
-    n.hidden = !alerts.length; n.textContent = alerts.length;
-    $('alerts').innerHTML = alerts.length ? dshAlertRows(alerts.slice(0, 3), alerts.length < 3 ? `<li class="dsh-alend">${ic('checkCircle')}No hay más alertas</li>` : '')
-      : `<div class="dsh-ok">${img('emptyAlertas', { h: 74 })}<h4>Sin alertas</h4><p>Todo funcionando correctamente.</p>
-        <svg class="dsh-wave" viewBox="0 0 416 46" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="dshWaveG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="w0"/><stop offset="1" class="w1"/></linearGradient></defs>
-        <path d="M0 9C40 1 84 2 128 13C178 26 236 35 300 27C350 21 388 9 416 4V46H0Z" fill="url(#dshWaveG)"/><path d="M70 46C130 33 206 28 268 35C306 39 334 43 352 46Z" class="w2"/></svg></div>`;
-
-    /* resumen de stock */
-    let pallets = 0;
-    for (const loc in S.locations) if (locTotal(S, loc) > EPS) pallets += occupancy(S, loc, 'pallets');
-    const loose = Math.max(0, round3(k.total - lpnAct.reduce((a, l) => a + (+l.qty || 0), 0)));
-    $('dshStock').innerHTML = [['cube', 'Productos', nProd, 'productos'], ['barcode', 'LPN activos', lpnAct.length, 'ubicacion'], ['dshPallet', 'Pallets', round3(pallets), 'layout'], ['cube', 'Unidades sueltas', loose, 'layout']]
-      .map(([icon, label, v, view]) => `<button class="dsh-srow" type="button" data-goto="${view}"><span class="dsh-sic">${ic(icon)}</span><span class="dsh-sl">${label}</span><b>${fmtN(v)}</b>${ic('chevR', 'ic dsh-schev')}</button>`).join('');
-    renderWeekChart();
-  }
-});
 
 /* ===== 11-recepcion.js ===== */
 /* ===================== Recepción por unidad o por bulto (LPN) =====================
@@ -11637,7 +11859,7 @@ defView('ubicacion', {
     el.innerHTML = `${pageHead({ icon: 'ubiPin', title: 'Ubicación en racks', sub: 'Primero escanee la ubicación y luego el LPN o el producto. Un LPN se mueve completo de una vez.<br class="ubi-br"> Aquí el stock no cambia: solo su ubicación.', art: 'ubicacionHero' })}
     <div class="ubi-grid">
       <div class="card ubi-flow flashable">
-        <div class="ubi-step on" id="putStep1"><span class="ubi-num">1</span><div class="ubi-step-txt"><b>Escanear ubicación</b><small>Ej.: R01-S03-A2, E04-S02-A3, C02-S01-A2, P-12</small></div>
+        <div class="ubi-step on" id="putStep1"><span class="ubi-num">1</span><div class="ubi-step-txt"><b>Escanear ubicación</b><small>Ej.: R1-S3-A2, E4-S2-A3, C2-S1-A2, P-12</small></div>
           <button class="ubi-qr" type="button" data-cam="putScan" title="Leer la etiqueta de la ubicación con la cámara" aria-label="Leer la etiqueta de la ubicación con la cámara">${ic('ubiQrScan')}</button></div>
         <div id="putRead" class="ubi-read wait"></div>
         <div class="ubi-chev" aria-hidden="true">${ic('chevD')}</div>
@@ -12404,7 +12626,7 @@ function pkPhoneTask(o, t) {
   const lp = parseLoc(t.loc) || {};
   const rem = round3(t.qty - (t.picked || 0));
   const all = o.tasks.length, idx = o.tasks.filter(x => x.status !== 'pendiente').length + 1;
-  const parts = lp.kind === 'rack' ? `${rackTypeName(lp.type)} ${lp.rack} · Sección ${pad(lp.s)} · Altura ${lp.a}${lp.a === 1 ? ' (piso)' : ''}` : locLabel(t.loc);
+  const parts = lp.kind === 'rack' ? `${rackTypeName(lp.type)} ${lp.rack} · Sección ${lp.s} · Altura ${lp.a}${lp.a === 1 ? ' (piso)' : ''}` : locLabel(t.loc);
   const lpnObj = pickLpn ? S.lpns[pickLpn] : (t.lpn ? S.lpns[t.lpn] : null);
   const lpnHint = t.lpn ? (t.whole ? `Tome el pallet <b>${esc(t.lpn)}</b> completo` : `Del pallet <b>${esc(t.lpn)}</b> tome ${fmtN(rem)} de ${fmtN(lpnObj ? lpnObj.qty : t.qty)} (parcial)`) : 'Unidades sueltas';
   const order = ['loc', 'prod', 'qty'], stepCls = s => (pickStep === s ? 'on' : (order.indexOf(pickStep) > order.indexOf(s) ? 'done' : ''));
@@ -12884,7 +13106,7 @@ function renderDirect(box) {
   box.innerHTML = `<div class="dsp-grid">
     <section class="card dsp-card flashable">
       ${dspHead('soft', 'up', 'Salida sin pedido', 'Retire desde una o varias ubicaciones; la guía se agrupa por ubicación.')}
-      <div class="field dsp-scan"><label for="shipLoc">Ubicación actual</label>${dspScanInput('shipLoc', 'Ej. R01-S03-A2')}</div>
+      <div class="field dsp-scan"><label for="shipLoc">Ubicación actual</label>${dspScanInput('shipLoc', 'Ej. R1-S3-A2')}</div>
       <div class="dsp-target ${shipTarget ? 'on' : ''}">${ic('pin')}${shipTarget ? `<span>Retirando desde <b class="mono">${esc(shipTarget)}</b></span>` : '<span>Sin ubicación seleccionada.</span>'}</div>
       <div class="dsp-sep"></div>
       <div class="dsp-fields wide1">
@@ -13375,11 +13597,11 @@ function lyCell(s, loc, short, hot, area, extra = '') {
 }
 function lyRackDrawing(s, r, hot = []) {
   const C = r.sections, L = r.levels, row = a => L - a + 2, bay = sec => 2 * sec + 1;
-  const loc = (sec, a) => `${r.id}-S${pad(sec)}-A${a}`, used = locs => locs.filter(l => locTotal(s, l) > EPS).length;
+  const loc = (sec, a) => `${r.id}-S${sec}-A${a}`, used = locs => locs.filter(l => locTotal(s, l) > EPS).length;
   let h = `<div class="ly-rack" style="--cols:${C};--rows:${L}">`;
   for (let sec = 1; sec <= C; sec++) {
     const u = used(Array.from({ length: L }, (_, i) => loc(sec, i + 1)));
-    h += `<div class="ly-colh" style="grid-area:1/${bay(sec)}"><b>S${pad(sec)}</b><span>${u}/${L}</span>${bar(u / L * 100, 'g')}</div>`;
+    h += `<div class="ly-colh" style="grid-area:1/${bay(sec)}"><b>S${sec}</b><span>${u}/${L}</span>${bar(u / L * 100, 'g')}</div>`;
   }
   for (let a = L; a >= 1; a--) {
     const u = used(Array.from({ length: C }, (_, i) => loc(i + 1, a)));
@@ -13387,7 +13609,7 @@ function lyRackDrawing(s, r, hot = []) {
   }
   for (let a = 2; a <= L; a++) h += `<i class="ly-beam" style="grid-area:${row(a)}/2/${row(a) + 1}/${2 * C + 3}"><i></i></i>`;
   for (let k = 0; k <= C; k++) { const g = `2/${2 * k + 2}/${L + 3}/${2 * k + 3}`; h += `<i class="ly-up back" style="grid-area:${g}"></i><i class="ly-up" style="grid-area:${g}"></i>`; }
-  for (let a = L; a >= 1; a--) for (let sec = 1; sec <= C; sec++) h += lyCell(s, loc(sec, a), `S${pad(sec)}-A${a}`, hot, `${row(a)}/${bay(sec)}`, a === 1 ? ' ly-a1' : '');
+  for (let a = L; a >= 1; a--) for (let sec = 1; sec <= C; sec++) h += lyCell(s, loc(sec, a), `S${sec}-A${a}`, hot, `${row(a)}/${bay(sec)}`, a === 1 ? ' ly-a1' : '');
   return h + '</div>';
 }
 function lyFloorDrawing(s, hot = []) {
@@ -13507,8 +13729,8 @@ function lyLegendCard(s, sel, k) {
   const floor = sel === '__floor', r = floor ? null : rackById(s, sel);
   const row = (st, n, cls) => `<li><i class="ly-sw s-${st}"></i><span class="ly-ln">${LY_ST[st].label}</span><span class="ly-lc">${fmtN(n)} ubicaci${n === 1 ? 'ón' : 'ones'}</span><b class="${cls}">${lyPct(n, k.total)}</b></li>`;
   let facts;
-  if (floor) facts = `<b>Piso demarcado</b><span>${fmtN(s.config.floorCount)} posiciones (P-01 – P-${pad(s.config.floorCount)})</span><span>${s.config.floorCapacity ? fmtN(s.config.floorCapacity) + ' ' + lyUnit(s.config.floorCapacity) + ' por posición' : 'Sin límite de capacidad'}</span>`;
-  else facts = `<b>${esc(LY_SHORT[r.type] || rackTypeName(r.type))}</b><span>${r.sections} secci${r.sections === 1 ? 'ón' : 'ones'} (S01 – S${pad(r.sections)})</span><span>${r.levels} altura${r.levels === 1 ? '' : 's'} (A1 – A${r.levels})</span><span>${r.capacity ? fmtN(r.capacity) + ' ' + esc(lyUnit(r.capacity, r.capUnit || 'pallets')) + ' por posición' : 'Sin límite de capacidad'}</span>`;
+  if (floor) facts = `<b>Piso demarcado</b><span>${fmtN(s.config.floorCount)} posiciones (P-1 – P-${s.config.floorCount})</span><span>${s.config.floorCapacity ? fmtN(s.config.floorCapacity) + ' ' + lyUnit(s.config.floorCapacity) + ' por posición' : 'Sin límite de capacidad'}</span>`;
+  else facts = `<b>${esc(LY_SHORT[r.type] || rackTypeName(r.type))}</b><span>${r.sections} secci${r.sections === 1 ? 'ón' : 'ones'} (S1 – S${r.sections})</span><span>${r.levels} altura${r.levels === 1 ? '' : 's'} (A1 – A${r.levels})</span><span>${r.capacity ? fmtN(r.capacity) + ' ' + esc(lyUnit(r.capacity, r.capUnit || 'pallets')) + ' por posición' : 'Sin límite de capacidad'}</span>`;
   const fam = r && r.families && r.families.length ? esc(r.families.join(', ')) : 'Todas las familias';
   return `<div class="card ly-legend">${typeof lyHeatOn === 'function' && lyHeatOn() ? lyHeatLegendHTML() : '<h3 class="ly-lt">Leyenda de ocupación</h3>'}
     ${typeof lyHeatOn === 'function' && lyHeatOn() ? '' : `<ul class="ly-lg">${row('empty', k.empty, 'good-txt')}${row('ok', k.ok, 'good-txt')}${row('near', k.near, 'brand-txt')}${row('full', k.full, 'bad-txt')}</ul>`}
@@ -13658,7 +13880,7 @@ function showInLayout(locs) {
 function locationLabel(loc) {
   const p = parseLoc(loc) || {};
   let sub = locLabel(loc);
-  if (p.kind === 'rack') { const r = rackById(S, p.rack); sub = `${rackShort(p.type)} ${p.rack}${r && r.name ? ' (' + r.name + ')' : ''} · Sección ${pad(p.s)} · Altura ${p.a}${p.a === 1 ? ' · piso' : ''}`; }
+  if (p.kind === 'rack') { const r = rackById(S, p.rack); sub = `${rackShort(p.type)} ${p.rack}${r && r.name ? ' (' + r.name + ')' : ''} · Sección ${p.s} · Altura ${p.a}${p.a === 1 ? ' · piso' : ''}`; }
   else if (p.kind === 'floor') sub = 'Posición de piso demarcada';
   else if (p.kind === 'des') sub = 'Pedidos listos para cargar';
   return { kind: 'loc', code: loc, sub };
@@ -13754,7 +13976,7 @@ function openLocationLabels() {
   const racks = S.config.racks || [];
   body.innerHTML = `<p class="hint">Elija qué imprimir. Cada etiqueta lleva el código grande legible y su Code 128.</p>
     <div class="checks" id="lblChecks">${racks.map(r => `<label><input type="checkbox" value="rack:${r.id}" checked>${esc(r.id)} · ${esc(rackTypeName(r.type))} (${r.sections * r.levels})</label>`).join('')}
-    ${S.config.floorCount ? `<label><input type="checkbox" value="floor" checked>Piso P-01…P-${pad(S.config.floorCount)} (${S.config.floorCount})</label>` : ''}
+    ${S.config.floorCount ? `<label><input type="checkbox" value="floor" checked>Piso P-1…P-${S.config.floorCount} (${S.config.floorCount})</label>` : ''}
     <label><input type="checkbox" value="zones" checked>Zonas REC, DES y FUERA (${desZones(S).length + 2})</label></div>
     <div class="row end" style="margin-top:14px"><button class="btn primary" id="lblGo" type="button">${ic('eye')}Ver etiquetas</button></div>`;
   $('lblGo').onclick = () => {
@@ -14313,7 +14535,7 @@ defView('productos', { topTitle: true,
 function rackModal(id, presetType) {
   const r = id ? rackById(S, id) : null, t0 = r ? r.type : (presetType in RACK_CATALOG ? presetType : 'R'), cat0 = RACK_CATALOG[t0] || RACK_CATALOG.R;
   const body = sheet('rackModal', { title: r ? 'Editar rack ' + r.id : 'Agregar rack', icon: 'layers' });
-  const nextNum = t => { let n = 1; while (rackById(S, t + pad(n))) n++; return n; };
+  const nextNum = t => { let n = 1; while (rackById(S, t + n)) n++; return n; };
   body.innerHTML = `<div class="formgrid">
     <div class="field"><label for="rkType">Tipo</label><select id="rkType" ${r ? 'disabled' : ''}>${Object.entries(RACK_CATALOG).map(([k, v]) => `<option value="${k}" ${t0 === k ? 'selected' : ''}>${k} · ${esc(v.name)}</option>`).join('')}</select><small id="rkUse">${esc(cat0.use)}</small></div>
     <div class="field"><label for="rkNum">Número</label><input id="rkNum" type="number" min="1" max="999" value="${r ? parseInt(r.id.slice(1), 10) : nextNum(t0)}" ${r ? 'disabled' : ''}><small id="rkIdHint"></small></div>
@@ -14326,7 +14548,7 @@ function rackModal(id, presetType) {
     <div class="field"><label>Estado</label><div class="checks"><label><input type="checkbox" id="rkActive" ${!r || r.active !== false ? 'checked' : ''}>Activo</label></div></div>
     <div class="field full"><label>Familias permitidas (vacío = cualquiera)</label><div class="checks" id="rkFams">${S.config.families.map(f => `<label><input type="checkbox" value="${esc(f)}" ${r && (r.families || []).includes(f) ? 'checked' : ''}>${esc(f)}</label>`).join('')}</div></div></div>
     <div class="row end" style="margin-top:16px"><button class="btn big" type="button" id="rkCancel">Cancelar</button><button class="btn big primary" type="button" id="rkSave">${ic('check')}Guardar rack</button></div>`;
-  const hint = () => { if (!r) { const t = $('rkType').value; $('rkIdHint').textContent = 'Código: ' + t + pad(+$('rkNum').value || 0) + ' (ej. ' + t + pad(+$('rkNum').value || 1) + '-S01-A1)'; } };
+  const hint = () => { if (!r) { const t = $('rkType').value; $('rkIdHint').textContent = 'Código: ' + t + (+$('rkNum').value || 0) + ' (ej. ' + t + (+$('rkNum').value || 1) + '-S01-A1)'; } };
   if (!r) {
     $('rkType').onchange = () => {
       const t = $('rkType').value, c = RACK_CATALOG[t] || RACK_CATALOG.R;
@@ -14338,7 +14560,7 @@ function rackModal(id, presetType) {
   $('rkCancel').onclick = () => closeModal('rackModal');
   $('rkSave').onclick = async () => {
     const type = r ? r.type : $('rkType').value, num = r ? parseInt(r.id.slice(1), 10) : +$('rkNum').value;
-    const rid = r ? r.id : type + pad(num);
+    const rid = r ? r.id : type + num;
     const sections = Math.round(+$('rkSec').value), levels = Math.round(+$('rkLev').value);
     if (!(num >= 1 && num <= 999)) return fail('Número de rack no válido');
     if (!r && rackById(S, rid)) return fail(`El rack ${rid} ya existe`);
@@ -14434,12 +14656,12 @@ defView('config', {
     if (this.tab === 'bodega') {
       box.innerHTML = `<div class="card">${cardHead({ icon: 'building', tile: true, title: 'Bodega' })}<div class="formgrid three" style="margin-top:10px">
         <div class="field"><label for="cfgWh">Nombre de la bodega</label><input id="cfgWh" value="${esc(c.warehouse || '')}"></div>
-        <div class="field"><label for="cfgFloor">Posiciones de piso (P-01…)</label><input id="cfgFloor" type="number" min="0" max="999" value="${c.floorCount || 0}"></div>
+        <div class="field"><label for="cfgFloor">Posiciones de piso (P-1…)</label><input id="cfgFloor" type="number" min="0" max="999" value="${c.floorCount || 0}"></div>
         <div class="field"><label for="cfgFloorCap">Pallets por posición de piso</label><input id="cfgFloorCap" type="number" min="0" step="any" value="${c.floorCapacity || 0}"></div>
-        <div class="field"><label for="cfgDes">Zonas de despacho (DES-01…)</label><input id="cfgDes" type="number" min="0" max="99" value="${c.desCount || 0}"></div></div>
+        <div class="field"><label for="cfgDes">Zonas de despacho (DES-1…)</label><input id="cfgDes" type="number" min="0" max="99" value="${c.desCount || 0}"></div></div>
         ${typeof loadCompanyPlan === 'function' ? `        <div class="note" style="margin-top:12px">${ic('map')}<span>Plano real de la bodega (Plaza Constructor, 54,40 × 84,30 m, planilla TC05): carga la nave y sus racks para la vista «Bodega 3D». <button class="btn small" type="button" id="cfgCompanyPlan">${ic('map')}Cargar plano de la empresa</button></span></div>` : ''}
         <div class="checks" style="margin:12px 0 4px"><label><input type="checkbox" id="cfgReqPo" ${c.recvRequirePo !== false ? 'checked' : ''}>Exigir orden de compra para recibir (sin OC no se puede ingresar mercadería)</label></div>
-        <p class="hint">Códigos: letra del tipo de rack + número + sección + altura (R01-S03-A2, D02-S01-A1, G01-S04-A6…) · piso P-12 · recepción REC · despacho DES-01. También se acepta el formato antiguo R1-S1-A1. Los tipos están en la pestaña «Rubro y racks estándar».</p>
+        <p class="hint">Códigos: letra del tipo de rack + número + sección + altura (R1-S3-A2, D2-S1-A1, G1-S4-A6…) · piso P-12 · recepción REC · despacho DES-1. También se acepta el formato antiguo R1-S1-A1. Los tipos están en la pestaña «Rubro y racks estándar».</p>
         <div class="row end"><button class="btn primary" type="button" id="cfgSaveWh">${ic('check')}Guardar</button></div></div>
         <div class="card"><div class="row between cfg-hd">${cardHead({ icon: 'layers', tile: true, title: 'Racks', sub: 'El orden de la lista es el recorrido de picking.' })}<button class="btn primary" type="button" id="addRack">${ic('plus')}Agregar rack</button></div><p class="hint">El orden de la lista es el recorrido de picking (use las flechas). Secciones en zigzag para no devolverse.</p>
         <div class="tablewrap"><table class="wide"><thead><tr><th>Orden</th><th>Código</th><th>Tipo</th><th class="num">Secc.</th><th class="num">Alt.</th><th>Capacidad / posición</th><th>Familias</th><th class="num">Dist. despacho</th><th>Estado</th><th></th></tr></thead><tbody>
@@ -14530,20 +14752,20 @@ const DEMO = {
     ['LAT-GL', 'Látex blanco galón', 'Pinturas', 'UN', { CJ: 4 }, 'B']
   ],
   racks: [
-    { id: 'R01', type: 'R', name: 'Cemento y morteros', sections: 6, levels: 3, capacity: 2, capUnit: 'pallets', families: ['Cemento y morteros'], dock: 1 },
-    { id: 'R02', type: 'R', name: 'Tableros y cerámica', sections: 6, levels: 3, capacity: 2, capUnit: 'pallets', families: ['Maderas y tableros', 'Planchas y revestimientos', 'Cerámica y pisos'], dock: 3 },
-    { id: 'E01', type: 'E', name: 'Ferretería y pinturas', sections: 5, levels: 4, capacity: 200, capUnit: 'unidades', families: ['Ferretería', 'Pinturas', 'Herramientas', 'Electricidad'], dock: 1 },
-    { id: 'E02', type: 'E', name: 'Gasfitería y electricidad', sections: 5, levels: 4, capacity: 300, capUnit: 'unidades', families: ['Gasfitería', 'Electricidad'], dock: 2 },
-    { id: 'C01', type: 'C', name: 'Fierro', sections: 4, levels: 3, capacity: 400, capUnit: 'unidades', families: ['Fierro y perfiles'], dock: 2 },
-    { id: 'C02', type: 'C', name: 'Perfiles y maderas largas', sections: 4, levels: 3, capacity: 300, capUnit: 'unidades', families: ['Fierro y perfiles', 'Maderas y tableros'], dock: 4 }
+    { id: 'R1', type: 'R', name: 'Cemento y morteros', sections: 6, levels: 3, capacity: 2, capUnit: 'pallets', families: ['Cemento y morteros'], dock: 1 },
+    { id: 'R2', type: 'R', name: 'Tableros y cerámica', sections: 6, levels: 3, capacity: 2, capUnit: 'pallets', families: ['Maderas y tableros', 'Planchas y revestimientos', 'Cerámica y pisos'], dock: 3 },
+    { id: 'E1', type: 'E', name: 'Ferretería y pinturas', sections: 5, levels: 4, capacity: 200, capUnit: 'unidades', families: ['Ferretería', 'Pinturas', 'Herramientas', 'Electricidad'], dock: 1 },
+    { id: 'E2', type: 'E', name: 'Gasfitería y electricidad', sections: 5, levels: 4, capacity: 300, capUnit: 'unidades', families: ['Gasfitería', 'Electricidad'], dock: 2 },
+    { id: 'C1', type: 'C', name: 'Fierro', sections: 4, levels: 3, capacity: 400, capUnit: 'unidades', families: ['Fierro y perfiles'], dock: 2 },
+    { id: 'C2', type: 'C', name: 'Perfiles y maderas largas', sections: 4, levels: 3, capacity: 300, capUnit: 'unidades', families: ['Fierro y perfiles', 'Maderas y tableros'], dock: 4 }
   ],
   /* [código, cantidad, ubicación final o null (queda en REC), es LPN] */
   stock: [
-    ['CEM-25', 60, 'R01-S01-A1', true], ['CEM-25', 60, 'R01-S01-A1', true], ['CEM-25', 60, 'R01-S02-A1', true], ['CEM-25', 60, 'R01-S01-A2', true], ['CEM-25', 30, 'R01-S03-A1', false],
-    ['MOR-25', 56, 'R01-S04-A1', true], ['MOR-25', 56, 'R01-S04-A2', true], ['ADH-25', 60, 'R01-S05-A2', true],
-    ['FE-08', 300, 'C01-S01-A1', false], ['FE-10', 200, 'C01-S02-A1', false], ['PCG-90', 120, 'C02-S01-A1', false],
-    ['OSB-111', 50, 'R02-S01-A1', true], ['OSB-111', 50, 'R02-S02-A1', true], ['YC-10', 60, 'R02-S03-A1', true], ['YC-10', 60, null, true],
-    ['CER-4545', 48, 'R02-S04-A2', true], ['TRL-0812', 80, 'E01-S01-A1', false], ['PVC-110', 60, 'E02-S02-A1', false], ['LAT-GL', 40, 'E01-S03-A1', false]
+    ['CEM-25', 60, 'R1-S1-A1', true], ['CEM-25', 60, 'R1-S1-A1', true], ['CEM-25', 60, 'R1-S2-A1', true], ['CEM-25', 60, 'R1-S1-A2', true], ['CEM-25', 30, 'R1-S3-A1', false],
+    ['MOR-25', 56, 'R1-S4-A1', true], ['MOR-25', 56, 'R1-S4-A2', true], ['ADH-25', 60, 'R1-S5-A2', true],
+    ['FE-08', 300, 'C1-S1-A1', false], ['FE-10', 200, 'C1-S2-A1', false], ['PCG-90', 120, 'C2-S1-A1', false],
+    ['OSB-111', 50, 'R2-S1-A1', true], ['OSB-111', 50, 'R2-S2-A1', true], ['YC-10', 60, 'R2-S3-A1', true], ['YC-10', 60, null, true],
+    ['CER-4545', 48, 'R2-S4-A2', true], ['TRL-0812', 80, 'E1-S1-A1', false], ['PVC-110', 60, 'E2-S2-A1', false], ['LAT-GL', 40, 'E1-S3-A1', false]
   ],
   orders: [
     { id: '1001', client: 'Constructora Los Andes', dest: 'Av. Alemania 1234, Temuco', truck: 'HJKL-23', lines: [['CEM-25', 120], ['FE-10', 40], ['TRL-0812', 5]] },
@@ -14598,9 +14820,9 @@ async function loadDemo() {
   commit(...pickAll('1004', 99, 30));
   commit(...DEMO.suppliers.filter(([rut]) => !(S.suppliers || {})[rut]).map(([rut, name]) => ['SUPPLIER_UPSERT', { supplier: { rut, name, demo: true } }]));
   DEMO.pos.forEach(([rut, supplier, days, lines]) => commit(['PO_CREATE', { po: { id: nextPoId(S), supplier, rut, eta: iso(t0 + days * 864e5).slice(0, 10), note: 'Ejemplo', demo: true, lines: lines.map(([code, qty, price]) => ({ code, qty, price })) } }]));
-  /* pallet mixto para una obra en el piso P-01: fierro y tornillos sueltos consolidados con una sola etiqueta */
-  commit(['MOVE', { code: 'TRL-0812', qty: 20, from: 'E01-S01-A1', to: 'P-01', demo: true }], ['MOVE', { code: 'FE-10', qty: 40, from: 'C01-S02-A1', to: 'P-01', demo: true }]);
-  commit(['PALLET_BUILD', { id: nextLpnIds(S, 1)[0], loc: 'P-01', demo: true, items: [{ code: 'TRL-0812', qty: 20 }, { code: 'FE-10', qty: 40 }] }]);
+  /* pallet mixto para una obra en el piso P-1: fierro y tornillos sueltos consolidados con una sola etiqueta */
+  commit(['MOVE', { code: 'TRL-0812', qty: 20, from: 'E1-S1-A1', to: 'P-1', demo: true }], ['MOVE', { code: 'FE-10', qty: 40, from: 'C1-S2-A1', to: 'P-1', demo: true }]);
+  commit(['PALLET_BUILD', { id: nextLpnIds(S, 1)[0], loc: 'P-1', demo: true, items: [{ code: 'TRL-0812', qty: 20 }, { code: 'FE-10', qty: 40 }] }]);
   ok('Datos de ejemplo cargados');
   refresh();
 }
@@ -15521,7 +15743,7 @@ function w3BuildRack(s, r, g, sh, hot) {
     if (t === 'R') for (const x of [x0, -x0]) { guards.push([x + Math.sign(x) * 0.12, 0.2, zf + 0.06, 0.12, 0.4, 0.06]); guards.push([x + Math.sign(x) * 0.12, 0.2, zb - 0.06, 0.12, 0.4, 0.06]); }
   }
   for (let sec = 1; sec <= r.sections; sec++) for (let a = 1; a <= r.levels; a++) {
-    const loc = `${r.id}-S${pad(sec)}-A${a}`, cx = bc(sec), W = bw(sec), y = lvlY(a);
+    const loc = `${r.id}-S${sec}-A${a}`, cx = bc(sec), W = bw(sec), y = lvlY(a);
     const fill = w3Fill(s, loc), ph = g.lvl - (g.perf ? 0.03 : 0.08), cant = t === 'C' && !g.perf;
     picks.push([cx, y + ph / 2, cant ? zb + 0.12 + g.depth / 2 : 0, Math.max(0.05, W - 0.06), ph, cant ? g.depth : g.depth - 0.04]); locs.push(loc);
     if (!fill.n) continue;
@@ -15809,7 +16031,7 @@ function w3FloorPoint(e, y = 0) {
   const p = new THREE.Vector3(); return W3.raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y), p) ? p : null;
 }
 /* ---------- editor del administrador ---------- */
-function w3NextId(type) { let n = 1; while (w3Edit.racks.some(r => r.id === type + pad(n)) || rackById(S, type + pad(n))) n++; return type + pad(n); }
+function w3NextId(type) { let n = 1; while (w3Edit.racks.some(r => r.id === type + n) || rackById(S, type + n)) n++; return type + n; }
 function w3FreeSpot(g) {
   const site = w3Edit.site, st = site.store || { x0: 2, z0: 2, x1: site.w - 1, z1: site.d - W3_FRONT };
   for (let z = st.z0 + g.fd / 2; z < st.z1 - g.fd / 2; z += 0.5) for (let x = st.x0 + g.fw / 2; x < st.x1 - g.fw / 2; x += 0.5) {
@@ -16850,7 +17072,7 @@ function w3After() {
 }
 
 /* ---------- colocar uno o varios objetos nuevos con vista previa ---------- */
-function w3NextIdEx(type, taken) { let n = 1; const used = id => taken.has(id) || w3Edit.racks.some(r => r.id === id) || rackById(S, id); while (used(type + pad(n))) n++; const id = type + pad(n); taken.add(id); return id; }
+function w3NextIdEx(type, taken) { let n = 1; const used = id => taken.has(id) || w3Edit.racks.some(r => r.id === id) || rackById(S, id); while (used(type + n)) n++; const id = type + n; taken.add(id); return id; }
 function w3ObjIdEx(taken) { let n = (w3Edit.objects || []).length + 1, id; do id = 'o' + (n++); while (taken.has(id) || w3Edit.objects.some(o => o.id === id)); taken.add(id); return id; }
 function w3NewRack(type, taken = new Set()) {
   const d = W3_DEF[rackBase(type)], cat = RACK_CATALOG[type] || RACK_CATALOG.R;
@@ -18357,6 +18579,301 @@ function salesSheets() {
   for (const x of Object.values(S.customers || {})) c.push([rutFormat(x.rut), x.name || '', x.giro || '', x.address || '', x.comuna || '', x.city || '', x.phone || '', x.email || '']);
   return [{ name: 'Ventas', rows: v }, { name: 'Facturas y boletas', rows: d }, { name: 'Clientes', rows: c }];
 }
+
+/* ===== 34-codigos-cortos.js ===== */
+/* ===================== Códigos de ubicación cortos: R1-S1-A1, P-1, DES-1 =====================
+   Desde esta versión los racks se llaman R1, E2, C3… y las posiciones R1-S1-A1 (sin ceros a la izquierda).
+   Para no perder nada de lo anterior, todo lo que entra pasa por normCodes():
+   - cada evento antes de aplicarse (los guardados en la nube y en este equipo siguen con R01-S01-A1),
+   - el estado guardado, las fotos de la nube y los respaldos importados (fillState),
+   - el historial permanente del archivo (fullMovements).
+   Las etiquetas ya impresas con R01-S01-A1 se siguen leyendo: parseLoc acepta ambos formatos.
+   Los códigos de producto, LPN, pedidos y documentos no se tocan. */
+const LOCISH = /^([A-Z])0*(\d{1,3})-?S0*(\d{1,3})-?A0*(\d{1,2})$|^(P|DES)-?0*\d{1,3}$/;
+const CODE_KEYS = new Set(['code', 'codes', 'barcodes', 'product', 'id', 'number', 'ref', 'doc', 'order', 'sale', 'lpn', 'pallet', 'user', 'by', 'name', 'desc', 'client', 'note', 'msg', 'text', 'label', 'supplier', 'rut', 'po', 'guide', 'taxDoc', 'type', 'family', 'unit', 'status']);
+function normRackId(v) { const m = typeof v === 'string' && v.match(/^([A-Z])0*(\d{1,3})$/); return m && RACK_LETTERS.includes(m[1]) ? m[1] + (+m[2]) : v; }
+function normLocStr(v) { return typeof v === 'string' && LOCISH.test(norm(v)) ? (canonLoc(v) || v) : v; }
+function normKey(k) { if (k.startsWith('rack:')) return 'rack:' + normRackId(k.slice(5)); return normLocStr(k); }
+/* recorre un valor y devuelve una copia con los códigos de ubicación y de rack en el formato corto */
+function normCodes(v, key = '', parent = '') {
+  if (typeof v === 'string') {
+    if (key === 'rack' || parent === 'racks' && key === 'id' || parent === 'rackIds') return normRackId(v);
+    return CODE_KEYS.has(key) ? v : normLocStr(v);
+  }
+  if (Array.isArray(v)) return v.map(x => normCodes(x, key === 'racks' || key === 'rackIds' ? key : '', key));
+  if (v && typeof v === 'object') {
+    const o = {};
+    for (const [k, x] of Object.entries(v)) {
+      const nk = key === 'products' || key === 'users' || key === 'suppliers' || key === 'customers' || key === 'orders' || key === 'lpns' ? k : normKey(k);
+      const nv = normCodes(x, k, key === 'racks' ? 'racks' : '');
+      if (nk in o && nk !== k && o[nk] && typeof o[nk] === 'object' && nv && typeof nv === 'object' && !Array.isArray(nv)) { for (const [c, q] of Object.entries(nv)) o[nk][c] = typeof q === 'number' && typeof o[nk][c] === 'number' ? round3(o[nk][c] + q) : q; }
+      else o[nk] = nv;
+    }
+    if (o.type === 'rack' && typeof o.value === 'string') o.value = normRackId(o.value);
+    return o;
+  }
+  return v;
+}
+/* estado completo: los productos, usuarios y textos quedan igual */
+function migrateCodes(s) {
+  if (!s || typeof s !== 'object') return s;
+  for (const k of ['config', 'locations', 'cellCaps', 'lpns', 'orders', 'transactions', 'guides', 'inGuides', 'counts']) if (s[k] != null) s[k] = normCodes(s[k], k);
+  return s;
+}
+/* «R1 · Rack selectivo» y similares: el número del rack ya no lleva cero */
+function rackLabel(id) { return normRackId(id); }
+
+/* ===== 35-marco.js ===== */
+/* ===================== UBIKA 2.0: navegación por áreas, dock, paletas y usuario =====================
+   - Arriba, las áreas en píldoras (Inicio, Ventas, Entradas, Salidas, Inventario, Bodega 3D, Ajustes).
+   - A la izquierda, el dock con cada módulo como ícono (nombre al pasar el mouse), separado por área.
+   - En el teléfono, el dock es la barra inferior por área y los módulos del área van en pestañas arriba.
+   - Al volver a un área se abre el último módulo usado en ella (de este equipo). */
+const NAV_GROUPS = [
+  { k: 'inicio', label: 'Inicio', views: ['dashboard'] },
+  { k: 'ventas', label: 'Ventas', views: ['ventas'] },
+  { k: 'entradas', label: 'Entradas', views: ['recepcion', 'ubicacion', 'pallets'] },
+  { k: 'salidas', label: 'Salidas', views: ['pedidos', 'picking', 'despacho', 'guias'] },
+  { k: 'inventario', label: 'Inventario', views: ['productos', 'conteo', 'abastecimiento'] },
+  { k: 'bodega', label: 'Bodega 3D', views: ['layout'] },
+  { k: 'ajustes', label: 'Ajustes', views: ['config'] }
+];
+const PALETTES = [['ubika', 'UBIKA', ['#ff7417', '#ffb43d', '#2db57b', '#7d58cb']], ['laguna', 'Laguna', ['#0f9d8c', '#35c495', '#2db57b', '#8b5cf6']], ['violeta', 'Violeta', ['#6d4cf2', '#8d5cf6', '#2db57b', '#ffb43d']], ['berry', 'Berry', ['#d63a7b', '#ff5f8a', '#2db57b', '#a073ff']]];
+const navLast = (() => { const o = load(STORE_PREFIX + 'nav_last', {}); return o && typeof o === 'object' ? o : {}; })();
+function navGroupOf(id) { return NAV_GROUPS.find(g => g.views.includes(id)) || NAV_GROUPS[0]; }
+function navViews(g) { return g.views.filter(v => VIEWS[v] && can(VIEWS[v].perm || v)); }
+function navGo(k) {
+  const g = NAV_GROUPS.find(x => x.k === k); if (!g) return;
+  const vs = navViews(g), v = vs.includes(navLast[k]) ? navLast[k] : vs[0];
+  if (v) goto(v);
+}
+/* las vistas que no estén en ningún grupo quedan en Inventario (nunca se pierde un módulo) */
+for (const id of VIEW_ORDER) if (!NAV_GROUPS.some(g => g.views.includes(id))) NAV_GROUPS[4].views.push(id);
+
+function buildNav() {
+  const nav = $('nav'); nav.innerHTML = '';
+  let first = true;
+  for (const g of NAV_GROUPS) {
+    const vs = navViews(g); if (!vs.length) continue;
+    if (!first) nav.insertAdjacentHTML('beforeend', '<i class="navsep" aria-hidden="true"></i>');
+    first = false;
+    vs.forEach((id, i) => { const v = VIEWS[id]; nav.insertAdjacentHTML('beforeend', `<button type="button" data-view="${id}" data-group="${g.k}" class="${i ? '' : 'lead'}" aria-label="${esc(v.label)}"><span class="ico">${ic(v.icon)}</span><span class="txt">${esc(v.label)}</span><span class="gtxt">${esc(g.label)}</span></button>`); });
+  }
+  nav.onclick = e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.action === 'board') return openBoard();
+    if (matchMedia('(max-width:680px)').matches && b.classList.contains('lead')) return navGo(b.dataset.group);
+    goto(b.dataset.view);
+  };
+  const pn = $('pillNav');
+  if (pn) {
+    pn.innerHTML = NAV_GROUPS.filter(g => navViews(g).length).map(g => `<button type="button" data-group="${g.k}">${esc(g.label)}</button>`).join('');
+    pn.onclick = e => { const b = e.target.closest('[data-group]'); if (b) navGo(b.dataset.group); };
+  }
+  navDock();
+  if (currentView) navSync(currentView);
+}
+/* marca activo el módulo, su área y las pestañas del área (teléfono) */
+function navSync(id) {
+  const g = navGroupOf(id);
+  navLast[g.k] = id; store(STORE_PREFIX + 'nav_last', navLast);
+  $$('#nav button[data-view]').forEach(b => { b.classList.toggle('active', b.dataset.view === id); b.classList.toggle('grpOn', b.dataset.group === g.k); b.setAttribute('aria-current', b.dataset.view === id ? 'page' : 'false'); });
+  $$('#pillNav [data-group]').forEach(b => { const on = b.dataset.group === g.k; b.classList.toggle('on', on); b.setAttribute('aria-current', on ? 'page' : 'false'); });
+  const sn = $('subNav');
+  if (sn) {
+    const vs = navViews(g);
+    sn.innerHTML = vs.length > 1 ? vs.map(v => `<button type="button" data-view="${v}" class="${v === id ? 'on' : ''}">${esc(VIEWS[v].label)}</button>`).join('') : '';
+    sn.onclick = e => { const b = e.target.closest('[data-view]'); if (b) goto(b.dataset.view); };
+  }
+}
+
+/* ---------- dock: nombres al pasar el mouse, tema y paleta ---------- */
+function navDock() {
+  const side = document.querySelector('.side'); if (!side) return;
+  let foot = side.querySelector('.dockfoot');
+  if (!foot) {
+    foot = document.createElement('div'); foot.className = 'dockfoot';
+    foot.innerHTML = `<button type="button" id="dockLight" data-tip="Modo claro" aria-label="Modo claro">${ic('sun')}</button><button type="button" id="dockDark" data-tip="Modo oscuro" aria-label="Modo oscuro">${ic('moon')}</button><button type="button" id="dockPal" data-tip="Colores" aria-label="Cambiar colores" aria-haspopup="menu"><span class="palDots" aria-hidden="true"></span></button>`;
+    side.appendChild(foot);
+    $('dockLight').onclick = () => { applyTheme(false, true); dockSync(); };
+    $('dockDark').onclick = () => { applyTheme(true, true); dockSync(); };
+    $('dockPal').onclick = e => { e.stopPropagation(); palMenu($('dockPal')); };
+  }
+  dockSync();
+  if (!document.querySelector('.navTip')) {
+    const tip = document.createElement('div'); tip.className = 'navTip'; tip.setAttribute('aria-hidden', 'true'); document.body.appendChild(tip);
+    const show = b => { const r = b.getBoundingClientRect(); tip.textContent = b.dataset.tip || (b.querySelector('.txt') || {}).textContent || b.getAttribute('aria-label') || ''; tip.style.left = (r.right + 12) + 'px'; tip.style.top = (r.top + r.height / 2) + 'px'; tip.classList.add('on'); };
+    const hide = () => tip.classList.remove('on');
+    side.addEventListener('mouseover', e => { const b = e.target.closest('button'); if (b && !matchMedia('(max-width:680px)').matches) show(b); });
+    side.addEventListener('mouseout', e => { if (!e.relatedTarget || !side.contains(e.relatedTarget)) hide(); });
+    side.addEventListener('focusin', e => { const b = e.target.closest('button'); if (b && !matchMedia('(max-width:680px)').matches) show(b); });
+    side.addEventListener('focusout', hide); side.addEventListener('click', hide);
+  }
+}
+function dockSync() {
+  const dark = document.documentElement.classList.contains('dark');
+  if ($('dockLight')) { $('dockLight').classList.toggle('on', !dark); $('dockDark').classList.toggle('on', dark); }
+  const cur = PALETTES.find(p => p[0] === (document.documentElement.dataset.palette || 'ubika')) || PALETTES[0];
+  const d = document.querySelector('#dockPal .palDots'); if (d) d.innerHTML = cur[2].map(c => `<i style="background:${c}"></i>`).join('');
+}
+function setPalette(k) { if (k === 'ubika') delete document.documentElement.dataset.palette; else document.documentElement.dataset.palette = k; store(STORE_PREFIX + 'palette', k); dockSync(); if (typeof W3 !== 'undefined' && W3) W3.render(); }
+function palMenu(btn) {
+  let m = document.querySelector('.palPop'); if (m) { m.remove(); return; }
+  m = document.createElement('div'); m.className = 'palPop'; m.setAttribute('role', 'menu');
+  const cur = document.documentElement.dataset.palette || 'ubika';
+  m.innerHTML = PALETTES.map(([k, l, c]) => `<button type="button" role="menuitemradio" aria-checked="${k === cur}" data-pal="${k}" class="${k === cur ? 'on' : ''}"><i style="background:conic-gradient(${c[0]} 0 25%,${c[1]} 0 50%,${c[2]} 0 75%,${c[3]} 0)"></i>${l}</button>`).join('');
+  document.body.appendChild(m);
+  const r = btn.getBoundingClientRect(); m.style.left = (r.right + 12) + 'px'; m.style.top = Math.max(8, r.bottom - m.offsetHeight) + 'px';
+  m.onclick = e => { const b = e.target.closest('[data-pal]'); if (b) { setPalette(b.dataset.pal); m.remove(); } };
+  setTimeout(() => document.addEventListener('pointerdown', function off(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('pointerdown', off); } }), 0);
+  const f = m.querySelector('.on') || m.querySelector('button'); f.focus();
+  m.addEventListener('keydown', e => { if (e.key === 'Escape') { m.remove(); btn.focus(); } });
+}
+(() => { const p = load(STORE_PREFIX + 'palette', 'ubika'); if (p && p !== 'ubika' && PALETTES.some(x => x[0] === p)) document.documentElement.dataset.palette = p; })();
+
+/* ---------- píldora del usuario (abre «Mi cuenta») ---------- */
+function userPill() {
+  const a = $('avatarBtn'); if (!a || !currentUser) return;
+  let p = a.closest('.userPill');
+  if (!p) {
+    p = document.createElement('div'); p.className = 'userPill';
+    a.parentNode.insertBefore(p, a); p.appendChild(a);
+    p.insertAdjacentHTML('beforeend', '<span class="up-t"><b id="upName"></b><small id="upRole"></small></span>');
+    p.addEventListener('click', e => { if (e.target !== a && !a.contains(e.target)) a.click(); });
+  }
+  $('upName').textContent = currentUser.name || currentUser.user;
+  $('upRole').textContent = ROLES[currentUser.role] || currentUser.role;
+}
+
+/* ===== 36-inicio.js ===== */
+/* ===================== Inicio (Resumen) de UBIKA 2.0 =====================
+   Saludo, stock en bodega con las zonas REC, DES y FUERA, cuatro indicadores (el primero en el color de
+   la paleta), entradas y salidas del período en barras, stock por familia, alertas y la actividad reciente
+   con búsqueda y filtro. Todo sale del estado real (sin datos inventados). */
+const INI = { days: 7, q: "", type: "", pg: { page: 1, size: 10 } };
+const INI_TYPES = { RECEPCION: ['Recepción', 'down', 'c3'], MOVIMIENTO: ['Ubicación', 'move', 'c4'], PICKING: ['Picking', 'hand', 'c1'], DESPACHO: ['Despacho', 'truck', 'c2'], AJUSTE: ['Ajuste', 'sliders', 'mut'], PALLET: ['Pallet', 'pallet', 'mut'] };
+function iniGreeting() { const h = new Date().getHours(); return h < 6 ? 'Buenas noches' : h < 12 ? 'Buenos días' : h < 20 ? 'Buenas tardes' : 'Buenas noches'; }
+const iniChip = (cur, prev, better = 'up', suffix = '') => {
+  if (prev == null || cur == null || !isFinite(cur) || !isFinite(prev)) return '';
+  if (prev === 0) return cur ? `<span class="ini-chip up">${ic('up')}nuevo</span>` : '';
+  const d = (cur - prev) / Math.abs(prev); if (!isFinite(d) || Math.abs(d) < 0.005) return `<span class="ini-chip">= ${suffix || 'igual'}</span>`;
+  const good = d > 0 === (better === 'up');
+  return `<span class="ini-chip ${good ? 'up' : 'down'}">${ic(d > 0 ? 'up' : 'down')}${Math.round(Math.abs(d) * 100)} %</span>`;
+};
+/* ventas del día (y de ayer, a la misma hora) */
+function iniSales(fromT, toT) { return (S.sales || []).filter(v => v.status !== 'Anulada' && Date.parse(v.date) >= fromT && Date.parse(v.date) < toT).reduce((a, v) => a + (+v.total || 0), 0); }
+/* entradas y salidas por tramo: hoy en tramos de 3 h, 7 días por día, 30 días en 6 tramos de 5 días */
+function iniFlow(days) {
+  const now = Date.now(), t0 = dshDay(0), B = [];
+  if (days === 1) for (let h = 0; h < 24; h += 3) B.push({ a: t0 + h * 36e5, b: t0 + (h + 3) * 36e5, l: `${h} h` });
+  else if (days === 7) for (let i = 6; i >= 0; i--) { const a = dshDay(i); B.push({ a, b: a + 864e5, l: DSH_DOW[new Date(a).getDay()].slice(0, 3).toLowerCase() }); }
+  else for (let i = 5; i >= 0; i--) { const a = dshDay(i * 5 + 4); B.push({ a, b: dshDay(i * 5) + 864e5, l: fmtD(a).slice(0, 5) }); }
+  for (const x of B) { x.in = 0; x.out = 0; x.fut = x.a > now; }
+  for (const t of S.transactions) {
+    const d = Date.parse(t.date), q = Math.abs(+t.qty || 0), k = t.type === 'RECEPCION' ? 'in' : t.type === 'DESPACHO' ? 'out' : '';
+    if (!k) continue; const x = B.find(y => d >= y.a && d < y.b); if (x) x[k] = round3(x[k] + q);
+  }
+  return B;
+}
+function iniFlowHTML(B) {
+  const max = Math.max(1, ...B.map(x => Math.max(x.in, x.out))), step = dshNiceStep(max / 4), top = Math.ceil(max / step) * step;
+  const ticks = [4, 3, 2, 1, 0].map(i => round3(top * i / 4));
+  return `<div class="ini-chart" role="img" aria-label="Entradas y salidas del período">
+    <div class="ini-y">${ticks.map(t => `<span>${t >= 1000 ? fmtN(Math.round(t / 100) / 10) + ' mil' : fmtN(t)}</span>`).join('')}</div>
+    <div class="ini-cols">${B.map(x => `<div class="ini-col${x.fut ? ' fut' : ''}" title="${esc(x.l)}: ${fmtN(x.in)} entradas · ${fmtN(x.out)} salidas"><div class="ini-bars"><i class="hatch" style="height:${x.in / top * 100}%"></i><i class="solid" style="height:${x.out / top * 100}%"></i></div><span>${esc(x.l)}</span></div>`).join('')}</div></div>`;
+}
+/* stock por familia: las cuatro mayores con los colores de la paleta y el resto en gris */
+function iniFamilies() {
+  const rows = S.config.families.map(f => [f, familyTotal(f)]).filter(r => r[1] > EPS).sort((a, b) => b[1] - a[1]);
+  const top = rows.slice(0, 4), rest = rows.slice(4).reduce((a, r) => a + r[1], 0), tot = rows.reduce((a, r) => a + r[1], 0);
+  if (rest > EPS) top.push(['Otras', round3(rest)]);
+  return { parts: top, tot };
+}
+function iniActivity() {
+  const q = norm(INI.q);
+  return S.transactions.filter(t => (!INI.type || t.type === INI.type) && (!q || norm(`${t.code} ${pName(S, t.code)} ${t.from || ''} ${t.to || ''} ${t.lpn || ''} ${t.ref || ''} ${t.by || ''}`).includes(q)));
+}
+function iniActRows() {
+  const list = iniActivity(), { rows, html } = paginate(list, INI.pg, 'movimientos');
+  const body = rows.length ? rows.map(t => { const k = INI_TYPES[t.type] || [t.type, 'list', 'mut']; return `<tr>
+      <td><span class="ini-type ${k[2]}">${ic(k[1])}${esc(k[0])}</span></td>
+      <td><b class="mono">${esc(t.code)}</b><small class="ini-sub">${esc(pName(S, t.code))}</small></td>
+      <td class="num"><b>${fmtN(Math.abs(t.qty))}</b> <small>${esc(pUnit(S, t.code))}</small></td>
+      <td class="mono ini-route">${esc(t.from || '—')} ${ic('arrow')} ${esc(t.to || (t.type === 'DESPACHO' ? 'Cliente' : '—'))}</td>
+      <td class="nowrap">${fmtD(t.date)}<small class="ini-sub">${fmtT(t.date)}</small></td>
+      <td class="ini-who">${esc(t.by || '—')}</td></tr>`; }).join('')
+    : `<tr><td colspan="6" class="ini-empty">${S.transactions.length ? 'No hay movimientos con esa búsqueda o filtro.' : 'Aún no hay movimientos: aparecerán al recibir, ubicar, preparar y despachar.'}</td></tr>`;
+  $('iniActBody').innerHTML = body; $('iniActPager').innerHTML = list.length > INI.pg.size ? html : '';
+}
+defView('dashboard', {
+  label: 'Resumen', title: 'Resumen', icon: 'grid', perm: 'dashboard',
+  mount(el) {
+    el.innerHTML = `<header class="ini-hd"><div><h2 class="ptitle" id="iniHello"></h2><p class="psub" id="iniSub"></p></div>
+        <div class="seg ini-period" role="group" aria-label="Período">${[[1, 'Hoy'], [7, '7 días'], [30, '30 días']].map(([d, l]) => `<button type="button" data-days="${d}">${l}</button>`).join('')}</div></header>
+      <div class="ini-grid">
+        <section class="card ini-stock" aria-labelledby="iniStockT"></section>
+        <section class="card ini-tiles" aria-label="Indicadores"></section>
+        <section class="card ini-flow" aria-labelledby="iniFlowT"></section>
+        <section class="ini-colA"><div class="card ini-fam" aria-labelledby="iniFamT"></div><div class="card ini-alerts" aria-labelledby="iniAlT"></div></section>
+        <section class="card ini-act" aria-labelledby="iniActT"><div class="ini-acthd"><h3 id="iniActT">Actividad reciente</h3>
+          <div class="ini-tools"><label class="ini-search">${ic('search')}<input id="iniQ" type="search" placeholder="Buscar producto, ubicación o LPN" autocomplete="off" aria-label="Buscar movimientos"></label>
+          <label class="ini-filter">${ic('filter')}<select id="iniType" aria-label="Filtrar por tipo"><option value="">Todo</option>${Object.entries(INI_TYPES).map(([k, v]) => `<option value="${k}">${v[0]}</option>`).join('')}</select></label></div></div>
+          <div class="tablewrap ini-table"><table><thead><tr><th>Movimiento</th><th>Producto</th><th class="num">Cantidad</th><th>Desde → hacia</th><th>Fecha</th><th>Usuario</th></tr></thead><tbody id="iniActBody"></tbody></table></div><div id="iniActPager"></div></section>
+      </div>`;
+    el.querySelector('.ini-period').onclick = e => { const b = e.target.closest('[data-days]'); if (b) { INI.days = +b.dataset.days; this.render(el); } };
+    $('iniQ').oninput = () => { INI.q = $('iniQ').value; INI.pg.page = 1; iniActRows(); };
+    $('iniType').onchange = () => { INI.type = $('iniType').value; INI.pg.page = 1; iniActRows(); };
+    bindPager($('iniActPager'), INI.pg, iniActRows);
+    el.addEventListener('click', e => {
+      const g = e.target.closest('[data-goto]'); if (g) return goto(g.dataset.goto);
+      if (e.target.closest('#iniAllAlerts')) return dshAlertsModal();
+      if (e.target.closest('#iniCaps')) return renderCaps();
+    });
+  },
+  render(el) {
+    el = el || viewEl('dashboard');
+    const k = kpiData(INI.days === 1 ? 1 : INI.days), now = Date.now(), t0 = dshDay(0), name = (currentUser.name || currentUser.user).split(' ')[0];
+    $$('.ini-period [data-days]', el).forEach(b => b.classList.toggle('on', +b.dataset.days === INI.days));
+    $('iniHello').textContent = `${iniGreeting()}, ${name}`;
+    $('iniSub').innerHTML = `Esto pasa hoy en <b>${esc(S.config.warehouse || 'su bodega')}</b>: stock, pedidos y movimientos al día.`;
+    /* stock en bodega + zonas */
+    const before = dshStockAt([now - INI.days * 864e5], k.total)[0];
+    const des = desZones(S), desU = des.reduce((a, l) => a + locTotal(S, l), 0), ready = Object.values(S.orders).filter(o => ['Completo', 'Incompleto', 'Cargado'].includes(o.status)).length;
+    const zone = (icon, t, v, sub, st, cls) => `<div class="ini-zone"><div class="ini-zh">${ic(icon)}<b>${t}</b></div><b class="ini-zv">${fmtN(v)}</b><small>${sub}</small><span class="ini-zs ${cls}">${st}</span></div>`;
+    el.querySelector('.ini-stock').innerHTML = `<div class="ini-sh"><h3 id="iniStockT">Stock en bodega</h3><span class="ini-unit">unidades</span></div>
+      <div class="ini-big">${fmtN(k.total)}</div><div class="ini-cmp">${iniChip(k.total, before)}<span>que hace ${INI.days === 1 ? 'un día' : INI.days + ' días'}</span></div>
+      <div class="ini-acts">${can('recepcion') ? `<button class="btn primary" type="button" data-goto="recepcion">${ic('down')}Recibir</button>` : ''}${can('despacho') ? `<button class="btn" type="button" data-goto="despacho">${ic('truck')}Despachar</button>` : ''}</div>
+      <div class="ini-zones"><div class="ini-zt"><b>Zonas</b><span>Recepción, despacho y fuera de ubicación</span></div><div class="ini-zrow">
+        ${zone('down', 'REC', locTotal(S, REC), `${lpnsAt(S, REC).length} LPN por ubicar`, lpnsAt(S, REC).length ? 'Por ubicar' : 'Al día', lpnsAt(S, REC).length ? 'warn' : 'ok')}
+        ${zone('truck', 'DES', desU, `${ready} pedido${ready === 1 ? '' : 's'} listo${ready === 1 ? '' : 's'}`, ready ? 'Para cargar' : 'Libre', ready ? 'info' : 'ok')}
+        ${zone('alertT', 'FUERA', locTotal(S, OUT), 'Sin ubicación asignada', locTotal(S, OUT) > EPS ? 'Revisar' : 'Vacía', locTotal(S, OUT) > EPS ? 'bad' : 'ok')}</div></div>`;
+    /* cuatro indicadores */
+    const salesT = iniSales(t0, now + 1), salesY = iniSales(dshDay(1), dshDay(1) + (now - t0));
+    const pend = Object.values(S.orders).filter(o => ['Pendiente', 'En picking'].includes(o.status)).length;
+    const pos = storagePositions(S), used = pos.filter(l => locTotal(S, l) > EPS).length, occ = pos.length ? used / pos.length : 0;
+    const tile = (cls, icon, label, value, chip, sub, go) => `<button type="button" class="ini-tile ${cls}" ${go ? `data-goto="${go}"` : ''}><span class="ini-th"><span>${label}</span><i>${ic(icon)}</i></span><b>${value}</b><span class="ini-tf">${chip}<span>${sub}</span></span></button>`;
+    el.querySelector('.ini-tiles').innerHTML = [
+      can('ventas') || (S.sales || []).length ? tile('hero', 'vtaCash', 'Ventas de hoy', fmtCLP(salesT), iniChip(salesT, salesY), 'vs. ayer', can('ventas') ? 'ventas' : '') : tile('hero', 'checkCircle', 'Pedidos terminados hoy', fmtN(k.doneToday), iniChip(k.doneToday, k.prev.doneToday), 'vs. ayer', 'pedidos'),
+      tile('t2', 'list', 'Pedidos por preparar', fmtN(pend), '', `${ready} listos para despacho`, can('pedidos') ? 'pedidos' : ''),
+      tile('t3', 'layers', 'Ocupación', `${Math.round(occ * 100)} %`, '', `${fmtN(used)} de ${fmtN(pos.length)} posiciones`, can('layout') ? 'layout' : ''),
+      tile('t4', 'clipboardCheck', 'Exactitud de inventario', k.accuracy == null ? '—' : `${Math.round(k.accuracy * 1000) / 10} %`, iniChip(k.accuracy, k.prev.accuracy), k.countLines ? `${fmtN(k.countLines)} líneas contadas` : 'Sin conteos aprobados', can('conteo') ? 'conteo' : '')
+    ].join('');
+    /* entradas y salidas */
+    const B = iniFlow(INI.days), tin = B.reduce((a, x) => a + x.in, 0), tout = B.reduce((a, x) => a + x.out, 0);
+    el.querySelector('.ini-flow').innerHTML = `<h3 id="iniFlowT">Entradas y salidas</h3><p class="ini-p">Unidades recibidas y despachadas · ${INI.days === 1 ? 'hoy' : `últimos ${INI.days} días`}</p>
+      <div class="ini-chartbox"><div class="ini-ch"><b>${fmtN(tin)} entradas · ${fmtN(tout)} salidas</b><span class="ini-lg"><i class="hatch"></i>Entradas<i class="solid"></i>Salidas</span></div>${iniFlowHTML(B)}</div>`;
+    /* stock por familia */
+    const F = iniFamilies(), cols = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--soft3)'];
+    el.querySelector('.ini-fam').innerHTML = `<div class="ini-sh"><h3 id="iniFamT">Stock por familia</h3>${isAdmin() ? `<button class="btn small" type="button" id="iniCaps">${ic('sliders')}Capacidades</button>` : ''}</div>
+      ${F.tot > EPS ? `<div class="ini-stack" role="img" aria-label="Stock por familia">${F.parts.map((p, i) => `<i style="flex:${p[1]};background:${cols[i]}" title="${esc(p[0])}: ${fmtN(p[1])}"></i>`).join('')}<span class="ini-hatchrest"></span></div>
+      <ul class="ini-legend">${F.parts.map((p, i) => `<li><i style="background:${cols[i]}"></i>${esc(p[0])}<b>${fmtN(p[1])}</b></li>`).join('')}</ul>` : `<p class="ini-p">Sin stock todavía.</p>`}`;
+    /* alertas */
+    const al = dshAlerts(k);
+    el.querySelector('.ini-alerts').innerHTML = `<div class="ini-sh"><h3 id="iniAlT">Alertas</h3>${al.length ? `<button class="btn small" type="button" id="iniAllAlerts">Ver ${al.length}</button>` : ''}</div>
+      ${al.length ? `<ul class="ini-alist">${al.slice(0, 4).map(([cls, icon, t, m]) => `<li class="${cls}"><span>${ic(icon)}</span><div><b>${esc(t)}</b><small>${esc(m)}</small></div></li>`).join('')}</ul>` : `<p class="ini-ok">${ic('checkCircle')}Todo en orden: sin alertas.</p>`}`;
+    iniActRows();
+  }
+});
 
 /* ===== 30-extras.js ===== */
 /* ===================== Animaciones, intro 3D y escáner con cámara ===================== */
