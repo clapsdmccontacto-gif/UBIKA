@@ -1,0 +1,307 @@
+<title>UBIKA en la bodega</title>
+<meta name="claude:search" content="Presentación con efecto parallax de UBIKA, un software de bodega: cada módulo aparece como una escena ilustrada de bodega con personas trabajando, en capas que se mueven a distinta velocidad al bajar, junto a la pantalla real del módulo. Recorre ventas y caja, pedidos, recepción, picking, diseño 3D de la bodega, mapa de calor y despacho con documentos. Parecida a una landing page de producto o un recorrido guiado.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE occasion: presentación del producto, segura y de oficio
+   IDEA un recorrido a pie por la nave de UBIKA: cada módulo es un andén con su gente trabajando
+   PICTURE escenas de bodega en capas (muro de plancha gris, racks azul y naranja, personas al frente) que se desplazan a distinta velocidad
+   COLOUR navy de UBIKA para techos y bandas, naranjo de marca como acento, plancha gris; violeta para el calor y celeste para lo buscado
+   TYPE Archivo ancho y negro como letrero de bodega + Inter para el texto (la letra de la app)
+   LAYOUT escena a lo ancho y debajo texto con la captura real montada encima de la escena; en el teléfono, escena, texto y captura apilados */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1624);--soft:light-dark(#f1f3f5,#122036);--ink:light-dark(#132032,#eef2f7);--mute:light-dark(#4b5a6e,#a9b6c7);--line:light-dark(#dde3ea,#24344c);--navy:#132032;--org:#ff7417;--orgInk:light-dark(#c2410c,#ff9a52);--vio:#7d58cb;--cian:#0891b2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;font-stretch:118%;letter-spacing:-.02em;line-height:1.05;margin:0}
+a{color:inherit}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+/* barra de módulos */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(10px);color:#fff}
+body::before{content:'';position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:21}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:56px}
+.brand{display:flex;align-items:center;gap:9px;font:900 19px Archivo,sans-serif;font-stretch:125%;letter-spacing:.01em;text-decoration:none;flex:none}
+.brand svg{width:26px;height:26px}
+.brand{color:#fff}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
+.links::-webkit-scrollbar{display:none}
+.links a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:#c9d3df;padding:8px 11px;border-radius:9px}
+.links a:hover,.links a:focus-visible{background:rgba(255,255,255,.1);color:#fff;outline:none}
+/* escenas */
+.scene{position:relative;overflow:hidden;background:#0f1a2a;height:clamp(300px,52vw,560px)}
+.L{position:absolute;left:0;right:0;top:-14%;height:128%;will-change:transform}
+.L svg{width:100%;height:100%;display:block}
+.herohead{background:#0d1726;color:#fff;padding-block:clamp(36px,6vw,80px) clamp(8px,2vw,24px)}
+.herohead .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.herohead h1{font-size:clamp(44px,7.4vw,96px);font-weight:900}
+.herohead h1 span{color:var(--org)}
+.herohead p{font-size:clamp(17px,1.7vw,21px);margin:0;color:#d8e1ec;max-width:40ch}
+.scene.hero{height:clamp(320px,56vw,640px)}
+/* bloque de cada módulo */
+.mod{padding-block:0 clamp(48px,6vw,88px)}
+.mod .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:start}
+.mod.flip .wrap{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.mod.flip .txt{order:2}
+.txt{padding-top:clamp(28px,3.6vw,48px)}
+.who{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--mute);font-size:15px;margin-bottom:12px}
+.who i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--org) 16%,transparent);color:var(--orgInk);font-style:normal;font-weight:800;font-family:Archivo,sans-serif}
+.txt h2{font-size:clamp(32px,3.8vw,48px);font-weight:850}
+.txt>p{margin:14px 0 0;color:var(--mute);max-width:52ch}
+.txt ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px}
+.txt li{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start}
+.txt li::before{content:'';width:22px;height:22px;margin-top:2px;border-radius:7px;background:var(--org) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/15px no-repeat}
+.new{display:inline-block;margin-left:6px;font-size:12.5px;font-weight:700;color:var(--orgInk);background:color-mix(in srgb,var(--org) 14%,transparent);padding:1px 8px;border-radius:999px;vertical-align:1px}
+.shots{position:relative;margin-top:clamp(-96px,-6vw,-40px);z-index:4;display:grid;gap:16px}
+.win{border-radius:14px;overflow:hidden;background:var(--bg);border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(10,20,35,.55);will-change:transform}
+.win .bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:var(--soft);border-bottom:1px solid var(--line);font-size:12.5px;color:var(--mute)}
+.win .bar b{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.win .bar span{margin-left:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.win img{display:block;width:100%;height:auto}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.cap{font-size:14px;color:var(--mute);margin:0}
+.note{margin-top:16px;font-size:14px;color:var(--mute);border-left:3px solid var(--line);padding-left:12px}
+/* cierre */
+.end{background:var(--navy);color:#fff;padding-block:clamp(56px,7vw,96px)}
+.end h2{font-size:clamp(34px,4.6vw,58px);font-weight:900;max-width:16ch}
+.end .wrap>p{color:#c9d3df;max-width:60ch;margin:14px 0 0}
+.steps{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.steps li{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px}
+.steps b{display:block;font:850 20px Archivo,sans-serif;font-stretch:115%;color:#fff;margin-bottom:6px}
+.steps span{color:#c9d3df;font-size:15px}
+.steps li:nth-child(1) b::before,.steps li:nth-child(2) b::before,.steps li:nth-child(3) b::before,.steps li:nth-child(4) b::before{content:'';display:block;width:34px;height:5px;border-radius:3px;margin-bottom:12px;background:var(--org)}
+.steps li:nth-child(2) b::before{background:#9271de}.steps li:nth-child(3) b::before{background:#22d3ee}.steps li:nth-child(4) b::before{background:#a7adb3}
+footer{background:#0b1320;color:#93a3b8;font-size:14px;padding-block:22px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media(max-width:860px){.herohead .wrap{grid-template-columns:minmax(0,1fr)}.mod .wrap,.mod.flip .wrap{grid-template-columns:minmax(0,1fr)}.mod.flip .txt{order:0}.shots{margin-top:4px}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.pair{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:minmax(0,1fr)}.nav .wrap{gap:10px}.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){.L,.win{transform:none!important}}
+</style>
+
+<nav class="nav pad" aria-label="Módulos">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2a8 8 0 0 0-8 8c0 6 8 13 8 13s8-7 8-13a8 8 0 0 0-8-8Z" fill="#ff7417"/><circle cx="16" cy="10" r="3" fill="#132032"/><path d="M4 30V16l12-6 12 6v14" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="9" y="21" width="14" height="5" fill="#ff7417"/></svg><span>UBIKA</span></a>
+    <div class="links"><a href="#ventas">Ventas</a><a href="#pedidos">Pedidos</a><a href="#recepcion">Recepción</a><a href="#picking">Picking</a><a href="#diseno">Diseño 3D</a><a href="#calor">Mapa de calor</a><a href="#despacho">Despacho</a></div>
+  </div>
+</nav>
+
+<header class="herohead pad" id="inicio">
+  <div class="wrap"><h1>UBIKA en la <span>bodega</span></h1><p>Un recorrido por cada módulo con las personas que lo usan: de la venta en el mesón al camión que sale con su factura.</p></div>
+</header>
+<section class="scene hero" id="nave" data-scene="hero" aria-label="Escena: la nave trabajando"></section>
+
+<main id="mods"></main>
+
+<section class="end pad" aria-labelledby="finT">
+  <div class="wrap">
+    <h2 id="finT">Lo que quedó listo en esta sesión</h2>
+    <p>Todo vive en un solo archivo web que funciona sin internet y se sincroniza con el resto de los equipos en modo nube. El código quedó en el repositorio, en la rama claude/ubika-editor-ventas.</p>
+    <ol class="steps">
+      <li><b>Editor 3D</b><span>Medidas de la nave, planta 2D, imán, cotas de pasillo, bloques de racks y deshacer. Muros en gris estándar.</span></li>
+      <li><b>Mapa de calor</b><span>Filtros por producto, familia y ocupación; calor de salidas en violeta con ranking ABC.</span></li>
+      <li><b>Ventas y caja</b><span>Rol Vendedor, clientes con RUT, cierre de caja. Cada venta crea su pedido.</span></li>
+      <li><b>Documentos</b><span>Factura o boleta y guía por cliente al despachar, solo por lo que salió.</span></li>
+    </ol>
+  </div>
+</section>
+<footer class="pad"><div class="wrap"><span>UBIKA · Cada producto en su lugar</span><span>Personas ilustradas; pantallas reales de la versión de prueba con datos de ejemplo.</span></div></footer>
+
+<script>
+{
+/* ---------- piezas de dibujo (viewBox 1600 × 600, el piso empieza en y = 470) ---------- */
+const FL = 470;
+const C = { skin: ['#f1c7a3', '#d9a27a', '#a8714a', '#7a4b2c'], navy: '#132032', org: '#ff7417', up: '#2a62c4', beam: '#ff7a26', box: ['#c69c64', '#d6ad73', '#b98a52', '#e0bd85'] };
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+
+function shell(id, opts = {}) {
+  const win = opts.windows !== false;
+  return `<defs><linearGradient id="ce${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1726"/><stop offset="1" stop-color="#22324a"/></linearGradient>
+    <pattern id="rb${id}" width="22" height="40" patternUnits="userSpaceOnUse"><rect width="22" height="40" fill="#a7adb3"/><rect x="0" width="5" height="40" fill="#bfc5ca"/><rect x="15" width="4" height="40" fill="#8f969d"/></pattern></defs>
+    <rect width="1600" height="600" fill="url(#ce${id})"/>
+    ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 200} 40 l100 60 l100 -60" stroke="#3a4a62" stroke-width="4" fill="none"/>`).join('')}
+    <rect y="40" width="1600" height="8" fill="#3a4a62"/>
+    <rect y="130" width="1600" height="${FL - 130}" fill="url(#rb${id})"/>
+    ${win ? Array.from({ length: 8 }, (_, i) => `<rect x="${60 + i * 200}" y="150" width="130" height="34" rx="3" fill="#cfe3f3" opacity=".85"/>`).join('') : ''}
+    <rect y="${FL - 46}" width="1600" height="46" fill="#7d848b"/>
+    ${Array.from({ length: 9 }, (_, i) => `<rect x="${i * 200 - 6}" y="120" width="12" height="${FL - 120}" fill="#2d3646"/>`).join('')}`;
+}
+function floor() {
+  return `<defs><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d636b"/><stop offset="1" stop-color="#7a8088"/></linearGradient></defs>
+    <rect y="${FL}" width="1600" height="160" fill="url(#fl)"/><rect y="${FL + 52}" width="1600" height="7" fill="#f2c230" opacity=".9"/>
+    ${Array.from({ length: 9 }, (_, i) => `<path d="M${i * 200 + 40} ${FL} l-70 130" stroke="#4a5058" stroke-width="2"/>`).join('')}`;
+}
+function cartons(x, y, w, h, n = 3) {
+  let s = '', bw = w / n;
+  for (let r = 0; r < 2; r++) for (let i = 0; i < n; i++) { const hh = h / 2 - 2; s += `<rect x="${x + i * bw + 1}" y="${y - (r + 1) * (hh + 2)}" width="${bw - 3}" height="${hh}" rx="2" fill="${C.box[(i + r) % 4]}"/><rect x="${x + i * bw + bw / 2 - 4}" y="${y - (r + 1) * (hh + 2)}" width="7" height="${hh}" fill="#e7cf9f" opacity=".7"/>`; }
+  return `<rect x="${x}" y="${y}" width="${w}" height="8" fill="#a77b48"/>${s}`;
+}
+function sacks(x, y, w, h) {
+  let s = ''; for (let r = 0; r < 4; r++) for (let i = 0; i < 3; i++) s += `<rect x="${x + i * w / 3 + (r % 2) * 6}" y="${y - (r + 1) * h / 4}" width="${w / 3 - 8}" height="${h / 4 - 2}" rx="8" fill="${r % 2 ? '#ece6d8' : '#f6f2e8'}"/><rect x="${x + i * w / 3 + (r % 2) * 6}" y="${y - (r + 1) * h / 4 + h / 14}" width="${w / 3 - 8}" height="4" fill="#c0392b"/>`;
+  return `<rect x="${x}" y="${y}" width="${w}" height="8" fill="#a77b48"/>${s}`;
+}
+/* rack selectivo: parantes azules, vigas naranjas, carga por nivel; heat = colores por celda (mapa de calor) */
+function rack(x, w, levels, o = {}) {
+  const top = FL - levels * 92 - 20, bays = o.bays || 3, bw = w / bays; let s = '';
+  for (let l = 0; l < levels; l++) for (let b = 0; b < bays; b++) {
+    const y = FL - l * 92 - (l ? 10 : 0), cx = x + b * bw + 10;
+    if (o.heat) s += `<rect x="${cx - 4}" y="${y - 88}" width="${bw - 12}" height="${l ? 84 : 86}" rx="4" fill="${o.heat[(l * bays + b) % o.heat.length]}" opacity=".82"/>`;
+    if (rnd() < (o.fill ?? .85)) s += (o.sacks && (l + b) % 2 ? sacks : cartons)(cx, y - 2, bw - 20, 70);
+  }
+  for (let l = 1; l <= levels; l++) s += `<rect x="${x}" y="${FL - l * 92 - 10}" width="${w}" height="11" rx="2" fill="${C.beam}"/>`;
+  for (let b = 0; b <= bays; b++) s += `<rect x="${x + b * bw - 6}" y="${top}" width="12" height="${FL - top}" fill="${C.up}"/><rect x="${x + b * bw - 6}" y="${top}" width="4" height="${FL - top}" fill="#5c8ee0"/>`;
+  if (o.label) s += `<rect x="${x + w / 2 - 40}" y="${top - 34}" width="80" height="26" rx="5" fill="#132032"/><text x="${x + w / 2}" y="${top - 16}" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="15" fill="#fff">${o.label}</text>`;
+  return s;
+}
+/* persona geométrica: pies en (x, y); hold = qué lleva; hat = casco, gorro o pelo */
+function person(o) {
+  const d = o.dir || 1, sc = o.s || 1, sk = o.skin || C.skin[0], top = o.top || '#2a62c4', pants = o.pants || '#2d3646';
+  const A = { scanner: [[30, -124], [54, -146]], tablet: [[28, -122], [44, -140]], box: [[34, -118], [50, -128]], point: [[30, -184], [56, -212]], down: [[12, -118], [14, -96]], give: [[36, -130], [62, -136]], type: [[34, -116], [56, -118]] }[o.hold || 'down'];
+  const arm = (pts, col, dx = 0) => `<path d="M${8 + dx} -154 L${pts[0][0] + dx} ${pts[0][1]} L${pts[1][0] + dx} ${pts[1][1]}" stroke="${col}" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="${pts[1][0] + dx}" cy="${pts[1][1]}" r="7" fill="${sk}"/>`;
+  const prop = {
+    scanner: `<g transform="translate(54 -146)"><rect x="-4" y="-10" width="26" height="12" rx="4" fill="#1d232b"/><rect x="2" y="0" width="7" height="14" rx="3" fill="#1d232b"/><path d="M22 -4 L120 10" stroke="#ff3b3b" stroke-width="2.5" opacity=".75"/></g>`,
+    tablet: `<g transform="translate(40 -172) rotate(14)"><rect width="34" height="44" rx="5" fill="#1d232b"/><rect x="3" y="4" width="28" height="34" rx="2" fill="#7cc4ff"/><rect x="7" y="9" width="18" height="4" fill="#fff"/><rect x="7" y="17" width="12" height="4" fill="#ff7417"/></g>`,
+    box: `<g><rect x="22" y="-158" width="58" height="46" rx="3" fill="#c69c64"/><rect x="46" y="-158" width="10" height="46" fill="#e7cf9f"/></g>`,
+    give: `<g transform="translate(58 -158) rotate(-8)"><rect width="34" height="44" fill="#fff" stroke="#c8d0d8"/><rect x="5" y="7" width="20" height="3" fill="#c1121f"/><rect x="5" y="15" width="24" height="2" fill="#9aa5b1"/><rect x="5" y="21" width="24" height="2" fill="#9aa5b1"/><rect x="5" y="27" width="16" height="2" fill="#9aa5b1"/></g>`
+  }[o.hold] || '';
+  const head = o.hat === 'helmet' ? `<path d="M-19 -190a19 19 0 0 1 38 0z" fill="${o.hatc || '#f4c20d'}"/><rect x="-21" y="-193" width="44" height="6" rx="3" fill="${o.hatc || '#f4c20d'}"/>`
+    : o.hat === 'cap' ? `<path d="M-18 -192a18 17 0 0 1 36 0z" fill="${o.hatc || '#132032'}"/><rect x="4" y="-195" width="24" height="5" rx="2.5" fill="${o.hatc || '#132032'}"/>`
+    : o.hat === 'long' ? `<path d="M-18 -188a18 18 0 0 1 36 -2v-6c0-12-36-14-36 8z" fill="${o.hair || '#3b2a1e'}"/><path d="M-18 -192c-10 10-8 30 -2 38l8-4c-4-10-4-22 2-30z" fill="${o.hair || '#3b2a1e'}"/>`
+    : `<path d="M-18 -190a18 18 0 0 1 36 0c-6-6-26-8-36 0z" fill="${o.hair || '#1d232b'}"/><path d="M-18 -190a18 19 0 0 1 36 0h-8c-6-6-14-6-28 4z" fill="${o.hair || '#1d232b'}"/>`;
+  const vest = o.vest ? `<path d="M-22 -160h44v62h-44z" fill="${o.vest === true ? '#ff7417' : o.vest}" opacity=".95"/><rect x="-22" y="-134" width="44" height="5" fill="#e9eef2"/><rect x="-22" y="-116" width="44" height="5" fill="#e9eef2"/>` : '';
+  return `<g transform="translate(${o.x} ${o.y}) scale(${sc * d} ${sc})">
+    <ellipse cy="2" rx="40" ry="7" fill="#000" opacity=".2"/>
+    ${arm([[-2, -118], [-4, -98]], shade(top), -6)}
+    <rect x="-17" y="-94" width="15" height="92" rx="7" fill="${pants}"/><rect x="2" y="-94" width="15" height="92" rx="7" fill="${shade(pants)}"/>
+    <rect x="-20" y="-9" width="22" height="10" rx="4" fill="#161b22"/><rect x="0" y="-9" width="22" height="10" rx="4" fill="#161b22"/>
+    <rect x="-23" y="-170" width="46" height="84" rx="17" fill="${top}"/>${vest}
+    <rect x="-5" y="-176" width="10" height="10" fill="${sk}"/><circle cy="-190" r="18" fill="${sk}"/><circle cx="10" cy="-191" r="2" fill="#161b22"/><path d="M8 -181q5 3 9 -1" stroke="#7a3b2a" stroke-width="2" fill="none"/>
+    ${head}${o.hold === 'box' ? arm(A, top) + prop : prop + arm(A, top)}</g>`;
+}
+function shade(c) { const n = parseInt(c.slice(1), 16), f = v => Math.max(0, Math.round(v * .78)); return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(v => f(v).toString(16).padStart(2, '0')).join(''); }
+function forklift(x, s = 1, d = 1, load = true) {
+  return `<g transform="translate(${x} ${FL}) scale(${s * d} ${s})"><ellipse cy="4" rx="120" ry="10" fill="#000" opacity=".22"/>
+    <rect x="-96" y="-290" width="12" height="290" fill="#2d3646"/><rect x="-108" y="-290" width="10" height="290" fill="#3a4454"/>
+    <rect x="-176" y="-60" width="86" height="8" fill="#2d3646"/>${load ? `<g transform="translate(-176 -60)">${cartons(0, 0, 84, 90, 3)}</g>` : ''}
+    <path d="M-84 -120h120l40 40v66h-160z" fill="#f4b400"/><rect x="-74" y="-250" width="8" height="130" fill="#2d3646"/><rect x="40" y="-250" width="8" height="150" fill="#2d3646"/><rect x="-78" y="-256" width="130" height="10" rx="4" fill="#2d3646"/>
+    <rect x="44" y="-92" width="44" height="52" rx="8" fill="#d99a00"/>
+    <g><rect x="-30" y="-186" width="40" height="64" rx="14" fill="#ff7417"/><rect x="-30" y="-166" width="40" height="5" fill="#e9eef2"/><circle cx="-10" cy="-204" r="16" fill="#d9a27a"/><path d="M-27 -206a17 17 0 0 1 34 0z" fill="#f4c20d"/><rect x="-29" y="-209" width="38" height="5" rx="2.5" fill="#f4c20d"/><path d="M-2 -168 L30 -150 L44 -166" stroke="#ff7417" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="-36" y="-124" width="52" height="10" rx="4" fill="#2d3646"/></g>
+    <circle cx="-56" cy="-18" r="28" fill="#1d232b"/><circle cx="-56" cy="-18" r="11" fill="#9aa5b1"/><circle cx="54" cy="-18" r="24" fill="#1d232b"/><circle cx="54" cy="-18" r="9" fill="#9aa5b1"/></g>`;
+}
+function truck(x, s = 1, d = 1) {
+  return `<g transform="translate(${x} ${FL}) scale(${s * d} ${s})"><ellipse cy="4" rx="330" ry="10" fill="#000" opacity=".22"/>
+    <rect x="-300" y="-250" width="470" height="200" rx="6" fill="#eef2f6"/>${Array.from({ length: 22 }, (_, i) => `<rect x="${-296 + i * 21}" y="-246" width="4" height="192" fill="#d5dde5"/>`).join('')}
+    <rect x="-300" y="-58" width="470" height="14" fill="#2d3646"/><rect x="180" y="-200" width="120" height="156" rx="16" fill="#c0392b"/><rect x="232" y="-188" width="58" height="54" rx="6" fill="#16222f"/><rect x="290" y="-70" width="18" height="24" rx="4" fill="#1d232b"/>
+    ${[-250, -190, 70, 240].map(cx => `<circle cx="${cx}" cy="-22" r="26" fill="#1d232b"/><circle cx="${cx}" cy="-22" r="10" fill="#b9c0c8"/>`).join('')}</g>`;
+}
+function door(x, w = 300, open = true) { return `<rect x="${x}" y="${FL - 300}" width="${w}" height="300" fill="${open ? '#1c2838' : '#8f969d'}"/><rect x="${x}" y="${FL - 312}" width="${w}" height="14" fill="#f4c20d"/>${open ? '' : Array.from({ length: 12 }, (_, i) => `<rect x="${x}" y="${FL - 300 + i * 25}" width="${w}" height="3" fill="#7d848b"/>`).join('')}`; }
+function pallet(x, kind = 'box', w = 110) { return `<g transform="translate(${x} ${FL})">${kind === 'sack' ? sacks(0, 0, w, 110) : cartons(0, 0, w, 100, 3)}<rect x="-2" y="-112" width="${w + 4}" height="112" fill="#e8f0f8" opacity=".14"/></g>`; }
+function counter(x, w) { return `<rect x="${x}" y="${FL - 150}" width="${w}" height="150" fill="#ff7417"/><rect x="${x - 10}" y="${FL - 162}" width="${w + 20}" height="16" rx="4" fill="#132032"/><rect x="${x + 20}" y="${FL - 120}" width="${w - 40}" height="8" fill="#ffb27a"/>`; }
+function monitor(x, txt) { return `<g transform="translate(${x} ${FL - 162})"><rect x="-6" y="-14" width="12" height="14" fill="#2d3646"/><rect x="-70" y="-104" width="140" height="92" rx="8" fill="#1d232b"/><rect x="-62" y="-96" width="124" height="76" rx="4" fill="#fff"/><text y="-52" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="19" fill="#132032">${txt}</text><rect x="-44" y="-40" width="88" height="10" rx="3" fill="#ff7417"/></g>`; }
+function shelfWall(x, w) { let s = `<rect x="${x}" y="200" width="${w}" height="${FL - 246}" fill="#e9edf1"/>`; for (let r = 0; r < 4; r++) { const y = 250 + r * 55; s += `<rect x="${x}" y="${y}" width="${w}" height="6" fill="#9aa5b1"/>`; for (let i = 0; i < w / 34 - 1; i++) s += `<rect x="${x + 8 + i * 34}" y="${y - 34}" width="26" height="34" rx="3" fill="${['#ff7417', '#2a62c4', '#22a55b', '#f4c20d', '#c0392b', '#7d58cb'][(i + r * 2) % 6]}" opacity=".88"/>`; } return s; }
+function board(x, w) {
+  const st = [['Pendiente', '#2a62c4'], ['En picking', '#ff7417'], ['Completo', '#22a55b'], ['Despachado', '#7d58cb']];
+  return `<rect x="${x}" y="210" width="${w}" height="200" rx="10" fill="#132032"/>${st.map(([t, c], i) => `<text x="${x + 24 + i * (w - 30) / 4}" y="242" font-family="Inter,sans-serif" font-weight="700" font-size="17" fill="#c9d3df">${t}</text>${Array.from({ length: 3 - (i % 2) }, (_, k) => `<rect x="${x + 24 + i * (w - 30) / 4}" y="${258 + k * 46}" width="${(w - 30) / 4 - 22}" height="36" rx="6" fill="#fff"/><rect x="${x + 24 + i * (w - 30) / 4}" y="${258 + k * 46}" width="7" height="36" rx="3" fill="${c}"/><rect x="${x + 40 + i * (w - 30) / 4}" y="${270 + k * 46}" width="60" height="6" fill="#9aa5b1"/>`).join('')}`).join('')}`;
+}
+function blueprint() {
+  let s = `<rect width="1600" height="600" fill="#132a4a"/>`;
+  for (let x = 0; x <= 1600; x += 40) s += `<rect x="${x}" width="1" height="600" fill="#2b4a74"/>`;
+  for (let y = 0; y <= 600; y += 40) s += `<rect y="${y}" width="1600" height="1" fill="#2b4a74"/>`;
+  s += `<rect x="260" y="70" width="1080" height="380" fill="none" stroke="#9cc2ff" stroke-width="4"/>`;
+  [[340, 130], [340, 160], [340, 250], [340, 280]].forEach(([x, y]) => { s += `<rect x="${x}" y="${y}" width="460" height="26" fill="none" stroke="#ff9a52" stroke-width="3"/>`; });
+  s += `<rect x="860" y="130" width="380" height="60" fill="#22d3ee" opacity=".25" stroke="#22d3ee" stroke-width="3"/><path d="M340 228h460" stroke="#fff" stroke-dasharray="8 6"/><text x="570" y="222" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="18" fill="#fff">pasillo 3,2 m</text>`;
+  s += [440, 700, 960, 1180].map(x => `<rect x="${x}" y="58" width="80" height="12" fill="#f4c20d"/>`).join('') + `<text x="800" y="490" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="22" fill="#9cc2ff">40 × 60 m</text>`;
+  return s;
+}
+function desk(x) { return `<rect x="${x}" y="${FL - 140}" width="260" height="14" rx="4" fill="#2d3646"/><rect x="${x + 20}" y="${FL - 126}" width="10" height="126" fill="#2d3646"/><rect x="${x + 230}" y="${FL - 126}" width="10" height="126" fill="#2d3646"/><g transform="translate(${x + 120} ${FL - 140})"><path d="M-70 0h140l-10 -4h-120z" fill="#9aa5b1"/><rect x="-60" y="-86" width="120" height="82" rx="5" fill="#1d232b"/><rect x="-54" y="-80" width="108" height="70" fill="#132a4a"/><rect x="-44" y="-70" width="60" height="8" fill="#ff9a52"/><rect x="-44" y="-56" width="60" height="8" fill="#ff9a52"/><rect x="24" y="-70" width="22" height="22" fill="#22d3ee" opacity=".6"/></g>`; }
+function pin(x, y) { return `<g transform="translate(${x} ${y})"><path d="M0 0 L0 70" stroke="#22d3ee" stroke-width="4"/><path d="M0 0c-22-26-30-38-30-52a30 30 0 0 1 60 0c0 14-8 26-30 52z" fill="#22d3ee"/><circle cy="-52" r="10" fill="#fff"/><rect x="-62" y="-122" width="124" height="34" rx="17" fill="#082f3a" stroke="#22d3ee" stroke-width="3"/><text y="-99" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="17" fill="#fff">R01-S02-A2</text></g>`; }
+const HEAT = ['#bea5ff', '#a78bf2', '#9271de', '#7d58cb', '#693cb8'];
+
+/* ---------- escenas: [fondo, medio, frente] ---------- */
+const P = (o) => person(o);
+const SCENES = {
+  hero: () => [shell('h') + door(1300, 240, false), floor() + rack(60, 520, 3, { label: 'R01', sacks: true }) + rack(640, 430, 3, { label: 'R02', bays: 3 }) + pallet(1150, 'sack') + pallet(1290),
+    P({ x: 430, y: 560, s: 1.25, hat: 'helmet', vest: true, hold: 'scanner', skin: C.skin[1] }) + forklift(1020, 1, -1) + P({ x: 1420, y: 572, s: 1.3, dir: -1, hat: 'long', top: '#132032', pants: '#3a4454', hold: 'tablet', skin: C.skin[0] })],
+  ventas: () => [shell('v', { windows: false }) + shelfWall(60, 620) + shelfWall(800, 700), floor() + P({ x: 470, y: FL - 20, s: 1.2, hat: 'long', top: '#ffffff', pants: '#132032', hold: 'give', skin: C.skin[0], hair: '#5a3a24' }) + counter(140, 520) + monitor(270, '$299.655'),
+    P({ x: 780, y: 575, s: 1.3, dir: -1, hat: 'helmet', hatc: '#ffffff', top: '#6b7480', pants: '#2b4a74', hold: 'down', skin: C.skin[2] }) + P({ x: 940, y: 578, s: 1.22, dir: -1, hat: 'hair', top: '#22a55b', pants: '#2d3646', hold: 'box', skin: C.skin[1] })],
+  pedidos: () => [shell('p') + board(300, 1000), floor() + pallet(160) + pallet(1360, 'sack'),
+    P({ x: 1080, y: 575, s: 1.3, hat: 'long', top: '#132032', hold: 'tablet', skin: C.skin[3], hair: '#161b22' }) + P({ x: 1340, y: 570, s: 1.25, dir: -1, hat: 'helmet', vest: true, hold: 'scanner', skin: C.skin[0] })],
+  recepcion: () => [shell('r') + door(140, 420) + `<g transform="translate(350 0) scale(.9 .9) translate(0 52)">${truck(0, 1, -1)}</g>`, floor() + pallet(1100) + pallet(1230, 'sack') + pallet(1360),
+    P({ x: 640, y: 575, s: 1.3, dir: -1, hat: 'helmet', vest: true, hold: 'box', skin: C.skin[2] }) + P({ x: 860, y: 578, s: 1.24, dir: -1, hat: 'cap', top: '#2a62c4', hold: 'scanner', skin: C.skin[1] })],
+  picking: () => [shell('k'), floor() + rack(40, 700, 3, { label: 'R01', sacks: true }) + rack(820, 640, 3, { label: 'R02' }) + `<g transform="translate(600 ${FL})"><rect x="-70" y="-120" width="140" height="80" rx="6" fill="#2d3646"/><g transform="translate(-60 -120)">${cartons(0, 0, 120, 60, 3)}</g><circle cx="-50" cy="-18" r="16" fill="#1d232b"/><circle cx="50" cy="-18" r="16" fill="#1d232b"/><rect x="60" y="-170" width="8" height="140" fill="#2d3646"/></g>`,
+    forklift(300, 1.05, 1) + P({ x: 1180, y: 575, s: 1.3, dir: -1, hat: 'helmet', vest: true, hold: 'scanner', skin: C.skin[3] })],
+  diseno: () => [blueprint(), desk(560),
+    P({ x: 520, y: 575, s: 1.3, hat: 'hair', top: '#ff7417', pants: '#132032', hold: 'type', skin: C.skin[1] }) + P({ x: 960, y: 575, s: 1.25, dir: -1, hat: 'long', top: '#2a62c4', hold: 'point', skin: C.skin[0], hair: '#a0602a' })],
+  calor: () => [shell('c'), floor() + rack(80, 640, 3, { heat: HEAT.concat(HEAT.slice().reverse()), label: 'R01', fill: .7 }) + rack(800, 560, 3, { heat: [HEAT[0], HEAT[1], HEAT[0], HEAT[2], HEAT[1], HEAT[0], HEAT[0], HEAT[1], HEAT[0]], label: 'R02', fill: .7 }) + pin(390, 70),
+    P({ x: 1400, y: 575, s: 1.3, dir: -1, hat: 'cap', hatc: '#ff7417', top: '#132032', hold: 'point', skin: C.skin[2] })],
+  despacho: () => [shell('d') + door(820, 640), floor() + `<g transform="translate(1100 0)">${truck(0, .95, 1)}</g>` + pallet(160) + pallet(290, 'sack'),
+    P({ x: 520, y: 575, s: 1.3, hat: 'helmet', vest: true, hold: 'give', skin: C.skin[1] }) + P({ x: 740, y: 578, s: 1.26, dir: -1, hat: 'cap', hatc: '#c0392b', top: '#4b5a6e', pants: '#1d232b', hold: 'down', skin: C.skin[2] })]
+};
+const SPEED = [.22, .1, -.04];
+
+/* ---------- módulos ---------- */
+const MODS = [
+  { id: 'ventas', who: 'V', role: 'Vendedora en el mesón', t: 'Ventas y caja', isNew: true,
+    p: 'Arma la venta en tres pasos: cliente, productos y documento. Ve el stock disponible antes de prometer y, al confirmar, el pedido llega solo a bodega para prepararlo.',
+    li: ['Boleta o factura, retiro en tienda o despacho, cinco formas de pago', 'Clientes guardados con RUT, giro y dirección', 'Caja del día por forma de pago y cierre imprimible', 'Rol Vendedor: entra directo a Ventas'],
+    img: [['ventas', 'Nueva venta: cliente, productos y total con IVA'], ['caja', 'Caja y ventas del día']] },
+  { id: 'pedidos', who: 'S', role: 'Supervisora de bodega', t: 'Pedidos', isNew: true, flip: true,
+    p: 'Cada venta confirmada aparece como pedido pendiente, con su boleta o factura marcada. La supervisora genera el picking por recorrido y lo asigna a un operario.',
+    li: ['Los pedidos nacen en Ventas: sin importar planillas CSV', 'Anular una venta quita su pedido de bodega', 'Estados: pendiente, en picking, completo, cargado, despachado'],
+    img: [['pedidos', 'Pedidos con su estado y avance']] },
+  { id: 'recepcion', who: 'O', role: 'Operario en el andén', t: 'Recepción',
+    p: 'El camión del proveedor llega al andén. El operario recibe contra la orden de compra, imprime las etiquetas LPN y deja cada pallet listo para ubicar.',
+    li: ['Recepción contra orden de compra, con guía de entrada GE', 'Etiqueta LPN por pallet o bulto', 'Ubicación sugerida según la rotación'],
+    img: [['recepcion', 'Recepción por unidad o por bulto']] },
+  { id: 'picking', who: 'O', role: 'Operario con su pistola', t: 'Ubicar y picking', flip: true,
+    p: 'El operario sigue la ruta: va a la ubicación, la escanea, escanea el producto y confirma la cantidad. Lo preparado queda en su zona de despacho.',
+    li: ['Lista ordenada por recorrido: rack, sección y altura', 'Escaneo de ubicación, producto o LPN', 'Faltantes registrados con su motivo'],
+    img: [['picking', 'Picking guiado paso a paso']] },
+  { id: 'diseno', who: 'A', role: 'Administrador diseñando la nave', t: 'Diseño de la bodega 3D', isNew: true,
+    p: 'Se ingresan ancho, largo y alto de la nave y aparece el piso con sus portones y la franja de recepción y despacho. Después los racks se arrastran a su lugar.',
+    li: ['Asistente de medidas con plano previo', 'Planta 2D, cuadrícula, imán y cotas de pasillo', 'Bloques de racks con pasillo, alinear y deshacer', 'Muros exteriores en gris estándar'],
+    img: [['medidas', 'Medidas de la nave'], ['editor', 'Editor con cotas de pasillo']] },
+  { id: 'calor', who: 'J', role: 'Jefe de bodega revisando', t: 'Layout y mapa de calor', isNew: true, flip: true,
+    p: 'Filtra el layout por producto, familia u ocupación y colorea cada posición según cuánto sale de ella. Lo buscado se marca en celeste con un pin y su código.',
+    li: ['Calor de salidas en violeta, que no se confunde con los racks', 'Ranking de ubicaciones y productos con clase ABC', 'Aviso cuando lo que más sale está en altura'],
+    img: [['calor', 'Calor de salidas en la vista por ubicación'], ['buscar', 'Ubicación buscada en la bodega 3D']] },
+  { id: 'despacho', who: 'D', role: 'Despachador y chofer', t: 'Despacho y documentos', isNew: true,
+    p: 'Se escanea la carga al subir al camión y se confirma. Salen la guía del camión, una guía por cliente y la factura o boleta de cada venta, solo por lo despachado.',
+    li: ['Factura o boleta con neto, IVA 19 % y referencias', 'Guía de despacho por cliente con patente y chofer', 'Documentos: guías, facturas y boletas en un solo lugar'],
+    note: 'Son documentos internos de UBIKA. Para validez ante el SII se emiten como DTE en un facturador certificado.',
+    img: [['factura', 'Factura emitida al despachar']] }
+];
+const win = (src, cap) => `<figure class="win" data-speed="-.05" style="margin:0"><div class="bar"><b></b><b></b><b></b><span>${cap}</span></div><img src="img/${src}.webp" alt="${cap}" loading="lazy"></figure>`;
+document.getElementById('mods').innerHTML = MODS.map(m => `
+  <section class="scene" id="${m.id}" data-scene="${m.id}" aria-label="Escena: ${m.role}"></section>
+  <article class="mod pad${m.flip ? ' flip' : ''}" aria-labelledby="t-${m.id}"><div class="wrap">
+    <div class="txt"><div class="who"><i>${m.who}</i>${m.role}</div><h2 id="t-${m.id}">${m.t}${m.isNew ? '<span class="new">Nuevo</span>' : ''}</h2><p>${m.p}</p><ul>${m.li.map(x => `<li>${x}</li>`).join('')}</ul>${m.note ? `<p class="note">${m.note}</p>` : ''}</div>
+    <div class="shots">${m.img.length > 1 ? `${win(m.img[0][0], m.img[0][1])}<div class="pair">${m.img.slice(1).map(([s, c]) => win(s, c)).join('')}<p class="cap">${m.img.map(i => i[1]).join(' · ')}.</p></div>` : win(m.img[0][0], m.img[0][1])}</div>
+  </div></article>`).join('');
+
+/* cada escena: tres capas (fondo, medio, frente) que se desplazan a distinta velocidad */
+document.querySelectorAll('[data-scene]').forEach(el => {
+  seed = el.id.length * 977 + 13;
+  SCENES[el.dataset.scene]().forEach((g, i) => {
+    el.insertAdjacentHTML('beforeend', `<div class="L" data-speed="${SPEED[i]}" aria-hidden="true"><svg viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">${g}</svg></div>`);
+  });
+});
+const layers = [...document.querySelectorAll('[data-speed]')], rm = matchMedia('(prefers-reduced-motion: reduce)');
+let ticking = false;
+const update = () => {
+  ticking = false;
+  if (rm.matches) return;
+  const vh = innerHeight;
+  for (const l of layers) {
+    const host = l.closest('.scene') || l, r = host.getBoundingClientRect();
+    if (r.bottom < -200 || r.top > vh + 200) continue;
+    const c = r.top + r.height / 2 - vh / 2;
+    l.style.transform = `translate3d(0,${(c * +l.dataset.speed).toFixed(1)}px,0)`;
+  }
+};
+const ask = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+addEventListener('scroll', ask, { passive: true });
+addEventListener('resize', ask);
+update();
+}
+</script>
