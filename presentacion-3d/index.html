@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>UBIKA en 3D</title>
-<meta name="claude:search" content="Presentación interactiva de UBIKA, un software de gestión de bodega con el diseño claro de la app: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos sobre el modelo abren la descripción y la pantalla real de cada módulo, y se puede girar la bodega. Sigue con un recorrido por las pantallas de la app, los módulos, los códigos de ubicación, tres planes con precio, preguntas frecuentes y un enlace para probar la demo. Parecida a una landing page de producto con recorrido 3D guiado.">
+<meta name="claude:search" content="Presentación interactiva de UBIKA, un software de gestión de bodega con el diseño claro de la app: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos sobre el modelo abren la descripción y la pantalla real de cada módulo, y se puede girar la bodega. Sigue con un recorrido por las pantallas de la app, los módulos, los códigos de ubicación, tres planes con precio y preguntas frecuentes. Parecida a una landing page de producto con recorrido 3D guiado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -284,7 +284,7 @@ footer .brand{box-shadow:none;background:none;padding:0;height:auto}
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="UBIKA, volver al inicio"><svg class="logo"><use href="#ub-i"/></svg><svg class="w" aria-hidden="true"><use href="#ub-w"/></svg></a>
     <nav class="pills" aria-label="Secciones"><a href="#inicio" data-nav="recorrido">Recorrido</a><a href="#app" data-nav="app">La app</a><a href="#modulos" data-nav="modulos">Módulos</a><a href="#estandar" data-nav="estandar">Para quién</a><a href="#planes" data-nav="planes">Planes</a><a href="#preguntas" data-nav="preguntas">Preguntas</a></nav>
-    <div class="acts2"><a class="btn soft" href="https://clapsdmccontacto-gif.github.io/ubika-demo/app/"><i data-lucide="smartphone"></i><span>Probar la app</span></a><a class="btn dark" href="#planes">Ver planes</a></div>
+    <div class="acts2"><a class="btn dark" href="#planes">Ver planes</a></div>
   </div>
 </header>
 
@@ -304,7 +304,7 @@ footer .brand{box-shadow:none;background:none;padding:0;height:auto}
       <h1><svg class="lock" viewBox="0 0 1000 660" aria-label="UBIKA" role="img"><use href="#ub-i" x="317" y="0" width="366" height="394"/><use href="#ub-w" x="0" y="440" width="1000" height="214"/></svg></h1>
       <p class="tag rv">Cada producto en su lugar.</p>
       <p class="rv">La app de bodega que diseña tu nave en 3D, recibe, ubica, vende, prepara y despacha con sus documentos. Baja y mira cómo se arma la bodega, paso a paso.</p>
-      <div class="acts rv"><button class="btn dark" type="button" data-go="1"><i data-lucide="arrow-down"></i>Empezar el recorrido</button><a class="btn soft" href="https://clapsdmccontacto-gif.github.io/ubika-demo/app/"><i data-lucide="smartphone"></i>Probar la app</a></div>
+      <div class="acts rv"><button class="btn dark" type="button" data-go="1"><i data-lucide="arrow-down"></i>Empezar el recorrido</button><a class="btn soft" href="#planes">Ver planes</a></div>
       <div class="chips rv" data-c="0"></div>
       <ul class="facts rv"><li><b>12</b> módulos</li><li><b>4</b> roles</li><li>Funciona <b>sin internet</b></li></ul>
     </div></article>
@@ -445,8 +445,8 @@ footer .brand{box-shadow:none;background:none;padding:0;height:auto}
 
 <section class="sec pad end" aria-labelledby="endT">
   <div class="wrap box">
-    <div><h2 id="endT">Arma tu bodega en UBIKA.</h2><p>Prueba la demo con una bodega de ejemplo: tus datos quedan solo en tu teléfono.</p></div>
-    <div class="acts"><a class="btn dark" href="https://clapsdmccontacto-gif.github.io/ubika-demo/app/"><i data-lucide="smartphone"></i>Probar la app</a><a class="btn soft" href="#planes">Ver planes</a><button class="btn soft" type="button" data-go="1"><i data-lucide="rotate-ccw"></i>Ver el recorrido</button></div>
+    <div><h2 id="endT">Arma tu bodega en UBIKA.</h2><p>Diseña tu nave, ordena tus racks y despacha con sus documentos, todo en una sola app.</p></div>
+    <div class="acts"><a class="btn dark" href="#planes">Ver planes</a><button class="btn soft" type="button" data-go="1"><i data-lucide="rotate-ccw"></i>Ver el recorrido</button></div>
   </div>
 </section>
 </main>
@@ -569,13 +569,12 @@ const GROUPS = [
   ['Roles', 'users', ['Administrador', 'Supervisor', 'Operario', 'Vendedor']]
 ];
 $('#groups').innerHTML = GROUPS.map(([h, ic, li]) => `<div class="box rv"><h3><span class="tile"><i data-lucide="${ic}"></i></span>${h}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
-const APP = 'https://clapsdmccontacto-gif.github.io/ubika-demo/app/';
 const PLANS = [
   { n: 'Bodega', pr: '$39.990', lim: '1 bodega · hasta 3 usuarios', d: 'Para ordenar la bodega y saber dónde está cada cosa.', li: ['Diseño 3D de la nave y sus racks', 'Maestro de productos y stock por ubicación', 'Recepción con guía de entrada', 'Ubicar con código de posición', 'Picking guiado por recorrido', 'Despacho con guía', 'Conteo cíclico con ajustes', 'Etiquetas LPN', 'Sin internet y sincronizada en la nube'] },
   { n: 'Operación', hot: 1, pr: '$89.990', lim: '1 bodega · hasta 10 usuarios', d: 'Para vender en el mesón y despachar desde la misma app.', li: ['Todo lo de Bodega, y además:', 'Ventas y caja con clientes', 'Pedidos desde cada venta', 'Factura, boleta y guías internas', 'Layout y mapa de calor con ABC', 'Abastecimiento y órdenes de compra', 'Pallets con su contenido', 'Usuarios por rol', 'Tablero de pedidos para TV'] },
   { n: 'Empresa', pr: '$179.990', lim: 'Hasta 3 bodegas · usuarios sin límite', d: 'Para varias bodegas o sucursales que trabajan conectadas.', li: ['Todo lo de Operación, y además:', 'Varias bodegas y sucursales', 'Abastecimiento por sucursal', 'Alertas de stock', 'Importar productos y ubicaciones', 'Respaldo y exportación Excel o JSON', 'Bodega adicional: $49.990 + IVA al mes'] }
 ];
-$('#plans').innerHTML = PLANS.map(p => `<article class="plan box rv${p.hot ? ' hot' : ''}"><span class="badge"${p.hot ? '' : ' style="visibility:hidden" aria-hidden="true"'}>Recomendado</span><h3>${p.n}</h3><p>${p.d}</p><p class="price">${p.pr}<span>+ IVA al mes</span></p><p class="lim">${p.lim}</p><ul>${p.li.map(x => `<li${/y además/.test(x) ? ' class="all"' : ''}>${x}</li>`).join('')}</ul><a class="btn ${p.hot ? 'dark' : 'soft'}" href="${APP}">Probar la demo</a></article>`).join('');
+$('#plans').innerHTML = PLANS.map(p => `<article class="plan box rv${p.hot ? ' hot' : ''}"><span class="badge"${p.hot ? '' : ' style="visibility:hidden" aria-hidden="true"'}>Recomendado</span><h3>${p.n}</h3><p>${p.d}</p><p class="price">${p.pr}<span>+ IVA al mes</span></p><p class="lim">${p.lim}</p><ul>${p.li.map(x => `<li${/y además/.test(x) ? ' class="all"' : ''}>${x}</li>`).join('')}</ul></article>`).join('');
 
 /* ---------- pasos, riel y fichas ---------- */
 const steps = $$('.step'), N = steps.length;
