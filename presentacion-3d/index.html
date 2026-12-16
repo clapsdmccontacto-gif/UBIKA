@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <title>UBIKA en 3D</title>
-<meta name="claude:search" content="Presentación interactiva de UBIKA, un software de gestión de bodega, en blanco y minimalista: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos sobre el modelo abren la descripción y la pantalla real de cada módulo, y se puede girar la bodega. Sigue con las pantallas de la app, los módulos, los códigos de ubicación, tres planes con precio y preguntas frecuentes. Parecida a una landing page de producto con recorrido 3D guiado.">
+<meta name="claude:search" content="Presentación interactiva de UBIKA, un programa de gestión de bodega para Windows, en blanco y minimalista: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos sobre el modelo abren la descripción y la pantalla real de cada módulo. Explica cómo se instala, se activa con clave de licencia y guarda cada documento en carpetas, y termina con los tres planes, sus límites y preguntas frecuentes. Parecida a la página de producto de un software de escritorio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -192,9 +192,14 @@ a{color:inherit}button{font:inherit;color:inherit}img{max-width:100%}
 .tabs button[aria-selected=true]{color:#fff}
 .screen{position:relative}
 .win{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh-l)}
-.win .wb{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:500}
-.win .wb b{width:10px;height:10px;border-radius:50%;background:var(--line2)}
-.win .wb span{margin:0 auto;padding:3px 14px;border-radius:999px;background:var(--s1);font-family:var(--mono);font-size:11.5px;transform:translateX(-24px)}
+.win .wb{display:flex;align-items:center;gap:9px;height:36px;padding:0 0 0 12px;border-bottom:1px solid var(--line);color:var(--txt);font-size:12.5px;font-weight:500}
+.win .wb .wl{width:15px;height:16px;color:var(--ink)}
+.win .wb i{width:46px;height:36px;display:grid;place-items:center;margin-left:auto;background:center/10px no-repeat}
+.win .wb i+i{margin-left:0}
+.win .wb i:nth-of-type(1){background-image:linear-gradient(var(--txt),var(--txt));background-size:10px 1px}
+.win .wb i:nth-of-type(2){background-image:none;box-shadow:inset 0 0 0 1px transparent;position:relative}.win .wb i:nth-of-type(2)::after{content:'';width:9px;height:9px;border:1px solid var(--txt)}
+.win .wb i:nth-of-type(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='%232b2b2e' stroke-width='1'%3E%3Cpath d='M0 0l10 10M10 0 0 10'/%3E%3C/svg%3E")}
+.win .wb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .view{position:relative;aspect-ratio:1440/900;background:#f4f4f4;overflow:hidden}
 .view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.02);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
 .view img.on{opacity:1;transform:none}
@@ -211,6 +216,46 @@ a{color:inherit}button{font:inherit;color:inherit}img{max-width:100%}
 .stat span{display:block;margin-top:12px;color:var(--muted);font-size:15px;max-width:22ch}
 @media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){margin-top:28px}}
 
+/* instalación */
+.how{list-style:none;margin:0 0 clamp(40px,5vw,64px);padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:h}
+.how li{counter-increment:h;position:relative;padding-top:58px}
+.how li::before{content:counter(h);position:absolute;left:0;top:0;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#fff;font-weight:700;font-size:16px}
+.how li:not(:last-child)::after{content:'';position:absolute;left:52px;right:-16px;top:20px;height:1px;background:var(--line2)}
+.how b{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:18px;font-weight:600;letter-spacing:-.02em}
+.how b svg{width:18px;height:18px;color:var(--c1)}
+.how span{display:block;margin-top:8px;color:var(--muted);font-size:15px}
+.how code{font:600 13px var(--mono);color:var(--ink);background:var(--s1);padding:1px 6px;border-radius:6px;white-space:nowrap}
+@media(max-width:900px){.how{grid-template-columns:repeat(2,minmax(0,1fr))}.how li::after{display:none}}
+@media(max-width:480px){.how{grid-template-columns:minmax(0,1fr)}}
+.demo2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+.lic,.tree{border-radius:16px;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh-l);overflow:hidden}
+.wb2{display:flex;align-items:center;gap:9px;height:34px;padding:0 0 0 12px;border-bottom:1px solid var(--line);font-size:12.5px;font-weight:500;color:var(--txt)}
+.wb2 .wl{width:14px;height:15px;color:var(--ink)}
+.wb2 i:not(.fold){margin-left:auto;width:46px;height:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' stroke='%232b2b2e' stroke-width='1'%3E%3Cpath d='M0 0l10 10M10 0 0 10'/%3E%3C/svg%3E") center/10px no-repeat}
+.wb2 .fold,.tree li i{width:16px;height:13px;border-radius:2px 3px 3px 3px;background:linear-gradient(#ffcf5c,#f5b52e);position:relative;flex:none}
+.wb2 .fold::before,.tree li i::before{content:'';position:absolute;left:0;top:-2px;width:7px;height:3px;border-radius:2px 2px 0 0;background:#f5b52e}
+.lb{padding:28px 30px 30px}
+.lk{display:flex;align-items:center;gap:8px;color:var(--ink)}.lk .i{width:24px;height:26px}.lk .w{width:68px;height:15px}
+.lic h3{font-size:26px;letter-spacing:-.03em;margin-top:22px}.lic h3 em{font-style:normal;color:var(--c1)}
+.lic p{margin:8px 0 0;color:var(--muted);font-size:14.5px}
+.lp{display:inline-flex;align-items:center;gap:7px;margin-top:14px;padding:5px 11px;border-radius:999px;background:var(--s1);font-size:12.5px;font-weight:600;color:var(--ink)}
+.lp i{width:7px;height:7px;border-radius:50%;background:var(--c1)}
+.lin{display:flex;align-items:center;height:48px;margin-top:20px;padding:0 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--c1),0 0 0 4px var(--c1-soft);font:600 15px var(--mono);letter-spacing:.03em;color:var(--ink);white-space:nowrap;overflow:hidden}
+.lin b{width:2px;height:20px;background:var(--ink);margin-left:2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.lbtn{margin-top:12px;height:46px;border-radius:999px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px;transition:background .3s}
+.lbtn.ok{background:var(--c3)}
+.lok{color:#1f8f5f!important;font-weight:600;opacity:0;transition:opacity .4s}
+.lok.on{opacity:1}
+.tree ul{list-style:none;margin:0;padding:10px 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 10px}
+.tree li{display:flex;align-items:center;gap:10px;min-height:34px;padding:0 10px;border-radius:8px;font-size:14px;color:var(--ink)}
+.tree li small{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap}
+.tree li.new{background:var(--c1-soft)}
+.tree li.new small{color:var(--c1-ink);font-weight:600}
+.tnote{display:flex;align-items:center;gap:8px;margin:0;padding:12px 18px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.tnote svg{width:16px;height:16px;color:var(--c3)}
+@media(max-width:900px){.demo2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:460px){.tree ul{grid-template-columns:minmax(0,1fr)}}
 /* flujo */
 .track{position:relative;height:2px;background:var(--line);margin-bottom:34px;border-radius:2px}
 .track i{position:absolute;inset:0;background:var(--c1);transform-origin:left;transform:scaleX(0);border-radius:2px}
@@ -320,7 +365,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 <header class="nav pad" id="nav">
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="UBIKA, volver al inicio"><svg class="logo"><use href="#ub-i"/></svg><svg class="word" aria-hidden="true"><use href="#ub-w"/></svg></a>
-    <nav class="links" aria-label="Secciones"><i aria-hidden="true"></i><a href="#inicio" data-nav="recorrido">Recorrido</a><a href="#app" data-nav="app">La app</a><a href="#modulos" data-nav="modulos">Módulos</a><a href="#estandar" data-nav="estandar">Para quién</a><a href="#planes" data-nav="planes">Planes</a><a href="#preguntas" data-nav="preguntas">Preguntas</a></nav>
+    <nav class="links" aria-label="Secciones"><i aria-hidden="true"></i><a href="#inicio" data-nav="recorrido">Recorrido</a><a href="#app" data-nav="app">La app</a><a href="#instalar" data-nav="instalar">Instalación</a><a href="#modulos" data-nav="modulos">Módulos</a><a href="#estandar" data-nav="estandar">Para quién</a><a href="#planes" data-nav="planes">Planes</a><a href="#preguntas" data-nav="preguntas">Preguntas</a></nav>
     <a class="btn dark" href="#planes">Ver planes</a>
   </div>
 </header>
@@ -340,9 +385,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="steps">
     <article class="step" id="inicio" data-i="0"><div class="hero">
       <h1 class="split">Cada producto en su <em>lugar</em>.</h1>
-      <p class="rv">La app de bodega que diseña tu nave en 3D, recibe, ubica, vende, prepara y despacha con sus documentos. Baja y mírala armarse, paso a paso.</p>
+      <p class="rv">El programa de bodega para Windows que diseña tu nave en 3D, recibe, ubica, vende, prepara y despacha con sus documentos, y guarda todo en carpetas. Baja y mírala armarse, paso a paso.</p>
       <div class="acts rv"><button class="btn dark" type="button" data-go="1">Empezar el recorrido<i data-lucide="arrow-down"></i></button><a class="btn line" href="#planes">Ver planes</a></div>
-      <ul class="facts rv"><li><i data-lucide="layout-grid"></i>12 módulos</li><li><i data-lucide="users"></i>4 roles</li><li><i data-lucide="wifi-off"></i>Funciona sin internet</li></ul>
+      <ul class="facts rv"><li><i data-lucide="monitor"></i>Para Windows 10 y 11</li><li><i data-lucide="wifi-off"></i>Funciona sin internet</li><li><i data-lucide="folder-check"></i>Todo queda en carpetas</li></ul>
     </div></article>
 
     <article class="step" id="nave" data-i="1"><div class="card">
@@ -406,7 +451,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
     <article class="step" id="control" data-i="9"><div class="card">
       <div class="top rv"><span class="tile"><i data-lucide="layout-dashboard"></i></span><p class="kick">Paso 9 de 9<b>Resumen y control</b></p></div>
       <h2 class="rv">Toda la bodega en una mirada.</h2>
-      <p class="rv">Stock por zona, ventas del día, pedidos por preparar, ocupación y exactitud en el inicio. Conteo cíclico, abastecimiento y alertas, con o sin internet.</p>
+      <p class="rv">Stock por zona, ventas del día, pedidos por preparar, ocupación y exactitud en el inicio. Conteo cíclico, abastecimiento y alertas, y un respaldo automático de todo en tu computador.</p>
       <div class="chips rv" data-c="9"></div>
       <div class="acts rv"><a class="btn dark" href="#app">Ver la app por dentro<i data-lucide="arrow-right"></i></a></div>
     </div></article>
@@ -415,12 +460,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="sec pad" id="app" aria-labelledby="appT">
   <div class="wrap">
-    <div class="head"><h2 id="appT" class="split"><span class="eyebrow">La app</span>Por dentro, igual de simple.</h2><p class="rv">Pantallas reales de UBIKA con una bodega de ejemplo. El mismo diseño en el computador del mesón, la tablet de la supervisora y el teléfono del operario.</p></div>
+    <div class="head"><h2 id="appT" class="split"><span class="eyebrow">La app</span>Por dentro, igual de simple.</h2><p class="rv">Pantallas reales de UBIKA para Windows con una bodega de ejemplo: el mesón, la recepción, el picking y la oficina trabajan en la misma app, cada uno con su rol.</p></div>
     <div class="show">
       <div class="tabs" role="tablist" aria-label="Pantallas de la app" id="tabs"><span class="ind" aria-hidden="true"></span></div>
       <div class="screen rv">
-        <div class="win"><div class="wb" aria-hidden="true"><b></b><b></b><b></b><span id="winUrl">ubika · Inicio</span></div><div class="view" id="view" role="tabpanel" aria-labelledby="tab-resumen"></div></div>
-        <div class="phone" aria-hidden="true"><img src="img/m-resumen.webp" alt="" loading="lazy"></div>
+        <div class="win"><div class="wb" aria-hidden="true"><svg class="wl"><use href="#ub-i"/></svg><span id="winUrl">UBIKA Operación · Inicio</span><i></i><i></i><i></i></div><div class="view" id="view" role="tabpanel" aria-labelledby="tab-resumen"></div></div>
         <p class="cap" id="cap" aria-live="polite"></p>
       </div>
     </div>
@@ -428,14 +472,40 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <div class="stat"><b data-n="12">12</b><span>módulos en una sola app</span></div>
       <div class="stat"><b data-n="4">4</b><span>roles: administrador, supervisor, operario y vendedor</span></div>
       <div class="stat"><b data-n="5">5</b><span>formas de pago en el mesón</span></div>
-      <div class="stat"><b data-n="0">0</b><span>instalaciones: se abre en el navegador</span></div>
+      <div class="stat"><b data-n="22">22</b><span>carpetas donde queda cada documento y movimiento</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec pad" id="instalar" aria-labelledby="insT" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 id="insT" class="split"><span class="eyebrow">Instalación</span>Se instala, se activa y guarda todo.</h2><p class="rv">UBIKA es un programa para Windows. Cada plan trae su instalador y su clave de licencia; desde ahí todo queda en tu computador y en carpetas que puedes abrir, copiar y respaldar.</p></div>
+    <ol class="how" id="how"></ol>
+    <div class="demo2">
+      <div class="lic rv" aria-label="Ventana de activación de UBIKA">
+        <div class="wb2" aria-hidden="true"><svg class="wl"><use href="#ub-i"/></svg><span>UBIKA Operación · Activar licencia</span><i></i></div>
+        <div class="lb">
+          <div class="lk"><svg class="i"><use href="#ub-i"/></svg><svg class="w"><use href="#ub-w"/></svg></div>
+          <h3>Activa <em>Operación</em></h3>
+          <p>Ingresa la clave de licencia que recibiste con tu plan.</p>
+          <span class="lp"><i></i>Plan Operación · hasta 10 usuarios · 1 bodega</span>
+          <div class="lin" aria-hidden="true"><span id="typed"></span><b></b></div>
+          <div class="lbtn" id="lbtn">Activar</div>
+          <p class="lok" id="lok">Licencia activada. Abriendo UBIKA…</p>
+        </div>
+      </div>
+      <div class="tree rv" aria-label="Carpetas que crea UBIKA en Documentos">
+        <div class="wb2" aria-hidden="true"><i class="fold"></i><span>Documentos › UBIKA Operación</span></div>
+        <ul id="tree"></ul>
+        <p class="tnote"><i data-lucide="shield-check"></i>Respaldo al abrir, cada 10 minutos y al cerrar. Al desinstalar, los documentos se quedan.</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="sec pad" id="modulos" aria-labelledby="modT" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2 id="modT" class="split"><span class="eyebrow">Módulos</span>De la compra al camión.</h2><p class="rv">Los módulos siguen el camino de la mercadería. En el computador se ordenan en áreas y en el teléfono quedan en la barra inferior.</p></div>
+    <div class="head"><h2 id="modT" class="split"><span class="eyebrow">Módulos</span>De la compra al camión.</h2><p class="rv">Los módulos siguen el camino de la mercadería y en la app se ordenan en siete áreas: Inicio, Ventas, Entradas, Salidas, Inventario, Bodega 3D y Ajustes.</p></div>
     <div class="track" aria-hidden="true"><i id="trackI"></i></div>
     <ol class="flow" id="flow"></ol>
   </div>
@@ -460,9 +530,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <section class="sec pad" id="planes" aria-labelledby="plT" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2 id="plT" class="split"><span class="eyebrow">Planes</span>Elige cómo empezar.</h2><p class="rv">Precio mensual por bodega, en pesos chilenos. Todos funcionan sin internet, se sincronizan en la nube y se pueden subir de plan sin perder lo cargado.</p></div>
+    <div class="head"><h2 id="plT" class="split"><span class="eyebrow">Planes</span>Elige cómo empezar.</h2><p class="rv">Licencia mensual por bodega, en pesos chilenos. Cada plan es un instalador para Windows con su propia clave; todos funcionan sin internet y guardan sus documentos en carpetas.</p></div>
     <div class="plans" id="plans"></div>
-    <p class="plnote">Pago anual: pagas 10 meses y usas 12. Valores netos, más IVA.</p>
+    <p class="plnote">Pago anual: pagas 10 meses y usas 12. Valores netos, más IVA. La clave se entrega con el instalador del plan.</p>
   </div>
 </section>
 
@@ -470,26 +540,30 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="wrap faq">
     <h2 id="faqT" class="split"><span class="eyebrow">Preguntas</span>Antes de empezar.</h2>
     <div>
-      <details><summary>¿Necesito internet para usarla?</summary><p>No. UBIKA funciona en el navegador aunque se corte la conexión. En modo nube se sincroniza con los demás equipos cuando vuelve la señal.</p></details>
-      <details><summary>¿Qué equipos sirven?</summary><p>Computador, tablet o teléfono con navegador. Para escanear, una pistola lectora de códigos o la cámara; para las etiquetas LPN, una impresora térmica de etiquetas; y una TV para el tablero de la bodega.</p></details>
+      <details><summary>¿Cómo se instala?</summary><p>Con el instalador .exe de tu plan: doble clic, Siguiente, Acepto e Instalar. No necesita permisos de administrador y deja un acceso directo en el escritorio. Funciona en Windows 10 y 11 de 64 bits.</p></details>
+      <details><summary>¿Cómo funciona la licencia?</summary><p>Al abrir UBIKA por primera vez se pide la clave de licencia, con la forma UBK-OPE-XXXXX-XXXXX-XXXXX-XXXXX. Se ingresa una sola vez en cada computador y no necesita internet. Cada clave activa solo su plan: la de Bodega no abre Operación ni Empresa.</p></details>
+      <details><summary>¿Necesito internet para usarla?</summary><p>No. UBIKA trabaja en tu computador y guarda todo ahí, aunque no haya conexión.</p></details>
+      <details><summary>¿Dónde quedan mis documentos?</summary><p>En Documentos, en una carpeta con el nombre de tu plan (por ejemplo, UBIKA Operación). Dentro hay una carpeta para cada cosa: guías de entrada y de despacho, facturas, boletas, notas de venta y órdenes de compra en PDF; recepciones, picking, despachos y ajustes en planillas de Excel por mes; el registro de eventos y los respaldos.</p></details>
+      <details><summary>¿Qué pasa si cambio de computador o se daña?</summary><p>Copia la carpeta de UBIKA que está en Documentos al computador nuevo, instala y activa tu plan. Al abrirse vacía, UBIKA ofrece restaurar el último respaldo. También se puede restaurar cualquier respaldo desde el menú Archivo.</p></details>
+      <details><summary>¿Qué equipos sirven?</summary><p>Un PC con Windows 10 u 11. Para escanear, una pistola lectora de códigos o la cámara; para las etiquetas LPN, una impresora térmica de etiquetas; para guías y facturas, cualquier impresora A4; y una TV para el tablero de la bodega.</p></details>
       <details><summary>¿Sirve para mi tipo de bodega?</summary><p>Sí. Eliges tu rubro y UBIKA propone racks estándar que puedes ajustar: racks selectivos, estanterías, góndolas o cantilever, con tus medidas y tus productos.</p></details>
       <details><summary>¿Las facturas y boletas tienen validez tributaria?</summary><p>Son documentos internos de UBIKA. Para validez ante el SII se emiten como DTE en un facturador certificado.</p></details>
-      <details><summary>¿Cómo cargo mis productos y ubicaciones?</summary><p>Con las plantillas de Excel de productos y de stock inicial, o uno por uno en el maestro de productos. Todo se exporta a Excel y se respalda en JSON.</p></details>
-      <details><summary>¿Puedo cambiar de plan?</summary><p>Sí. Puedes subir o bajar de plan cuando quieras y tus productos, ubicaciones y movimientos se mantienen. Si pasas a Empresa, cada bodega extra cuesta $49.990 + IVA al mes.</p></details>
-      <details><summary>¿Quién ve qué?</summary><p>Cada usuario tiene un rol: Administrador, Supervisor, Operario o Vendedor. Cada uno entra directo a lo suyo y solo ve lo que le corresponde.</p></details>
+      <details><summary>¿Cómo cargo mis productos y ubicaciones?</summary><p>Uno por uno en el maestro de productos, o con las plantillas de Excel de productos y de stock inicial en el plan Empresa, que además exporta todo a Excel.</p></details>
+      <details><summary>¿Puedo cambiar de plan?</summary><p>Sí. Instalas el plan nuevo, lo activas con su clave y restauras el último respaldo desde Archivo → Restaurar un respaldo: productos, ubicaciones, usuarios y movimientos quedan iguales. En Empresa, cada bodega extra cuesta $49.990 + IVA al mes.</p></details>
+      <details><summary>¿Quién ve qué?</summary><p>Cada usuario entra con su clave y su rol: Administrador, Supervisor, Operario o Vendedor, y solo ve lo que le corresponde. Bodega permite hasta 3 usuarios, Operación hasta 10 y Empresa sin límite.</p></details>
     </div>
   </div>
 </section>
 
 <section class="pad end" aria-labelledby="endT">
   <div class="wrap box">
-    <div><h2 id="endT" class="split">Arma tu bodega en UBIKA.</h2><p class="rv">Diseña tu nave, ordena tus racks y despacha con sus documentos, todo en una sola app.</p></div>
+    <div><h2 id="endT" class="split">Arma tu bodega en UBIKA.</h2><p class="rv">Instálala en tu computador, actívala con tu clave y trabaja con todo guardado en carpetas, con o sin internet.</p></div>
     <div class="acts"><a class="btn dark" href="#planes">Ver planes</a><button class="btn line" type="button" data-go="1"><i data-lucide="rotate-ccw"></i>Ver el recorrido</button></div>
   </div>
 </section>
 </main>
 
-<footer class="pad"><div class="wrap"><span class="brand"><svg class="logo" style="width:22px;height:24px"><use href="#ub-i"/></svg><svg class="word" aria-hidden="true" style="width:64px;height:14px"><use href="#ub-w"/></svg></span><span>Escenas 3D ilustrativas. Pantallas reales de la app; productos, clientes y cantidades son de ejemplo.</span></div></footer>
+<footer class="pad"><div class="wrap"><span class="brand"><svg class="logo" style="width:22px;height:24px"><use href="#ub-i"/></svg><svg class="word" aria-hidden="true" style="width:64px;height:14px"><use href="#ub-w"/></svg></span><span>UBIKA para Windows 10 y 11. Escenas 3D ilustrativas; pantallas reales de la app con productos, clientes y cantidades de ejemplo.</span></div></footer>
 
 <aside class="sheet" id="sheet" role="dialog" aria-labelledby="shT" hidden>
   <button class="x" type="button" id="shX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
@@ -540,9 +614,9 @@ const CH = [
     { k: 'Racks y ubicaciones', t: 'Cada posición tiene su código', d: 'Rack, sección y altura forman un código corto como R3-S2-A2. Es el mismo que se escanea en el piso, se imprime en la etiqueta y aparece en las listas de picking.', li: ['R = rack, S = sección, A = altura', 'A1 es el nivel de piso o de picking', 'Las etiquetas antiguas (R03-S02-A2) se siguen leyendo'], p: slotP(2, 1, 1, 0, .9) },
     { k: 'Racks y ubicaciones', t: 'Pasillos medidos', d: 'Al mover un rack, la cota del pasillo se actualiza sola. Así se verifica que pase la grúa antes de mover un solo pallet.', li: ['Cota de pasillo en vivo', 'Mover con flechas o arrastrando', 'Bloquear lo que ya está instalado'], p: [-12.9, .3, -8.25] }] },
   { u0: .42, pins: [
-    { k: 'Recepción', t: 'Contra la orden de compra', d: 'El camión del proveedor llega al andén y se recibe contra su orden de compra. Lo que llega de más o de menos queda anotado en la guía de entrada (GE).', li: ['Órdenes por recibir, la primera que llega arriba', 'Guía de entrada GE imprimible', 'Se puede exigir OC para recibir'], img: 'recepcion2', cap: 'Recepción contra orden de compra', p: [-12, 4.6, 18.5] },
+    { k: 'Recepción', t: 'Contra la orden de compra', d: 'El camión del proveedor llega al andén y se recibe contra su orden de compra. Lo que llega de más o de menos queda anotado en la guía de entrada (GE).', li: ['Órdenes por recibir, la primera que llega arriba', 'La guía de entrada queda en PDF en su carpeta', 'Se puede exigir OC para recibir'], img: 'recepcion2', cap: 'Recepción contra orden de compra', p: [-12, 4.6, 18.5] },
     { k: 'Recepción', t: 'Etiqueta LPN por pallet', d: 'Cada pallet o bulto recibe un LPN, como LPN-000184, que lo sigue hasta su ubicación y hasta el despacho. Se imprime en etiqueta térmica desde la misma app.', li: ['Un LPN por pallet o bulto', 'Queda en REC hasta ubicarlo', 'Pallets mixtos con su contenido'], p: [-14, 1.9, 8.4] },
-    { k: 'Recepción', t: 'El operario en el andén', d: 'El operario escanea con la pistola o la cámara y confirma las cantidades. Lo recibido queda disponible para ubicar con la posición sugerida.', li: ['Escaneo de producto o código de barras', 'Cantidades por caja o por unidad', 'Pasa directo a Ubicar'], img: 'm-recepcion', cap: 'Recepción en el teléfono', p: [-9.4, 2.2, 9.6] }] },
+    { k: 'Recepción', t: 'El operario en el andén', d: 'El operario escanea con la pistola o la cámara y confirma las cantidades. Lo recibido queda disponible para ubicar con la posición sugerida.', li: ['Escaneo de producto o código de barras', 'Cantidades por caja o por unidad', 'Pasa directo a Ubicar'], p: [-9.4, 2.2, 9.6] }] },
   { u0: .5, pins: [
     { k: 'Ubicar', t: 'Ubicación sugerida', d: 'UBIKA propone dónde guardar cada pallet según la rotación: lo que más sale, abajo y cerca del despacho; lo que menos sale, en altura.', li: ['Sugerencia por rotación', 'Respeta la capacidad de cada posición', 'Se puede elegir otra con un toque'], p: slotP(3, 1, 1, 1, 1.3) },
     { k: 'Ubicar', t: 'Escanear para confirmar', d: 'El operario escanea la ubicación y luego el LPN o el producto. Si escanea otra posición, la app lo avisa antes de que el error llegue al stock.', li: ['Escaneo de ubicación, producto o LPN', 'Aviso si la posición no corresponde', 'Movimientos con fecha y usuario'], p: [-5, 2.9, 1.6] },
@@ -562,11 +636,11 @@ const CH = [
     { k: 'Buscar', t: 'Buscar y encontrar', d: 'Escribes un producto, un código o un LPN (o presionas Ctrl K) y ves su stock por ubicación y por pallet. En la bodega 3D lo buscado se marca en celeste.', li: ['Búsqueda por producto, código o LPN', 'Stock total, por ubicación y por LPN', 'Pin celeste en la vista 3D'], img: 'buscar', cap: 'Buscar stock: por ubicación y por LPN', p: slotP(1, 4, 1, 0, 3.4, .1) }] },
   { u0: .4, pins: [
     { k: 'Despacho', t: 'Carga escaneada', d: 'Cada pedido o pallet se escanea al subir al camión. Al confirmar, se genera la guía, se descuenta lo que salió y los pedidos pasan a Despachado.', li: ['Guía del camión con patente y chofer', 'Solo se documenta lo cargado', 'Despacho directo, sin pedido, cuando hace falta'], img: 'despacho', cap: 'Despacho: carga del camión', p: [12, 4.4, 18] },
-    { k: 'Documentos', t: 'Factura, boleta y guía', d: 'Salen la factura o boleta de cada venta con neto, IVA 19 % y referencias, y una guía de despacho por cliente. Cada documento tiene su correlativo.', li: ['Guías, facturas y boletas en un solo lugar', 'Imprimibles desde la app', 'Documentos internos: para el SII, DTE en facturador certificado'], img: 'guias', cap: 'Documentos: guías, facturas y boletas', p: [12, 7.2, 13.2] }] },
+    { k: 'Documentos', t: 'Factura, boleta y guía', d: 'Salen la factura o boleta de cada venta con neto, IVA 19 % y referencias, y una guía de despacho por cliente. Cada documento tiene su correlativo.', li: ['Cada documento se guarda solo en PDF, en su carpeta', 'Imprimibles desde la app', 'Documentos internos: para el SII, DTE en facturador certificado'], img: 'guias', cap: 'Documentos: guías, facturas y boletas', p: [12, 7.2, 13.2] }] },
   { u0: .2, pins: [
     { k: 'Control', t: 'Conteo cíclico', d: 'Cuentas por zona, rack o familia sin cerrar la bodega. El operario escanea y cuenta; el supervisor revisa las diferencias y aprueba los ajustes con un motivo.', li: ['Conteo por zona, rack o familia', 'Exactitud de inventario en el inicio', 'Ajustes con motivo'], img: 'conteo', cap: 'Conteo cíclico', p: [-1.2, 6.9, -6.1] },
     { k: 'Abastecimiento', t: 'Qué reponer', d: 'Muestra qué productos hay que reponer por familia y sucursal, y arma la orden de compra al proveedor para recibirla después en el andén.', li: ['Quiebres y bajo el punto de reorden', 'Orden de compra sugerida', 'Se recibe contra la misma orden'], img: 'abastecimiento', cap: 'Abastecimiento por producto', p: [-12, 5.6, 12.2] },
-    { k: 'Control', t: 'Con o sin internet', d: 'UBIKA funciona en el navegador sin conexión. En modo nube, los equipos de la bodega, el mesón y la oficina ven lo mismo.', li: ['Funciona sin internet', 'Sincronización en modo nube', 'Exportar a Excel y respaldo JSON'], p: [0, 18.5, 0] },
+    { k: 'Control', t: 'Respaldo automático', d: 'UBIKA trabaja en tu computador, sin depender de internet. Guarda un respaldo completo al abrir, cada 10 minutos si hubo cambios y al cerrar, en Documentos. Si la app queda vacía, ofrece restaurar el último respaldo.', li: ['Funciona sin internet', 'Respaldo diario en la carpeta Respaldos', 'Restaurar desde el menú Archivo'], p: [0, 18.5, 0] },
     { k: 'Control', t: 'El inicio de la bodega', d: 'Al entrar, cada día: stock en bodega con las zonas REC, DES y fuera de ubicación, ventas del día, pedidos por preparar, ocupación, exactitud, entradas y salidas, y la actividad reciente.', li: ['Hoy, 7 días o 30 días', 'Stock por familia', 'Alertas y actividad reciente'], img: 'resumen', cap: 'Inicio de UBIKA', p: [-17.6, 6.7, -3] }] }
 ];
 CH.forEach(c => c.pins.forEach(p => { if (p.ref) Object.assign(p, Object.fromEntries(Object.entries(CH[p.ref[0]].pins[p.ref[1]]).filter(([k]) => k !== 'p'))); }));
@@ -594,7 +668,7 @@ function showScreen(i) {
   tb.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
   $('#tabs .ind').style.transform = `translateY(${tb[i].offsetTop}px)`;
   $('#view').setAttribute('aria-labelledby', 'tab-' + SCREENS[i][0]);
-  $$('#view img').forEach((im, k) => im.classList.toggle('on', k === i)); $('#cap').innerHTML = SCREENS[i][3]; $('#winUrl').textContent = 'ubika · ' + SCREENS[i][2];
+  $$('#view img').forEach((im, k) => im.classList.toggle('on', k === i)); $('#cap').innerHTML = SCREENS[i][3]; $('#winUrl').textContent = 'UBIKA Operación · ' + SCREENS[i][2];
 }
 $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { showScreen(+b.dataset.s); stopAuto(); } });
 $('#tabs').addEventListener('keydown', e => { if (!/Arrow(Up|Down|Left|Right)/.test(e.key)) return; e.preventDefault(); const n = SCREENS.length, d = /Up|Left/.test(e.key) ? -1 : 1; showScreen((scr + d + n) % n); $$('#tabs button')[scr].focus(); stopAuto(); });
@@ -616,18 +690,44 @@ $('#marq').innerHTML = [...RUBROS, ...RUBROS].map(r => `<span>${r}</span>`).join
 const GROUPS = [
   ['Rubros', 'store', ['Construcción', 'Ferreterías', 'Distribuidoras', 'Repuestos', 'Alimentos']],
   ['Estructuras', 'layers', ['Rack selectivo', 'Estanterías', 'Góndolas', 'Cantilever', 'Piso']],
-  ['Equipos', 'monitor-smartphone', ['Computador', 'Tablet', 'Teléfono', 'Pistola lectora', 'Impresora de etiquetas', 'TV']],
+  ['Equipos', 'monitor', ['PC con Windows 10 u 11', 'Pistola lectora', 'Cámara', 'Impresora de etiquetas', 'Impresora A4', 'TV']],
   ['Roles', 'users', ['Administrador', 'Supervisor', 'Operario', 'Vendedor']]
 ];
 $('#groups').innerHTML = GROUPS.map(([h, ic, li]) => `<div class="rv"><h3><i data-lucide="${ic}"></i>${h}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
 const PLANS = [
-  { n: 'Bodega', pr: 39990, lim: '1 bodega · hasta 3 usuarios', d: 'Para ordenar la bodega y saber dónde está cada cosa.', li: ['Diseño 3D de la nave y sus racks', 'Maestro de productos y stock por ubicación', 'Recepción con guía de entrada', 'Ubicar con código de posición', 'Picking guiado por recorrido', 'Despacho con guía', 'Conteo cíclico con ajustes', 'Etiquetas LPN', 'Sin internet y sincronizada en la nube'] },
-  { n: 'Operación', hot: 1, pr: 89990, lim: '1 bodega · hasta 10 usuarios', d: 'Para vender en el mesón y despachar desde la misma app.', li: ['Todo lo de Bodega, y además:', 'Ventas y caja con clientes', 'Pedidos desde cada venta', 'Factura, boleta y guías internas', 'Layout y mapa de calor con ABC', 'Abastecimiento y órdenes de compra', 'Pallets con su contenido', 'Usuarios por rol', 'Tablero de pedidos para TV'] },
-  { n: 'Empresa', pr: 179990, lim: 'Hasta 3 bodegas · usuarios sin límite', d: 'Para varias bodegas o sucursales que trabajan conectadas.', li: ['Todo lo de Operación, y además:', 'Varias bodegas y sucursales', 'Abastecimiento por sucursal', 'Alertas de stock', 'Importar productos y ubicaciones', 'Respaldo y exportación Excel o JSON', 'Bodega adicional: $49.990 + IVA al mes'] }
+  { n: 'Bodega', pr: 39990, lim: '1 bodega · hasta 3 usuarios', d: 'Para ordenar la bodega y saber dónde está cada cosa.', li: ['Diseño 3D de la nave y sus racks', 'Maestro de productos y stock por ubicación', 'Recepción con guía de entrada y órdenes de compra', 'Ubicar con código de posición', 'Picking guiado por recorrido', 'Despacho con guía', 'Conteo cíclico con ajustes', 'Etiquetas LPN', 'Guías, órdenes y movimientos en carpetas', 'Respaldo automático'] },
+  { n: 'Operación', hot: 1, pr: 89990, lim: '1 bodega · hasta 10 usuarios', d: 'Para vender en el mesón y despachar desde la misma app.', li: ['Todo lo de Bodega, y además:', 'Ventas y caja con clientes', 'Pedidos desde cada venta', 'Facturas, boletas y notas de venta en PDF', 'Layout y mapa de calor con ABC', 'Abastecimiento sugerido', 'Pallets con su contenido', 'Rol de vendedor', 'Tablero de pedidos para TV'] },
+  { n: 'Empresa', pr: 179990, lim: 'Hasta 3 bodegas · usuarios sin límite', d: 'Para varias bodegas o sucursales que trabajan conectadas.', li: ['Todo lo de Operación, y además:', 'Hasta 3 bodegas, cada una con sus carpetas', 'Cambio de bodega desde el menú', 'Exportación a Excel', 'Respaldo e importación en JSON', 'Importar productos y ubicaciones', 'Bodega adicional: $49.990 + IVA al mes'] }
 ];
 const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
 $('#plans').innerHTML = PLANS.map(p => `<article class="plan rv${p.hot ? ' hot' : ''}">${p.hot ? '<span class="badge">Recomendado</span>' : ''}<h3>${p.n}</h3><p>${p.d}</p><p class="price"><b data-pr="${p.pr}">${clp(p.pr)}</b><span>+ IVA al mes</span></p><p class="lim">${p.lim}</p><ul>${p.li.map(x => `<li${/y además/.test(x) ? ' class="all"' : ''}>${x}</li>`).join('')}</ul></article>`).join('');
 $$('.price b').forEach(b => b.style.fontWeight = 'inherit');
+
+/* ---------- instalación: pasos, activación animada y carpetas ---------- */
+const HOW = [
+  ['download', 'Instala', 'Doble clic en el instalador <code>.exe</code> de tu plan. Sin permisos de administrador; queda un acceso directo en el escritorio.'],
+  ['key-round', 'Activa', 'La primera vez pide la clave <code>UBK-…</code>. Se ingresa una sola vez por computador y cada clave abre solo su plan.'],
+  ['users', 'Trabaja', 'Entras con tu usuario y tu rol. Bodega admite 3 usuarios, Operación 10 y Empresa sin límite, sin depender de internet.'],
+  ['folder-check', 'Todo queda guardado', 'Cada guía, factura, orden y movimiento se copia solo en Documentos, con respaldo automático.']
+];
+$('#how').innerHTML = HOW.map(([ic, t, d]) => `<li class="rv"><b><i data-lucide="${ic}"></i>${t}</b><span>${d}</span></li>`).join('');
+const TREE = [['Guías de entrada', 'PDF'], ['Guías de despacho', 'PDF'], ['Facturas', 'PDF'], ['Boletas', 'PDF'], ['Notas de venta', 'PDF'], ['Órdenes de compra', 'PDF'], ['Pedidos', ''], ['Conteos', 'Excel'], ['Recepciones', 'Excel'], ['Ubicaciones', 'Excel'], ['Picking', 'Excel'], ['Despachos', 'Excel'], ['Ajustes de inventario', 'Excel'], ['Movimientos', 'Excel'], ['Etiquetas LPN', 'Excel'], ['Productos', 'Excel'], ['Clientes', 'Excel'], ['Proveedores', 'Excel'], ['Pallets', 'Excel'], ['Registro de eventos', ''], ['Respaldos', 'diario'], ['Exportaciones', '']];
+$('#tree').innerHTML = TREE.map(([n, k]) => `<li><i></i>${n}<small>${k}</small></li>`).join('');
+{
+  const KEY = 'UBK-OPE-7K2QM-X9TFA-3HVLC-P8D4W', typed = $('#typed'), lb = $('#lbtn'), lok = $('#lok'), lis = $$('#tree li');
+  const fin = () => { typed.textContent = KEY; lb.classList.add('ok'); lb.textContent = 'Activada'; lok.classList.add('on'); };
+  if (reduce || !('IntersectionObserver' in window)) fin();
+  else {
+    let done = false;
+    const insIO = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting || done) return; done = true;
+      let i = 0; const t = setInterval(() => { typed.textContent = KEY.slice(0, ++i); if (i >= KEY.length) { clearInterval(t); setTimeout(fin, 350); } }, 55);
+      lis.forEach((li, k) => { li.style.opacity = 0; li.style.transform = 'translateY(6px)'; li.style.transition = 'opacity .5s var(--ease),transform .5s var(--ease)'; setTimeout(() => { li.style.opacity = 1; li.style.transform = 'none'; }, 500 + k * 70); });
+      let n = 0; const marks = [1, 2, 5, 13]; setInterval(() => { lis.forEach(l => l.classList.remove('new')); const li = lis[marks[n++ % marks.length]]; li.classList.add('new'); }, 1600);
+    }), { threshold: .35 });
+    insIO.observe($('.demo2'));
+  }
+}
 
 /* ---------- pasos, control y fichas ---------- */
 const steps = $$('.step'), N = steps.length;
@@ -709,7 +809,6 @@ if (!reduce && window.gsap && window.ScrollTrigger) {
   $$('.sec, .end').forEach(sec => { const items = $$('.rv', sec); if (items.length) gsap.from(items, { y: 30, opacity: 0, duration: 1, ease: E, stagger: .06, scrollTrigger: { trigger: items[0], start: 'top 88%' } }); });
   $$('.stat b[data-n]').forEach(b => { const o = { v: 0 }, n = +b.dataset.n; if (!n) return; gsap.to(o, { v: n, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 90%' }, onUpdate: () => { b.textContent = Math.round(o.v); } }); });
   $$('.price b[data-pr]').forEach(b => { const o = { v: 0 }, n = +b.dataset.pr; gsap.to(o, { v: n, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%' }, onUpdate: () => { b.textContent = clp(Math.round(o.v / 10) * 10); }, onComplete: () => { b.textContent = clp(n); } }); });
-  gsap.from('.phone', { y: 90, rotate: 5, opacity: 0, duration: 1.4, ease: E, scrollTrigger: { trigger: '.screen', start: 'top 70%' } });
   gsap.from('.win', { clipPath: 'inset(8% 8% 8% 8% round 18px)', duration: 1.4, ease: E, scrollTrigger: { trigger: '.screen', start: 'top 80%' } });
   const fl = $$('#flow>li');
   gsap.to('#trackI', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#flow', start: 'top 85%', end: 'bottom 55%', scrub: .6, onUpdate: st => fl.forEach((li, k) => li.classList.toggle('lit', st.progress >= k / (fl.length - 1) - .02)) } });
@@ -722,7 +821,7 @@ if (!reduce && window.gsap && window.ScrollTrigger) {
   const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > 10); if (Math.abs(y - lastY) > 6) { nav.classList.toggle('up', y > lastY && y > 400 && !open); lastY = y; } bar.style.transform = `scaleX(${(y / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)})`; };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
   const navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const a = links.find(x => x.dataset.nav === e.target.id); links.forEach(x => x.classList.toggle('on', x === a)); moveInd(a); } }), { rootMargin: '-45% 0px -50% 0px' });
-  ['recorrido', 'app', 'modulos', 'estandar', 'planes', 'preguntas'].forEach(id => navIO.observe(document.getElementById(id)));
+  ['recorrido', 'app', 'instalar', 'modulos', 'estandar', 'planes', 'preguntas'].forEach(id => navIO.observe(document.getElementById(id)));
   addEventListener('resize', () => moveInd(links.find(x => x.classList.contains('on')))); }
 requestAnimationFrame(() => showScreen(0));
 
