@@ -74,8 +74,11 @@ create table if not exists public.eventos (
   created_at  timestamptz not null default now(),
   unique (empresa_id, id)
 );
+-- la app no envía la empresa: la base de datos la toma de la sesión (más abajo, cuando existe mi_empresa)
 create index if not exists eventos_empresa_bodega_seq on public.eventos (empresa_id, bodega, seq);
 create index if not exists miembros_empresa on public.miembros (empresa_id);
+-- equipo con el que entró por última vez cada usuario (su sesión queda ligada a ese equipo)
+alter table public.miembros add column if not exists dispositivo_id uuid references public.dispositivos on delete set null;
 create index if not exists dispositivos_empresa on public.dispositivos (empresa_id, tipo) where activo;
 
 -- ---------- utilidades ----------
@@ -106,15 +109,13 @@ returns text language sql stable security definer set search_path = public as $$
   select rol from public.miembros where user_id = auth.uid() and activo
 $$;
 
--- equipo que hace la petición (cabecera x-ubika-equipo que envía la app)
-create or replace function public.equipo_actual()
-returns text language sql stable as $$
-  select nullif(coalesce(nullif(current_setting('request.headers', true), '')::json ->> 'x-ubika-equipo', ''), '')
-$$;
+alter table public.eventos alter column empresa_id set default public.mi_empresa();
+
+-- la sesión solo lee y escribe si el equipo con que entró sigue activo (no se liberó)
 create or replace function public.equipo_ok()
 returns boolean language sql stable security definer set search_path = public as $$
-  select exists (select 1 from public.dispositivos d
-                 where d.empresa_id = public.mi_empresa() and d.huella = public.equipo_actual() and d.activo)
+  select exists (select 1 from public.miembros m join public.dispositivos d on d.id = m.dispositivo_id
+                 where m.user_id = auth.uid() and m.activo and d.activo and d.empresa_id = m.empresa_id)
 $$;
 
 -- ---------- cupos ----------
@@ -150,17 +151,19 @@ end $$;
 -- Lo llama la app del celular al entrar.
 create or replace function public.registrar_equipo(p_tipo text, p_huella text, p_nombre text default null)
 returns uuid language plpgsql security definer set search_path = public as $$
-declare emp uuid := public.mi_empresa();
+declare emp uuid := public.mi_empresa(); v_id uuid;
 begin
   if emp is null then raise exception 'SESION: usuario sin empresa activa'; end if;
-  return public._registrar_equipo(emp, p_tipo, p_huella, p_nombre);
+  v_id := public._registrar_equipo(emp, p_tipo, p_huella, p_nombre);
+  update public.miembros set dispositivo_id = v_id where user_id = auth.uid();
+  return v_id;
 end $$;
 
--- El administrador libera un equipo (celular perdido, computador cambiado).
+-- El administrador libera un equipo (celular perdido, computador cambiado), desde el celular o el computador.
 create or replace function public.liberar_equipo(p_id uuid)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if public.mi_rol() is distinct from 'admin' then raise exception 'PERMISO: solo el administrador libera equipos'; end if;
+  if coalesce(public.mi_rol(), '') not in ('admin', 'equipo') then raise exception 'PERMISO: solo el administrador libera equipos'; end if;
   update public.dispositivos set activo = false where id = p_id and empresa_id = public.mi_empresa();
   if not found then raise exception 'EQUIPO: no existe en su empresa'; end if;
 end $$;

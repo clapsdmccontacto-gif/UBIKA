@@ -13,5 +13,8 @@ contextBridge.exposeInMainWorld('ubikaDesk', {
   activar: key => ipcRenderer.invoke('lic:activar', key),
   onBackupRequest: fn => ipcRenderer.on('respaldo:pedir', (e, motivo) => fn(motivo)),
   backupDone: () => ipcRenderer.send('respaldo:hecho'),
-  onRestore: fn => ipcRenderer.on('respaldo:restaurar', (e, txt) => fn(txt))
+  onRestore: fn => ipcRenderer.on('respaldo:restaurar', (e, txt) => fn(txt)),
+  nubeActivar: () => ipcRenderer.invoke('nube:activar'),
+  nubeCredenciales: () => ipcRenderer.invoke('nube:credenciales'),
+  onNube: fn => ipcRenderer.on('nube:abrir', (e, acc) => fn(acc))
 });

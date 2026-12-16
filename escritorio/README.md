@@ -7,6 +7,14 @@ Instaladores `.exe` de UBIKA para los tres planes: **Bodega**, **Operación** y 
 - Guarda una copia de todo lo registrado en `Documentos\UBIKA <Plan>`: guías de entrada y de despacho y órdenes de compra en PDF y JSON; pedidos; recepciones, ubicaciones, picking, despachos y ajustes en CSV por mes; registro de eventos y respaldos diarios.
 - Aplica los límites de cada plan: módulos, usuarios (3, 10 o sin límite) y bodegas (1 o 3). Los cupos de computadores y celulares (1 + 2, 3 + 10, 10 + sin límite) se muestran en Ayuda → Licencia y se controlarán con la base de datos en línea.
 
+## En línea
+
+Si se compila con `UBIKA_NUBE_URL` y `UBIKA_NUBE_KEY` (la llave pública anon de Supabase), aparece el menú **En línea**.
+- **Conectar:** el administrador confirma su contraseña, el computador se activa con su clave de licencia y la bodega pasa a sincronizarse con la base de datos de la empresa (ver `../nube`).
+- **Sin internet:** se sigue trabajando y lo pendiente sube al volver la conexión.
+
+Sin esas variables, el programa trabaja solo en el computador, como antes.
+
 ## Compilar
 
 Requiere Linux o Windows con Node 22, `makensis` (NSIS 3) y la clave maestra de licencias, que **no** está en este repositorio.

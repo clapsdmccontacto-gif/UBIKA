@@ -51,17 +51,17 @@
     var body = sheet('ubkOrderModal', { title: 'Nuevo pedido', icon: 'plus', wide: true });
     var opts = Object.values(S.products || {}).map(function (p) { return '<option value="' + esc(p.code) + '">' + esc(p.desc || '') + '</option>'; }).join('');
     body.innerHTML = '<datalist id="ubkProds">' + opts + '</datalist>' +
-      '<div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' +
-      '<label class="fld"><span>Cliente o destinatario</span><input id="ubkCli" class="input" placeholder="Ej.: Constructora Los Andes"></label>' +
-      '<label class="fld"><span>Destino o dirección</span><input id="ubkDest" class="input" placeholder="Ej.: Av. Alemania 1234, Temuco"></label>' +
-      '<label class="fld"><span>Camión o patente (opcional)</span><input id="ubkTruck" class="input" placeholder="Ej.: HJKL-23"></label></div>' +
+      '<div class="formgrid">' +
+      '<div class="field"><label for="ubkCli">Cliente o destinatario</label><input id="ubkCli" placeholder="Ej.: Constructora Los Andes"></div>' +
+      '<div class="field"><label for="ubkDest">Destino o dirección</label><input id="ubkDest" placeholder="Ej.: Av. Alemania 1234, Temuco"></div>' +
+      '<div class="field"><label for="ubkTruck">Camión o patente (opcional)</label><input id="ubkTruck" placeholder="Ej.: HJKL-23"></div></div>' +
       '<p class="hint" style="margin:16px 0 8px">Productos del pedido: escriba el código o elíjalo de la lista.</p>' +
       '<div id="ubkLines"></div><button class="btn" type="button" id="ubkAdd" style="margin-top:8px">' + ic('plus') + 'Agregar producto</button>' +
       '<div class="row" style="margin-top:18px;justify-content:flex-end;gap:8px;display:flex"><button class="btn" type="button" id="ubkCancel">Cancelar</button><button class="btn primary big" type="button" id="ubkSave">' + ic('check') + 'Crear pedido</button></div>';
     var lines = body.querySelector('#ubkLines');
     function addLine() {
-      var r = document.createElement('div'); r.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;margin-top:6px';
-      r.innerHTML = '<input class="input" list="ubkProds" placeholder="Código del producto"><input class="input" type="number" min="0" step="any" placeholder="Cantidad"><button class="btn" type="button" aria-label="Quitar">' + ic('x') + '</button>';
+      var r = document.createElement('div'); r.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) 96px 50px;gap:8px;margin-top:8px;align-items:center';
+      r.innerHTML = '<input class="inp" list="ubkProds" placeholder="Código del producto"><input class="inp" type="number" min="0" step="any" inputmode="decimal" placeholder="Cantidad"><button class="btn" type="button" aria-label="Quitar">' + ic('x') + '</button>';
       r.lastChild.onclick = function () { r.remove(); }; lines.appendChild(r); r.firstChild.focus();
     }
     addLine();

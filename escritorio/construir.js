@@ -40,7 +40,7 @@ function appHtml() {
   let s = fs.readFileSync(SRC_APP, 'utf8');
   const i = s.indexOf('<!DOCTYPE html>'); if (i > 0) s = s.slice(i);
   const tail = s.lastIndexOf('</body>');
-  return s.slice(0, tail) + '<script src="ubika-desktop.js"></script>\n' + s.slice(tail);
+  return s.slice(0, tail) + '<script src="ubika-desktop.js"></script>\n<script src="ubika-nube.js"></script>\n' + s.slice(tail);
 }
 function patchExe(exe, plan) {
   const data = fs.readFileSync(exe);
@@ -71,13 +71,15 @@ function construir(id) {
   const planJson = { id: plan.id, code: plan.code, name: plan.name, product: plan.product, appId: plan.appId, users: plan.users, pcs: plan.pcs, phones: plan.phones, bodegas: plan.bodegas, upgrade: plan.upgrade, block: plan.block, hideHeat: plan.hideHeat, noVendedor: plan.noVendedor, folders: plan.folders };
   fs.writeFileSync(path.join(HERE, 'plan.json'), JSON.stringify(planJson, null, 2));
   fs.writeFileSync(path.join(HERE, 'secret.js'), secretJs());
+  /* servidor en línea: UBIKA_NUBE_URL y UBIKA_NUBE_KEY (llave pública anon de Supabase); sin ellas el programa trabaja solo local */
+  fs.writeFileSync(path.join(HERE, 'nube.json'), JSON.stringify(process.env.UBIKA_NUBE_URL && process.env.UBIKA_NUBE_KEY ? { url: process.env.UBIKA_NUBE_URL, key: process.env.UBIKA_NUBE_KEY } : {}));
   fs.writeFileSync(path.join(HERE, 'app', 'index.html'), appHtml());
   const dist = path.join(HERE, 'dist', plan.id);
   fs.rmSync(dist, { recursive: true, force: true });
   const eb = {
     appId: plan.appId, productName: plan.product, executableName: 'UBIKA', copyright: '© 2026 UBIKA',
     directories: { output: dist, buildResources: 'build' },
-    files: ['main.js', 'preload.js', 'lic.js', 'secret.js', 'plan.json', 'icono.png', 'app/**'],
+    files: ['main.js', 'preload.js', 'lic.js', 'secret.js', 'plan.json', 'nube.json', 'icono.png', 'app/**'],
     asar: true, electronLanguages: ['es', 'es-419', 'en-US'],
     extraMetadata: { name: 'ubika-' + plan.id, productName: plan.product, version: VERSION, description: plan.product, author: 'UBIKA', main: 'main.js' },
     win: { target: 'dir', signAndEditExecutable: false }

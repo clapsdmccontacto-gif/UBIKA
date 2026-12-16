@@ -7,8 +7,8 @@ Base de datos multiempresa de UBIKA en Supabase. La usan el programa de Windows 
 | Parte | Qué hace |
 |---|---|
 | `esquema.sql` | Tablas, reglas de seguridad por empresa (RLS) y cupos de cada plan. |
-| `supabase/functions/activar` | El programa de Windows activa su clave: registra el computador si queda cupo y recibe su cuenta para sincronizar. La primera activación crea el usuario `admin` de la empresa. |
-| `supabase/functions/usuarios` | El administrador crea usuarios, cambia claves y desactiva usuarios desde el computador o el celular. |
+| `supabase/functions/activar` | El programa de Windows activa su clave: registra el computador si queda cupo y recibe su cuenta para sincronizar. |
+| `supabase/functions/usuarios` | Lleva a la base de datos los usuarios que el administrador crea o cambia en UBIKA, para que entren desde el celular. Cada usuario puede cambiar su propia clave. |
 
 - **Empresas separadas:** cada usuario y cada computador pertenece a una empresa, y la base de datos solo le deja leer y escribir los datos de esa empresa.
 - **Cupos:** Bodega tiene 3 usuarios, 1 computador, 2 celulares y 1 bodega. Operación tiene 10, 3, 10 y 1. Empresa tiene usuarios sin límite, 10 computadores, celulares sin límite y 3 bodegas.
@@ -45,13 +45,18 @@ Es el mismo proyecto, así que los datos, las claves y las direcciones no cambia
 
 ## Pruebas
 
-`esquema.sql` se probó en PostgreSQL 16 con una imitación de Supabase. Se comprobó lo siguiente:
+Se probó contra un Supabase local: PostgreSQL 16, PostgREST 12, autenticación simulada y las dos funciones reales corriendo en Deno.
 
-- una empresa no puede leer ni escribir en otra;
-- no se escribe sin un equipo activado;
-- los cupos de usuarios, celulares y bodegas se cumplen;
-- se puede liberar un equipo y reactivarlo;
-- los movimientos no se pueden modificar ni borrar;
-- sin sesión no se ve nada.
-
-Las funciones pasan la revisión de tipos de Deno. Se probarán en el proyecto real.
+- **API (38 comprobaciones):**
+  - Alta de empresa y activación del computador con su clave.
+  - Cupos de computadores, celulares y usuarios.
+  - Clave de una empresa que no sirve en otra.
+  - Movimientos sin duplicar.
+  - Liberar un celular, eliminar usuarios y renovar la sesión.
+- **Programa de Windows + celular (32 comprobaciones):**
+  - El computador se conecta y sube su bodega.
+  - El administrador crea un usuario.
+  - Ese usuario entra desde el celular y ve el mismo stock.
+  - El usuario crea un pedido, y el computador lo recibe y lo guarda en Documentos.
+  - Sin señal, el pedido queda en cola y sube solo.
+  - El administrador libera el celular y elimina al usuario.

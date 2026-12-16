@@ -1,6 +1,6 @@
 'use strict';
 /* UBIKA escritorio: licencia, ventana principal, carpetas de documentos y respaldos. */
-const { app, BrowserWindow, ipcMain, Menu, shell, dialog, session } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, shell, dialog, session, safeStorage } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const lic = require('./lic');
@@ -10,11 +10,17 @@ const SECRET = require('./secret');
 app.setName(PLAN.product);
 app.setPath('userData', path.join(app.getPath('appData'), PLAN.product));
 if (process.platform === 'win32') app.setAppUserModelId(PLAN.appId);
+/* identificación de las conexiones solo con letras simples: el servidor rechaza tildes en las cabeceras */
+app.userAgentFallback = app.userAgentFallback.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '');
 if (!app.requestSingleInstanceLock()) { app.quit(); return; }
 
 const USER = app.getPath('userData');
 const LIC_FILE = path.join(USER, 'licencia.json');
 const CFG_FILE = path.join(USER, 'escritorio.json');
+/* UBIKA en línea: dirección y llave pública del servidor (nube.json, la pone construir.js) y cuenta de este equipo */
+const NUBE = (() => { const n = readJSON(path.join(__dirname, 'nube.json'), null); return n && n.url && n.key ? n : null; })();
+const NUBE_CRED = path.join(USER, 'nube-equipo.dat');
+const EQUIPO_FILE = path.join(USER, 'equipo.json');
 const DOCS = process.env.UBIKA_DOCS_DIR || app.getPath('documents');
 const ROOT = path.join(DOCS, PLAN.product);
 
@@ -88,6 +94,40 @@ ipcMain.handle('lic:activar', (e, key) => {
   return { ok: true };
 });
 
+/* ---------- UBIKA en línea ---------- */
+function huellaEquipo() {
+  let e = readJSON(EQUIPO_FILE, null);
+  if (!e || !e.huella) { e = { huella: 'pc-' + require('crypto').randomUUID(), creado: new Date().toISOString() }; writeJSON(EQUIPO_FILE, e); }
+  return e.huella;
+}
+function guardarCred(c) {
+  const txt = JSON.stringify(c);
+  const data = safeStorage.isEncryptionAvailable() ? Buffer.concat([Buffer.from('ENC1'), safeStorage.encryptString(txt)]) : Buffer.from('TXT1' + txt);
+  fs.mkdirSync(USER, { recursive: true }); fs.writeFileSync(NUBE_CRED, data);
+}
+function leerCred() {
+  try {
+    const b = fs.readFileSync(NUBE_CRED), tag = b.slice(0, 4).toString();
+    return JSON.parse(tag === 'ENC1' ? safeStorage.decryptString(b.slice(4)) : b.slice(4).toString('utf8'));
+  } catch (e) { return null; }
+}
+ipcMain.handle('nube:activar', async () => {
+  if (!NUBE) return { error: 'Esta versión no tiene servidor configurado' };
+  const l = licenciaValida(); if (!l) return { error: 'Licencia no válida' };
+  try {
+    const r = await fetch(NUBE.url.replace(/\/+$/, '') + '/functions/v1/activar', {
+      method: 'POST', headers: { apikey: NUBE.key, Authorization: 'Bearer ' + NUBE.key, 'Content-Type': 'application/json' },
+      body: JSON.stringify({ clave: l.key, huella: huellaEquipo(), nombre: require('os').hostname() })
+    });
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) return { error: j.error || ('Error ' + r.status) };
+    guardarCred({ correo: j.correo, clave: j.clave, empresa: j.empresa });
+    return { ok: true, empresa: j.empresa };
+  } catch (e) { return { error: 'Sin conexión con el servidor de UBIKA' }; }
+});
+ipcMain.handle('nube:credenciales', () => { const c = leerCred(); return c ? { correo: c.correo, clave: c.clave } : null; });
+function avisarNube(acc) { if (win && !win.isDestroyed()) win.webContents.send('nube:abrir', acc); }
+
 /* ---------- ventana principal ---------- */
 function tituloVentana() { return PLAN.bodegas > 1 ? `${PLAN.product} · ${bodegaNombre()}` : PLAN.product; }
 function abrirPrincipal() {
@@ -139,7 +179,7 @@ function pedirRespaldo(w, motivo) {
 }
 
 /* ---------- escritura de archivos desde la app ---------- */
-ipcMain.on('ubika:plan', e => { e.returnValue = Object.assign({}, PLAN, { bodega: cfg.bodega, bodegaNombre: bodegaNombre(), carpeta: bodegaDir(), licencia: (licenciaValida() || {}).key || '' }); });
+ipcMain.on('ubika:plan', e => { e.returnValue = Object.assign({}, PLAN, { bodega: cfg.bodega, bodegaNombre: bodegaNombre(), carpeta: bodegaDir(), licencia: (licenciaValida() || {}).key || '', nube: NUBE ? { modo: 'pc', url: NUBE.url, key: NUBE.key, huella: huellaEquipo() } : null }); });
 ipcMain.handle('fs:write', (e, rel, data) => { const p = safePath(rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, data, 'utf8'); return true; });
 ipcMain.handle('fs:append', (e, rel, data, header) => {
   const p = safePath(rel); fs.mkdirSync(path.dirname(p), { recursive: true });
@@ -189,6 +229,10 @@ function armarMenu() {
       { role: 'quit', label: 'Salir' }
     ] },
     ...(bodegas.length ? [{ label: 'Bodegas', submenu: bodegas }] : []),
+    ...(NUBE ? [{ label: 'En línea', submenu: [
+      { label: 'Conectar esta bodega en línea…', click: () => avisarNube('conectar') },
+      { label: 'Estado, código de empresa y equipos', click: () => avisarNube('panel') }
+    ] }] : []),
     { label: 'Editar', submenu: [{ role: 'undo', label: 'Deshacer' }, { role: 'redo', label: 'Rehacer' }, { type: 'separator' }, { role: 'cut', label: 'Cortar' }, { role: 'copy', label: 'Copiar' }, { role: 'paste', label: 'Pegar' }, { role: 'selectAll', label: 'Seleccionar todo' }] },
     { label: 'Ver', submenu: [{ role: 'reload', label: 'Recargar' }, { role: 'togglefullscreen', label: 'Pantalla completa' }, { type: 'separator' }, { role: 'zoomIn', label: 'Acercar' }, { role: 'zoomOut', label: 'Alejar' }, { role: 'resetZoom', label: 'Tamaño normal' }, { type: 'separator' }, { role: 'toggleDevTools', label: 'Herramientas de desarrollo', visible: false }] },
     { label: 'Ayuda', submenu: [
