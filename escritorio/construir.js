@@ -15,18 +15,19 @@ if (!fs.existsSync(SECRET_FILE)) { console.error('Falta la clave maestra de lice
 const SECRET_HEX = fs.readFileSync(SECRET_FILE, 'utf8').trim();
 const OUT = path.join(HERE, 'salida');
 
-const BASE_FOLDERS = ['Guías de entrada', 'Guías de despacho', 'Órdenes de compra', 'Pedidos', 'Conteos', 'Movimientos', 'Recepciones', 'Ubicaciones', 'Picking', 'Despachos', 'Ajustes de inventario', 'Etiquetas LPN', 'Productos', 'Proveedores', 'Respaldos', 'Exportaciones', 'Registro de eventos'];
-const VENTAS_FOLDERS = ['Facturas', 'Boletas', 'Notas de venta', 'Clientes', 'Pallets'];
+const BASE_FOLDERS = ['Guías de entrada', 'Guías de despacho', 'Órdenes de compra', 'Conteos', 'Movimientos', 'Recepciones', 'Ubicaciones', 'Despachos', 'Ajustes de inventario', 'Etiquetas LPN', 'Productos', 'Proveedores', 'Respaldos', 'Exportaciones', 'Registro de eventos'];
+const PEDIDOS_FOLDERS = ['Pedidos', 'Picking', 'Pallets'];
+/* Ventas y abastecimiento quedan fuera en todos los planes */
 const PLANS = {
-  bodega: { id: 'bodega', code: 'BOD', name: 'Bodega', product: 'UBIKA Bodega', file: 'UBIKA-Bodega', regkey: 'UBIKA-Bodega', appId: 'cl.ubika.bodega', users: 3, bodegas: 1, upgrade: 'Operación',
-    block: ['ventas', 'abastecimiento', 'pallets', 'tablero', 'reportes'], hideHeat: true, noVendedor: true, folders: BASE_FOLDERS,
-    texto: 'Plan Bodega: 1 bodega y hasta 3 usuarios. Diseño 3D, recepción, ubicación, picking, despacho con guía, conteo cíclico y etiquetas LPN.' },
-  operacion: { id: 'operacion', code: 'OPE', name: 'Operación', product: 'UBIKA Operación', file: 'UBIKA-Operacion', regkey: 'UBIKA-Operacion', appId: 'cl.ubika.operacion', users: 10, bodegas: 1, upgrade: 'Empresa',
-    block: ['reportes'], hideHeat: false, noVendedor: false, folders: BASE_FOLDERS.concat(VENTAS_FOLDERS),
-    texto: 'Plan Operación: 1 bodega y hasta 10 usuarios. Todo lo de Bodega más ventas y caja, facturas y boletas, pedidos, mapa de calor, abastecimiento, pallets y tablero para TV.' },
-  empresa: { id: 'empresa', code: 'EMP', name: 'Empresa', product: 'UBIKA Empresa', file: 'UBIKA-Empresa', regkey: 'UBIKA-Empresa', appId: 'cl.ubika.empresa', users: 0, bodegas: 3, upgrade: '',
-    block: [], hideHeat: false, noVendedor: false, folders: BASE_FOLDERS.concat(VENTAS_FOLDERS),
-    texto: 'Plan Empresa: hasta 3 bodegas y usuarios sin límite. Todo lo de Operación más exportación a Excel, respaldos JSON e importación de productos y ubicaciones.' }
+  bodega: { id: 'bodega', code: 'BOD', name: 'Bodega', product: 'UBIKA Bodega', file: 'UBIKA-Bodega', regkey: 'UBIKA-Bodega', appId: 'cl.ubika.bodega', users: 3, pcs: 1, phones: 2, bodegas: 1, upgrade: 'Operación',
+    block: ['ventas', 'abastecimiento', 'pedidos', 'picking', 'pallets', 'tablero', 'reportes'], hideHeat: true, noVendedor: true, folders: BASE_FOLDERS,
+    texto: 'Plan Bodega: 1 bodega, hasta 3 usuarios, 1 computador y 2 celulares. Recepción con etiquetas LPN, ubicación, búsqueda de stock, diseño 3D, despacho con guía y conteo cíclico.' },
+  operacion: { id: 'operacion', code: 'OPE', name: 'Operación', product: 'UBIKA Operación', file: 'UBIKA-Operacion', regkey: 'UBIKA-Operacion', appId: 'cl.ubika.operacion', users: 10, pcs: 3, phones: 10, bodegas: 1, upgrade: 'Empresa',
+    block: ['ventas', 'abastecimiento', 'reportes'], hideHeat: false, noVendedor: true, folders: BASE_FOLDERS.concat(PEDIDOS_FOLDERS),
+    texto: 'Plan Operación: 1 bodega, hasta 10 usuarios, 3 computadores y 10 celulares. Todo lo de Bodega más pedidos, picking guiado, pallets, mapa de calor y tablero para TV.' },
+  empresa: { id: 'empresa', code: 'EMP', name: 'Empresa', product: 'UBIKA Empresa', file: 'UBIKA-Empresa', regkey: 'UBIKA-Empresa', appId: 'cl.ubika.empresa', users: 0, pcs: 10, phones: 0, bodegas: 3, upgrade: '',
+    block: ['ventas', 'abastecimiento'], hideHeat: false, noVendedor: true, folders: BASE_FOLDERS.concat(PEDIDOS_FOLDERS),
+    texto: 'Plan Empresa: hasta 3 bodegas, usuarios sin límite, 10 computadores y celulares sin límite. Todo lo de Operación más exportación a Excel, respaldos JSON e importación de productos y ubicaciones.' }
 };
 
 function sh(cmd, args, opts = {}) { return execFileSync(cmd, args, Object.assign({ stdio: 'inherit', cwd: HERE }, opts)); }
@@ -67,7 +68,7 @@ function nsisFolders(plan) {
 function construir(id) {
   const plan = PLANS[id];
   console.log(`\n=== ${plan.product} ===`);
-  const planJson = { id: plan.id, code: plan.code, name: plan.name, product: plan.product, appId: plan.appId, users: plan.users, bodegas: plan.bodegas, upgrade: plan.upgrade, block: plan.block, hideHeat: plan.hideHeat, noVendedor: plan.noVendedor, folders: plan.folders };
+  const planJson = { id: plan.id, code: plan.code, name: plan.name, product: plan.product, appId: plan.appId, users: plan.users, pcs: plan.pcs, phones: plan.phones, bodegas: plan.bodegas, upgrade: plan.upgrade, block: plan.block, hideHeat: plan.hideHeat, noVendedor: plan.noVendedor, folders: plan.folders };
   fs.writeFileSync(path.join(HERE, 'plan.json'), JSON.stringify(planJson, null, 2));
   fs.writeFileSync(path.join(HERE, 'secret.js'), secretJs());
   fs.writeFileSync(path.join(HERE, 'app', 'index.html'), appHtml());

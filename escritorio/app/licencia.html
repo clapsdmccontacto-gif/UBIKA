@@ -34,7 +34,7 @@ button:active{transform:scale(.98)}button:disabled{opacity:.5;cursor:default}
 <script>
 const P = window.ubikaDesk.plan;
 document.getElementById('pn').textContent = P.product.replace(/^UBIKA /, '');
-document.getElementById('pd').textContent = `Plan ${P.name} · ${P.users ? 'hasta ' + P.users + ' usuarios' : 'usuarios sin límite'} · ${P.bodegas > 1 ? P.bodegas + ' bodegas' : '1 bodega'}`;
+document.getElementById('pd').textContent = `Plan ${P.name} · ${P.users ? 'hasta ' + P.users + ' usuarios' : 'usuarios sin límite'} · ${P.pcs || 1} ${P.pcs > 1 ? 'computadores' : 'computador'} · ${P.bodegas > 1 ? P.bodegas + ' bodegas' : '1 bodega'}`;
 document.getElementById('pf').textContent = P.product;
 const k = document.getElementById('k'), m = document.getElementById('m'), b = document.getElementById('b');
 k.addEventListener('input', () => {

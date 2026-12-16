@@ -24,6 +24,82 @@
     try { if (ROLE_PERMS.supervisor) ROLE_PERMS.supervisor = ROLE_PERMS.supervisor.filter(function (x) { return x !== 'ventas'; }); } catch (e) {}
   }
   if (P.hideHeat) addCSS('[data-lyc="calor"]{display:none!important}');
+  /* sin ventas: no se muestran facturas ni boletas en Documentos */
+  if (BLOCK.has('ventas')) addCSS('#view-guias [data-gkind="factura"],#view-guias [data-gkind="boleta"]{display:none!important}');
+  /* las áreas sin módulos del plan no se muestran en la barra */
+  try {
+    for (var gi = NAV_GROUPS.length - 1; gi >= 0; gi--) {
+      var gr = NAV_GROUPS[gi];
+      gr.views = gr.views.filter(function (v) { var w = VIEWS[v]; return !(w && BLOCK.has(w.perm || v)); });
+      if (!gr.views.length) NAV_GROUPS.splice(gi, 1);
+    }
+    if (typeof buildNav === 'function' && document.getElementById('nav') && currentUser) buildNav();
+  } catch (e) {}
+  if (BLOCK.has('ventas')) new MutationObserver(function () {
+    var vg = document.getElementById('view-guias'); if (!vg) return;
+    Array.prototype.forEach.call(vg.querySelectorAll('.psub, p'), function (el) {
+      if (/facturas y boletas, cada uno/.test(el.innerHTML)) el.innerHTML = 'Guías de despacho (GI) y guías de entrada (GE), cada una con su propio correlativo.<br class="dsp-br"> Búsquelas y reimprímalas cuando lo necesite.';
+    });
+  }).observe(document.body, { childList: true, subtree: true });
+
+  /* ---------- pedidos sin ventas: nuevo pedido a mano o importado desde planilla ---------- */
+  function nextOrderId() {
+    var n = 1000; Object.keys(S.orders || {}).forEach(function (k) { var v = parseInt(String(k).replace(/\D/g, ''), 10); if (/^\d+$/.test(String(k)) && v > n) n = v; });
+    return String(n + 1);
+  }
+  function pedidoNuevo() {
+    var body = sheet('ubkOrderModal', { title: 'Nuevo pedido', icon: 'plus', wide: true });
+    var opts = Object.values(S.products || {}).map(function (p) { return '<option value="' + esc(p.code) + '">' + esc(p.desc || '') + '</option>'; }).join('');
+    body.innerHTML = '<datalist id="ubkProds">' + opts + '</datalist>' +
+      '<div class="grid2" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px">' +
+      '<label class="fld"><span>Cliente o destinatario</span><input id="ubkCli" class="input" placeholder="Ej.: Constructora Los Andes"></label>' +
+      '<label class="fld"><span>Destino o dirección</span><input id="ubkDest" class="input" placeholder="Ej.: Av. Alemania 1234, Temuco"></label>' +
+      '<label class="fld"><span>Camión o patente (opcional)</span><input id="ubkTruck" class="input" placeholder="Ej.: HJKL-23"></label></div>' +
+      '<p class="hint" style="margin:16px 0 8px">Productos del pedido: escriba el código o elíjalo de la lista.</p>' +
+      '<div id="ubkLines"></div><button class="btn" type="button" id="ubkAdd" style="margin-top:8px">' + ic('plus') + 'Agregar producto</button>' +
+      '<div class="row" style="margin-top:18px;justify-content:flex-end;gap:8px;display:flex"><button class="btn" type="button" id="ubkCancel">Cancelar</button><button class="btn primary big" type="button" id="ubkSave">' + ic('check') + 'Crear pedido</button></div>';
+    var lines = body.querySelector('#ubkLines');
+    function addLine() {
+      var r = document.createElement('div'); r.style.cssText = 'display:grid;grid-template-columns:minmax(0,1fr) 120px 44px;gap:8px;margin-top:6px';
+      r.innerHTML = '<input class="input" list="ubkProds" placeholder="Código del producto"><input class="input" type="number" min="0" step="any" placeholder="Cantidad"><button class="btn" type="button" aria-label="Quitar">' + ic('x') + '</button>';
+      r.lastChild.onclick = function () { r.remove(); }; lines.appendChild(r); r.firstChild.focus();
+    }
+    addLine();
+    body.querySelector('#ubkAdd').onclick = addLine;
+    body.querySelector('#ubkCancel').onclick = function () { closeModal('ubkOrderModal'); };
+    body.querySelector('#ubkSave').onclick = function () {
+      var cli = body.querySelector('#ubkCli').value.trim(), out = [], bad = '';
+      Array.prototype.forEach.call(lines.children, function (r) {
+        var code = norm(r.children[0].value).trim(), qty = +String(r.children[1].value).replace(',', '.');
+        if (!code && !qty) return;
+        if (!S.products[code]) { bad = bad || 'El producto ' + (code || '(vacío)') + ' no existe'; return; }
+        if (!(qty > 0)) { bad = bad || 'Ingrese la cantidad de ' + code; return; }
+        out.push({ code: code, desc: (S.products[code] || {}).desc || '', qty: round3(qty) });
+      });
+      if (!cli) return fail('Ingrese el cliente o destinatario');
+      if (bad) return fail(bad);
+      if (!out.length) return fail('Agregue al menos un producto');
+      var id = nextOrderId();
+      commit(['ORDER_IMPORT', { orders: [{ id: id, type: 'Pedido', date: new Date().toISOString(), client: cli, dest: body.querySelector('#ubkDest').value.trim(), truck: body.querySelector('#ubkTruck').value.trim(), lines: out }] }]);
+      closeModal('ubkOrderModal'); ok('Pedido ' + id + ' creado');
+    };
+    openModal('ubkOrderModal');
+  }
+  if (BLOCK.has('ventas') && !BLOCK.has('pedidos')) {
+    new MutationObserver(function () {
+      var ref = document.getElementById('openBoardBtn');
+      if (ref && !document.getElementById('ubkNewOrder')) {
+        ref.insertAdjacentHTML('beforebegin', '<button class="btn primary" type="button" id="ubkNewOrder">' + ic('plus') + 'Nuevo pedido</button><label class="btn" id="importOrdersLabel" title="Planilla CSV con: N° pedido, cliente, destino, código y cantidad">' + ic('upload') + 'Importar pedidos<input type="file" accept=".csv,.txt" hidden id="ubkImpFile"></label>');
+        document.getElementById('ubkNewOrder').onclick = pedidoNuevo;
+        document.getElementById('ubkImpFile').onchange = function (e) { var f = e.target.files[0]; e.target.value = ''; if (f) importOrdersFile(f); };
+      }
+      var vp = document.getElementById('view-pedidos');
+      if (vp) Array.prototype.forEach.call(vp.querySelectorAll('.psub, p, .empty p, td p'), function (el) {
+        if (/^Los pedidos llegan desde/.test(el.textContent)) el.innerHTML = 'Cree un pedido o impórtelo desde una planilla CSV. Genere la lista de picking por recorrido y asígnela a un operario. Estados: Pendiente → En picking → Completo → Cargado → Despachado (o Incompleto, con su motivo).';
+        else if (/Cada venta confirmada en/.test(el.textContent)) el.textContent = 'Cree un pedido con «Nuevo pedido» o impórtelos desde una planilla CSV para generar el picking.';
+      });
+    }).observe(document.body, { childList: true, subtree: true });
+  }
   var _commit = commit;
   commit = function () {
     var items = Array.prototype.slice.call(arguments);
