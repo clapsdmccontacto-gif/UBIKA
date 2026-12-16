@@ -3,288 +3,325 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <title>UBIKA en 3D</title>
-<meta name="claude:search" content="Presentación interactiva de UBIKA, un software de gestión de bodega con el diseño claro de la app: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos sobre el modelo abren la descripción y la pantalla real de cada módulo, y se puede girar la bodega. Sigue con un recorrido por las pantallas de la app, los módulos, los códigos de ubicación, tres planes con precio y preguntas frecuentes. Parecida a una landing page de producto con recorrido 3D guiado.">
+<meta name="claude:search" content="Presentación interactiva de UBIKA, un software de gestión de bodega, en blanco y minimalista: al bajar por la página, una bodega en 3D se arma paso a paso, desde el plano de la nave y los racks hasta la recepción, el picking, el mapa de calor y el despacho. Puntos sobre el modelo abren la descripción y la pantalla real de cada módulo, y se puede girar la bodega. Sigue con las pantallas de la app, los módulos, los códigos de ubicación, tres planes con precio y preguntas frecuentes. Parecida a una landing page de producto con recorrido 3D guiado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..900&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
-/* Sistema de UBIKA (rediseño): gris claro de fondo, tarjetas blancas redondeadas, botones negros y naranjo de marca; modo oscuro casi negro. Violeta solo para el calor, celeste para lo buscado. */
-:root{color-scheme:light dark;
-  --shell:light-dark(#f4f4f4,#0f0f11);--card:light-dark(#ffffff,#18181b);--soft:light-dark(#f3f3f3,#222226);--soft2:light-dark(#ebebeb,#2a2a2f);
-  --line:light-dark(#ececec,#26262b);--line2:light-dark(#e1e1e1,#303036);--ink:light-dark(#141414,#f4f4f5);--txt:light-dark(#232323,#e4e4e7);--muted:light-dark(#6e6e73,#a1a1aa);
-  --btn:light-dark(#141414,#f4f4f5);--on-btn:light-dark(#ffffff,#141414);
-  --c1:#ff7417;--c2:#ffb43d;--c3:#2db57b;--c4:#7d58cb;--blue:#2a62c4;--cian:#0891b2;
-  --c1-ink:light-dark(#c2410c,#ff9a52);--c1-soft:light-dark(#fff1e7,#33231a);--grad:linear-gradient(140deg,#ffa66b,#ff7417 62%,#f0620a);
-  --r-lg:24px;--r-md:16px;--r-sm:12px;
-  --sh:light-dark(0 24px 60px -18px rgba(20,20,20,.22),0 28px 70px -20px rgba(0,0,0,.75));--sh-s:light-dark(0 8px 24px -12px rgba(20,20,20,.18),0 10px 30px -14px rgba(0,0,0,.7));
-  --mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* UBIKA en blanco: página blanca, superficies gris muy claro, líneas finas, tinta casi negra y el naranjo de la marca como único acento. */
+:root{color-scheme:light;
+  --bg:#ffffff;--s1:#f6f6f7;--s2:#efeff1;--line:#ececee;--line2:#dedee2;--ink:#0f0f10;--txt:#2b2b2e;--muted:#6e6e73;--faint:#a1a1a6;
+  --c1:#ff7417;--c1-ink:#d4560a;--c1-soft:#fff2e8;--c2:#ffb43d;--c3:#2db57b;--c4:#7d58cb;--blue:#2a62c4;--cian:#0891b2;
+  --grad:linear-gradient(140deg,#ffa66b,#ff7417 60%,#f0620a);
+  --sh:0 1px 2px rgba(15,15,16,.04),0 14px 34px -14px rgba(15,15,16,.14);--sh-l:0 2px 4px rgba(15,15,16,.04),0 40px 90px -36px rgba(15,15,16,.32);
+  --ease:cubic-bezier(.22,1,.36,1);--mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;--navh:68px}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px;background:var(--shell)}
+html{scroll-padding-top:calc(var(--navh) + 12px);background:var(--bg)}
 html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--shell);color:var(--txt);font:16.5px/1.6 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-optical-sizing:auto;overflow-x:clip;-webkit-font-smoothing:antialiased}
-h1,h2,h3{color:var(--ink);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin:0;text-wrap:balance}
+body{margin:0;background:var(--bg);color:var(--txt);font:16.5px/1.6 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{color:var(--ink);font-weight:700;letter-spacing:-.04em;line-height:1.02;margin:0;text-wrap:balance}
+p{text-wrap:pretty}
 a{color:inherit}button{font:inherit;color:inherit}img{max-width:100%}
+::selection{background:var(--c1-soft);color:var(--ink)}
 [hidden]{display:none!important}
-:focus-visible{outline:2.5px solid var(--c1);outline-offset:3px;border-radius:10px}
-.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
+:focus-visible{outline:2px solid var(--c1);outline-offset:3px;border-radius:10px}
+.pad{padding-left:max(4vw,18px,env(safe-area-inset-left,0px));padding-right:max(4vw,18px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
 .mono{font-family:var(--mono);font-weight:700;letter-spacing:-.01em}
-svg.ic,.ic svg,[data-lucide]{width:20px;height:20px;stroke-width:2;flex:none}
-.logo{width:28px;height:30px;color:var(--ink);flex:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:650;font-size:15.5px;text-decoration:none;cursor:pointer;border:0;white-space:nowrap;transition:transform .2s,background .2s,box-shadow .2s}
+[data-lucide],svg.lucide{width:20px;height:20px;stroke-width:1.9;flex:none}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+.w>span{display:inline-block;will-change:transform}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15.5px;letter-spacing:-.01em;text-decoration:none;cursor:pointer;border:0;white-space:nowrap;transition:transform .35s var(--ease),background .25s,box-shadow .35s var(--ease),color .25s}
 .btn:active{transform:scale(.97)}
-.btn svg{width:18px;height:18px}
-.btn.dark{background:var(--btn);color:var(--on-btn)}
-.btn.dark:hover{box-shadow:0 10px 24px -10px rgba(0,0,0,.45)}
-.btn.org{background:var(--grad);color:#fff;box-shadow:0 10px 24px -12px rgba(255,116,23,.8)}
-.btn.soft{background:var(--soft2);color:var(--ink)}
-.btn.soft:hover{background:var(--line2)}
-.tile{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:var(--c1-soft);color:var(--c1-ink);flex:none}
-.tile svg{width:21px;height:21px}
+.btn svg{width:18px;height:18px;transition:transform .35s var(--ease)}
+.btn:hover svg.lucide-arrow-down,.btn:hover [data-lucide=arrow-down]{transform:translateY(2px)}
+.btn:hover svg.lucide-arrow-right{transform:translateX(3px)}
+.btn.dark{background:var(--ink);color:#fff}
+.btn.dark:hover{box-shadow:0 12px 26px -12px rgba(15,15,16,.55);transform:translateY(-1px)}
+.btn.line{background:var(--bg);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line2)}
+.btn.line:hover{box-shadow:inset 0 0 0 1px var(--ink)}
+.tile{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--c1-soft);color:var(--c1-ink);flex:none}
+.tile svg{width:19px;height:19px}
 
-/* barra superior como la app: logo en círculo y áreas en píldoras */
-.nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:calc(12px + env(safe-area-inset-top,0px))}
-.nav .wrap{display:flex;align-items:center;gap:10px;max-width:none}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;height:56px;padding:0 18px 0 14px;border-radius:999px;background:var(--card);box-shadow:var(--sh-s);font-weight:850;font-size:17px;letter-spacing:-.02em;color:var(--ink)}
-.brand .w{width:82px;height:18px;color:var(--ink)}
-.pills{display:flex;gap:2px;padding:6px;border-radius:999px;background:var(--card);box-shadow:var(--sh-s);margin-left:auto}
-.pills a{text-decoration:none;font-size:14.5px;font-weight:600;padding:9px 15px;border-radius:999px;color:var(--txt)}
-.pills a:hover{background:var(--soft)}
-.pills a.on{background:var(--btn);color:var(--on-btn)}
-.nav .btn{min-height:56px;box-shadow:var(--sh-s)}
-.nav .btn.soft{background:var(--card)}
-@media(max-width:1040px){.pills{display:none}.nav .acts2{margin-left:auto}}
-.acts2{display:flex;gap:8px}
-@media(max-width:560px){.brand .w{display:none}.brand{padding:0 14px}.nav .btn{min-height:50px;padding:0 15px;font-size:14px}.brand{height:50px}.nav .btn.soft span{display:none}}
+/* barra superior: blanca, se esconde al bajar y vuelve al subir */
+.nav{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top,0px);background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(1.6) blur(14px);backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:transform .5s var(--ease),border-color .3s}
+.nav.solid{border-color:var(--line)}
+.nav.up{transform:translateY(-100%)}
+.nav .wrap{display:flex;align-items:center;gap:20px;height:var(--navh);max-width:1300px}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)}
+.brand .logo{width:26px;height:28px}
+.brand .word{width:76px;height:17px}
+.links{position:relative;display:flex;gap:2px;margin:0 auto}
+.links a{position:relative;z-index:1;text-decoration:none;font-size:14.5px;font-weight:550;padding:8px 14px;border-radius:999px;color:var(--muted);transition:color .25s}
+.links a:hover,.links a.on{color:var(--ink)}
+.links i{position:absolute;z-index:0;top:0;left:0;height:100%;border-radius:999px;background:var(--s1);transition:transform .5s var(--ease),width .5s var(--ease),opacity .3s;opacity:0}
+.nav .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+@media(max-width:980px){.links{display:none}.nav .btn{margin-left:auto}}
+.bar{position:fixed;left:0;right:0;top:0;height:2px;z-index:31;background:var(--c1);transform-origin:left;transform:scaleX(0)}
 
 /* escenario 3D */
 .film{position:relative}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(110% 85% at 64% 46%,light-dark(#ffffff,#1d1d22) 0,var(--shell) 70%)}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--bg)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;outline:none}
 #gl.drag{cursor:grabbing}
+.fade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,#fff 0,rgba(255,255,255,.88) 30%,rgba(255,255,255,0) 52%)}
 #ov{position:absolute;inset:0;pointer-events:none;overflow:hidden}
-.lbl{position:absolute;left:0;top:0;font:700 12.5px/1.2 var(--mono);padding:5px 9px;border-radius:8px;background:var(--card);color:var(--ink);white-space:nowrap;box-shadow:var(--sh-s);will-change:transform}
-.lbl.c{background:var(--cian);color:#fff}
-.lbl.z{font:800 13px Inter,sans-serif;letter-spacing:-.01em;background:var(--btn);color:var(--on-btn);border-radius:999px;padding:6px 12px}
-.lbl.n{width:30px;height:30px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--c1);color:#fff;font-size:14px;border:2.5px solid #fff}
+.lbl{position:absolute;left:0;top:0;font:700 12px/1.2 var(--mono);padding:5px 8px;border-radius:7px;background:#fff;color:var(--ink);white-space:nowrap;box-shadow:0 0 0 1px var(--line2),0 6px 14px -8px rgba(0,0,0,.25);will-change:transform}
+.lbl.c{background:var(--cian);color:#fff;box-shadow:none}
+.lbl.z{font:600 12.5px Inter,sans-serif;letter-spacing:-.01em;background:var(--ink);color:#fff;border-radius:999px;padding:5px 11px;box-shadow:none}
+.lbl.n{width:28px;height:28px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--c1);color:#fff;font-size:13px;box-shadow:0 0 0 3px #fff}
 .pin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;border:0;background:none;padding:0;cursor:pointer;min-height:44px;min-width:44px;will-change:transform}
-.pin i{position:relative;width:26px;height:26px;margin:9px;border-radius:50%;background:var(--c1);border:3px solid #fff;box-shadow:0 6px 16px -4px rgba(255,116,23,.7);flex:none;display:grid;place-items:center}
-.pin i::before{content:'';width:9px;height:9px;background:linear-gradient(#fff,#fff) center/9px 2.2px no-repeat,linear-gradient(#fff,#fff) center/2.2px 9px no-repeat}
-.pin i::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:2px solid var(--c1);animation:ping 2.2s ease-out infinite}
-.pin span{margin-left:-4px;background:var(--btn);color:var(--on-btn);padding:7px 13px;border-radius:999px;font-size:13.5px;font-weight:650;white-space:nowrap;box-shadow:var(--sh-s);transition:transform .2s}
-.pin:hover span,.pin.on span{transform:translateX(2px);background:var(--c1);color:#fff}
-.pin.on i{background:var(--btn)}
-@keyframes ping{from{transform:scale(.7);opacity:1}to{transform:scale(1.9);opacity:0}}
+.pin i{position:relative;width:20px;height:20px;margin:12px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 4px #fff,0 6px 16px -2px rgba(255,116,23,.6);flex:none;transition:transform .35s var(--ease)}
+.pin i::after{content:'';position:absolute;inset:-9px;border-radius:50%;border:1.5px solid var(--c1);animation:ping 2.4s var(--ease) infinite}
+.pin span{margin-left:-2px;background:#fff;color:var(--ink);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:-.01em;white-space:nowrap;box-shadow:0 0 0 1px var(--line2),0 8px 18px -10px rgba(0,0,0,.3);transition:background .25s,color .25s,box-shadow .25s}
+.pin:hover i,.pin.on i{transform:scale(1.18)}
+.pin:hover span,.pin.on span{background:var(--ink);color:#fff;box-shadow:none}
+.pin.pop{animation:pop .6s var(--ease) both}
+@keyframes pop{from{opacity:0;scale:.6}}
+@keyframes ping{0%{transform:scale(.55);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 @media(max-width:600px){.pin span{display:none}}
-.rail{position:absolute;right:max(1.6vw,14px);top:50%;transform:translateY(-50%);display:grid;gap:2px;z-index:3}
-.rail button{display:flex;align-items:center;justify-content:flex-end;gap:10px;border:0;background:none;padding:4px 2px;cursor:pointer;color:var(--muted);font-size:13px;font-weight:600;min-height:28px}
-.rail b{width:9px;height:9px;border-radius:50%;background:var(--card);box-shadow:0 0 0 1.5px var(--line2),0 2px 6px rgba(0,0,0,.15);transition:transform .25s,background .25s}
-.rail span{background:var(--card);padding:3px 10px;border-radius:999px;box-shadow:var(--sh-s)}
-.rail span{max-width:0;overflow:hidden;opacity:0;transition:max-width .3s,opacity .3s;white-space:nowrap}
-.rail:hover span,.rail .on span{max-width:120px;opacity:1}
-.rail .on{color:var(--ink)}.rail .on b{background:var(--c1);box-shadow:0 0 0 3px var(--c1-soft);transform:scale(1.4)}
-.prog{position:absolute;left:16px;right:16px;top:calc(72px + env(safe-area-inset-top,0px));height:4px;border-radius:4px;background:var(--soft2);display:none;z-index:3;overflow:hidden}
-.prog i{display:block;height:100%;background:var(--grad);transform-origin:left;transform:scaleX(0)}
-.load{position:absolute;left:62%;top:50%;transform:translate(-50%,-50%);display:grid;gap:12px;justify-items:center;color:var(--muted);font-size:15px;text-align:center;max-width:300px}
-.load i{width:160px;height:4px;border-radius:4px;background:var(--soft2);overflow:hidden;position:relative}
-.load i::after{content:'';position:absolute;inset:0;width:40%;background:var(--grad);animation:bar 1.1s ease-in-out infinite alternate}
-@keyframes bar{to{transform:translateX(150%)}}
-.hint{position:absolute;right:max(1.6vw,14px);bottom:18px;color:var(--muted);font-size:13.5px;font-weight:600;display:flex;gap:8px;align-items:center;z-index:3;background:var(--card);padding:9px 14px;border-radius:999px;box-shadow:var(--sh-s)}
-.hint svg{width:17px;height:17px}
+.load{position:absolute;left:64%;top:50%;transform:translate(-50%,-50%);display:grid;gap:12px;justify-items:center;color:var(--muted);font-size:14.5px;text-align:center;max-width:300px}
+.load i{width:140px;height:2px;border-radius:2px;background:var(--s2);overflow:hidden;position:relative}
+.load i::after{content:'';position:absolute;inset:0;width:40%;background:var(--c1);animation:ld 1.1s var(--ease) infinite alternate}
+@keyframes ld{to{transform:translateX(150%)}}
+/* control de pasos abajo al centro */
+.dock{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:rgba(255,255,255,.92);box-shadow:0 0 0 1px var(--line),var(--sh)}
+.dock button{width:40px;height:40px;border-radius:50%;border:0;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink);transition:background .2s}
+.dock button:hover{background:var(--s1)}
+.dock button:disabled{color:var(--faint);cursor:default;background:none}
+.dock .now{display:grid;gap:7px;min-width:170px;padding:0 8px}
+.dock .now b{font-size:13.5px;font-weight:600;letter-spacing:-.01em;color:var(--ink);text-align:center;line-height:1}
+.segs{display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+.segs span{height:3px;border-radius:3px;background:var(--s2);overflow:hidden}
+.segs span i{display:block;height:100%;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+.hint{position:absolute;right:max(2vw,18px);bottom:28px;color:var(--muted);font-size:13px;font-weight:500;display:flex;gap:8px;align-items:center;z-index:3}
+.hint svg{width:16px;height:16px}
+.cue{position:absolute;left:max(4vw,18px);bottom:28px;z-index:3;display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px;font-weight:500}
+.cue i{position:relative;width:1px;height:34px;background:var(--line2);overflow:hidden}
+.cue i::after{content:'';position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink);animation:cue 1.8s var(--ease) infinite}
+@keyframes cue{to{top:100%}}
 
-/* pasos: tarjetas de la app que pasan sobre la bodega */
+/* pasos */
 .steps{position:relative;z-index:2;margin-top:-100vh;margin-top:-100svh;pointer-events:none}
-.step{min-height:175vh;display:flex;flex-direction:column;padding-top:104px}
-.step:first-child{min-height:150vh;padding-top:max(96px,calc(50vh - 290px))}
+.step{min-height:175vh;display:flex;flex-direction:column;padding-top:calc(var(--navh) + 40px)}
+.step:first-child{min-height:150vh;padding-top:max(calc(var(--navh) + 28px),calc(50vh - 250px))}
 .step:last-child{min-height:150vh}
-.card{pointer-events:auto;position:sticky;top:96px;width:min(460px,40vw);margin-left:max(4vw,16px,env(safe-area-inset-left,0px));background:var(--card);border-radius:var(--r-lg);padding:26px 28px 24px;box-shadow:var(--sh)}
-.step:first-child .card{top:max(96px,calc(50vh - 290px));width:min(500px,42vw);padding:30px 32px 26px}
-.head2{display:flex;align-items:center;gap:12px;margin-bottom:16px}
-.kick{margin:0;color:var(--muted);font-weight:650;font-size:14.5px;line-height:1.3}
-.kick b{display:block;color:var(--ink);font-size:15.5px}
-.card h1{margin:2px 0 0}
-.lock{display:block;width:min(330px,100%);height:auto;color:var(--ink)}
-.card .tag{font-weight:750;font-size:clamp(19px,1.7vw,23px);letter-spacing:-.02em;margin:18px 0 0;color:var(--ink)}
-.card h2{font-size:clamp(28px,2.9vw,40px)}
-.card p{margin:12px 0 0;color:var(--muted)}
-.card .note{font-size:14px;background:var(--soft);border-radius:12px;padding:10px 12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.chips button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 9px;border-radius:999px;border:0;background:var(--soft);cursor:pointer;font-size:14px;font-weight:600;color:var(--ink);transition:background .2s}
-.chips button::before{content:'';width:14px;height:14px;border-radius:50%;background:var(--c1);border:2.5px solid var(--card);box-shadow:0 0 0 2px var(--c1)}
-.chips button:hover{background:var(--c1-soft)}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.facts{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);list-style:none;font-size:14px;color:var(--muted)}
-.facts b{color:var(--ink);font-weight:750}
-.small{font-size:14px!important;margin-top:14px!important}
+.card{pointer-events:auto;position:sticky;top:calc(var(--navh) + 40px);width:min(420px,36vw);margin-left:max(4vw,18px,env(safe-area-inset-left,0px));background:#fff;border-radius:24px;padding:24px 26px 22px;box-shadow:0 0 0 1px var(--line),var(--sh)}
+.hero{pointer-events:auto;position:sticky;top:max(calc(var(--navh) + 28px),calc(50vh - 250px));width:min(560px,44vw);margin-left:max(4vw,18px,env(safe-area-inset-left,0px))}
+.lockup{display:flex;align-items:center;gap:10px;color:var(--ink);margin-bottom:26px}
+.lockup .logo{width:34px;height:37px}.lockup .word{width:96px;height:21px}
+.hero h1{font-size:clamp(46px,5.6vw,80px);line-height:.98;letter-spacing:-.05em}
+.hero h1 em{font-style:normal;color:var(--c1)}
+.hero p{margin:22px 0 0;color:var(--muted);font-size:18px;max-width:42ch}
+.facts{display:flex;flex-wrap:wrap;gap:8px 26px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;color:var(--muted)}
+.facts li{display:flex;align-items:center;gap:8px}
+.facts svg{width:16px;height:16px;color:var(--c1)}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kick{margin:0;color:var(--muted);font-weight:500;font-size:13.5px;line-height:1.3}
+.kick b{display:block;color:var(--ink);font-weight:600;font-size:15px;letter-spacing:-.01em}
+.card h2{font-size:clamp(27px,2.5vw,36px)}
+.card p{margin:12px 0 0;color:var(--muted);font-size:16px}
+.card .note{font-size:13.5px;background:var(--s1);border-radius:12px;padding:10px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
+.chips button{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 13px 0 10px;border-radius:999px;border:0;background:var(--s1);cursor:pointer;font-size:13.5px;font-weight:550;color:var(--ink);transition:background .2s,color .2s}
+.chips button::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--c1);box-shadow:0 0 0 3px var(--c1-soft)}
+.chips button:hover{background:var(--ink);color:#fff}
+.chips button:hover::before{box-shadow:0 0 0 3px rgba(255,255,255,.18)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.small{font-size:13.5px!important;margin-top:14px!important;color:var(--faint)!important}
 @media(max-width:899px){
-  .rail,.hint{display:none}.prog{display:block}
+  .fade{background:linear-gradient(0deg,#fff 0,rgba(255,255,255,.9) 38%,rgba(255,255,255,0) 60%)}
+  .dock,.hint,.cue{display:none}
   .step,.step:first-child{justify-content:flex-end;padding-top:0}
-  .card,.step:first-child .card{top:auto;bottom:12px;width:auto;margin:0 12px;padding:20px 20px 18px}
-  .step:first-child .chips,.step:first-child .facts,.card .small{display:none}
-  .chips{margin-top:14px;gap:6px}.chips button{min-height:36px;font-size:13.5px}
-  .acts{margin-top:16px;gap:8px}.acts .btn{min-height:44px;padding:0 16px;font-size:14.5px}
-  .lock{width:170px}.card .tag{margin-top:12px}.card h2{font-size:26px}.card p{margin-top:9px;font-size:15.5px}.head2{margin-bottom:12px}
-  .load{left:50%;top:38%}
+  .card,.hero{top:auto;bottom:14px;width:auto;margin:0 12px;padding:20px 20px 18px}
+  .hero{background:#fff;border-radius:24px;box-shadow:0 0 0 1px var(--line),var(--sh)}
+  .lockup{margin-bottom:14px}.lockup .logo{width:26px;height:28px}.lockup .word{width:76px;height:17px}
+  .hero h1{font-size:38px}.hero p{font-size:16px;margin-top:12px}.facts{display:none}.hero .acts{margin-top:18px}
+  .card h2{font-size:25px}.card p{font-size:15.5px;margin-top:9px}.top{margin-bottom:12px}.small{display:none}
+  .chips{margin-top:14px}.acts .btn{min-height:44px;padding:0 18px;font-size:14.5px}
+  .load{left:50%;top:36%}
 }
 
-/* ficha de cada punto */
-.sheet{position:fixed;z-index:40;top:calc(84px + env(safe-area-inset-top,0px));right:16px;width:min(440px,calc(100vw - 32px));max-height:calc(100svh - 100px);overflow:auto;background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh);padding:22px 22px 20px}
-.sheet .x{position:absolute;right:12px;top:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);cursor:pointer;display:grid;place-items:center;color:var(--ink)}
-.sheet .x svg{width:18px;height:18px}
-.sheet .head2{padding-right:50px}
-.sheet h3{font-size:26px}
+/* ficha */
+.sheet{position:fixed;z-index:40;top:calc(var(--navh) + 12px);right:16px;width:min(450px,calc(100vw - 32px));max-height:calc(100svh - var(--navh) - 28px);overflow:auto;background:#fff;border-radius:24px;box-shadow:0 0 0 1px var(--line),var(--sh-l);padding:22px 22px 20px;opacity:0;transform:translateX(24px);transition:opacity .4s var(--ease),transform .5s var(--ease)}
+.sheet.open{opacity:1;transform:none}
+.sheet .x{position:absolute;right:12px;top:12px;width:40px;height:40px;border-radius:50%;border:0;background:var(--s1);cursor:pointer;display:grid;place-items:center;color:var(--ink);transition:background .2s,transform .35s var(--ease)}
+.sheet .x:hover{background:var(--s2);transform:rotate(90deg)}
+.sheet .x svg{width:17px;height:17px}
+.sheet .top{padding-right:46px}
+.sheet h3{font-size:25px}
 .sheet p{color:var(--muted);margin:10px 0 0}
 .sheet ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
-.sheet li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;font-size:15.5px}
-.sheet li::before{content:'';width:22px;height:22px;margin-top:1px;border-radius:50%;background:var(--c1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/13px no-repeat}
-.shot{margin:16px 0 0;border-radius:16px;overflow:hidden;background:var(--soft);box-shadow:inset 0 0 0 1px var(--line)}
-.shot div{display:flex;gap:6px;align-items:center;height:30px;padding:0 12px;color:var(--muted);font-size:12.5px;font-weight:600}
-.shot div b{width:9px;height:9px;border-radius:50%;background:var(--line2)}
+.sheet li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:15px}
+.sheet li::before{content:'';width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.shot{margin:18px 0 0;border-radius:14px;overflow:hidden;background:var(--s1);box-shadow:0 0 0 1px var(--line)}
+.shot div{display:flex;gap:6px;align-items:center;height:30px;padding:0 12px;color:var(--muted);font-size:12px;font-weight:500;border-bottom:1px solid var(--line);background:#fff}
+.shot div b{width:8px;height:8px;border-radius:50%;background:var(--line2)}
 .shot div span{margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shot img{display:block;width:100%;height:auto}
-.sheet nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
-.sheet nav .btn{min-height:44px;font-size:14.5px;padding:0 18px}
-@media(max-width:600px){.sheet{top:auto;bottom:0;right:0;left:0;width:auto;max-height:76svh;border-radius:24px 24px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}}
-.tip{position:fixed;z-index:35;left:0;top:0;pointer-events:none;background:var(--card);border-radius:16px;padding:12px 14px;font-size:14px;box-shadow:var(--sh);max-width:270px}
-.tip b{display:block;font:700 16px var(--mono);color:var(--ink)}
+.shot img{display:block;width:100%;height:auto;cursor:zoom-in}
+.sheet nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.sheet nav .btn{min-height:42px;font-size:14px;padding:0 16px}
+@media(max-width:600px){.sheet{top:auto;bottom:0;right:0;left:0;width:auto;max-height:78svh;border-radius:24px 24px 0 0;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px));transform:translateY(30px)}.sheet.open{transform:none}}
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(255,255,255,.94);display:grid;place-items:center;padding:24px;cursor:zoom-out;opacity:0;transition:opacity .3s}
+.zoom.open{opacity:1}
+.zoom img{max-width:min(1440px,100%);max-height:100%;border-radius:14px;box-shadow:0 0 0 1px var(--line),var(--sh-l)}
+.tip{position:fixed;z-index:35;left:0;top:0;pointer-events:none;background:#fff;border-radius:14px;padding:11px 13px;font-size:13.5px;box-shadow:0 0 0 1px var(--line),var(--sh);max-width:260px}
+.tip b{display:block;font:700 15px var(--mono);color:var(--ink)}
 .tip span{display:block;color:var(--muted)}
-.tip em{font-style:normal;display:inline-flex;gap:6px;margin-top:8px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c4) 16%,transparent);color:var(--c4);font-weight:750;font-size:13px}
+.tip em{font-style:normal;display:inline-block;margin-top:7px;padding:1px 9px;border-radius:999px;background:#f1ecfb;color:var(--c4);font-weight:600;font-size:12.5px}
 
 /* secciones */
-.sec{padding-block:clamp(72px,9vw,124px)}
-.head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 56px;align-items:end;margin-bottom:clamp(32px,4.5vw,56px)}
-.head h2{font-size:clamp(34px,4.4vw,56px)}
-.head p{margin:0;color:var(--muted);max-width:54ch;font-size:17px}
+.sec{padding-block:clamp(88px,11vw,150px)}
+.head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:18px 64px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.head h2{font-size:clamp(36px,4.6vw,60px)}
+.head p{margin:0;color:var(--muted);max-width:50ch;font-size:17.5px}
+.eyebrow{display:block;color:var(--c1-ink);font-size:15px;font-weight:600;letter-spacing:-.01em;margin-bottom:14px}
 @media(max-width:820px){.head{grid-template-columns:minmax(0,1fr)}}
-.box{background:var(--card);border-radius:var(--r-lg);box-shadow:var(--sh-s)}
+.rule{border:0;border-top:1px solid var(--line);margin:0}
 
 /* la app por dentro */
-.show{display:grid;grid-template-columns:minmax(0,290px) minmax(0,1fr);gap:28px;align-items:start}
-.tabs{display:grid;gap:6px;padding:10px;position:sticky;top:96px}
-.tabs button{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px 0 8px;border:0;border-radius:16px;background:none;cursor:pointer;text-align:left;font-weight:650;font-size:15px;color:var(--txt);transition:background .2s}
-.tabs button .tile{width:36px;height:36px;border-radius:11px;background:var(--soft);color:var(--muted)}
-.tabs button .tile svg{width:18px;height:18px}
-.tabs button:hover{background:var(--soft)}
-.tabs button[aria-selected=true]{background:var(--btn);color:var(--on-btn)}
-.tabs button[aria-selected=true] .tile{background:var(--c1);color:#fff}
+.show{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:40px;align-items:start}
+.tabs{position:sticky;top:calc(var(--navh) + 24px);display:grid;gap:2px}
+.tabs .ind{position:absolute;left:0;right:0;top:0;height:46px;border-radius:14px;background:var(--ink);transition:transform .5s var(--ease);z-index:0}
+.tabs button{position:relative;z-index:1;display:flex;align-items:center;gap:12px;height:46px;padding:0 14px;border:0;border-radius:14px;background:none;cursor:pointer;text-align:left;font-weight:550;font-size:15px;color:var(--muted);transition:color .3s}
+.tabs button svg{width:18px;height:18px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:#fff}
 .screen{position:relative}
-.win{border-radius:22px;overflow:hidden;background:var(--card);box-shadow:var(--sh);border:1px solid var(--line)}
-.win .bar{display:flex;align-items:center;gap:7px;height:40px;padding:0 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;font-weight:600}
-.win .bar b{width:11px;height:11px;border-radius:50%;background:#ff5f57}.win .bar b:nth-child(2){background:#febc2e}.win .bar b:nth-child(3){background:#28c840}
-.win .bar span{margin:0 auto;padding:4px 14px;border-radius:999px;background:var(--soft);font-family:var(--mono);font-size:12px}
-.view{position:relative;aspect-ratio:1440/900;background:#f4f4f4}
-.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .45s}
-.view img.on{opacity:1}
-.phone{position:absolute;right:-18px;bottom:-46px;width:min(200px,24%);aspect-ratio:390/844;border-radius:34px;padding:9px;background:#141414;box-shadow:var(--sh)}
+.win{border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line),var(--sh-l)}
+.win .wb{display:flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:500}
+.win .wb b{width:10px;height:10px;border-radius:50%;background:var(--line2)}
+.win .wb span{margin:0 auto;padding:3px 14px;border-radius:999px;background:var(--s1);font-family:var(--mono);font-size:11.5px;transform:translateX(-24px)}
+.view{position:relative;aspect-ratio:1440/900;background:#f4f4f4;overflow:hidden}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transform:scale(1.02);transition:opacity .6s var(--ease),transform 1.2s var(--ease)}
+.view img.on{opacity:1;transform:none}
+.phone{position:absolute;right:-22px;bottom:-44px;width:min(190px,22%);aspect-ratio:390/844;border-radius:32px;padding:7px;background:#0f0f10;box-shadow:var(--sh-l)}
 .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;border-radius:26px}
-.cap{margin:22px 0 0;max-width:62ch;color:var(--muted);min-height:3.2em;padding-right:min(26%,220px)}
-.cap b{color:var(--ink)}
-@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr)}.tabs{position:static;display:flex;overflow-x:auto;padding:8px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tabs button{flex:none;min-height:46px}.phone{display:none}.cap{padding-right:0}}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(64px,7vw,96px)}
-.stat{padding:22px 24px}
-.stat b{display:block;font-size:clamp(40px,4.6vw,60px);font-weight:850;letter-spacing:-.045em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
-.stat:first-child{background:var(--grad);color:#fff}.stat:first-child b,.stat:first-child span{color:#fff}
-.stat span{display:block;margin-top:10px;color:var(--muted);font-weight:600}
-@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cap{margin:26px 0 0;max-width:58ch;color:var(--muted);min-height:3.2em;padding-right:min(24%,210px)}
+.cap b{color:var(--ink);font-weight:600}
+@media(max-width:900px){.show{grid-template-columns:minmax(0,1fr);gap:20px}.tabs{position:relative;top:0;display:flex;overflow-x:auto;scrollbar-width:none;gap:4px;padding-bottom:2px}.tabs::-webkit-scrollbar{display:none}.tabs .ind{display:none}.tabs button{flex:none;height:42px;background:var(--s1);color:var(--txt)}.tabs button[aria-selected=true]{background:var(--ink);color:#fff}.phone{display:none}.cap{padding-right:0}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(90px,9vw,130px);border-top:1px solid var(--line)}
+.stat{padding:28px 24px 0 0}
+.stat+.stat{padding-left:24px;border-left:1px solid var(--line)}
+.stat b{display:block;font-size:clamp(48px,5.4vw,76px);font-weight:700;letter-spacing:-.06em;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+.stat:first-child b{color:var(--c1)}
+.stat span{display:block;margin-top:12px;color:var(--muted);font-size:15px;max-width:22ch}
+@media(max-width:820px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat:nth-child(3){padding-left:0;border-left:0}.stat:nth-child(n+3){margin-top:28px}}
 
-/* flujo de módulos */
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;counter-reset:f}
-.flow>li{padding:22px 20px 24px}
-.flow h3{display:flex;align-items:center;gap:12px;font-size:21px;margin-bottom:18px}
-.flow ul{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-.flow li li b{display:block;font-weight:700;color:var(--ink);font-size:15.5px}
+/* flujo */
+.track{position:relative;height:2px;background:var(--line);margin-bottom:34px;border-radius:2px}
+.track i{position:absolute;inset:0;background:var(--c1);transform-origin:left;transform:scaleX(0);border-radius:2px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px}
+.flow>li{position:relative}
+.flow>li::before{content:'';position:absolute;left:0;top:-41px;width:12px;height:12px;border-radius:50%;background:#fff;box-shadow:0 0 0 2px var(--line2);transition:background .4s,box-shadow .4s}
+.flow>li.lit::before{background:var(--c1);box-shadow:0 0 0 2px var(--c1),0 0 0 6px var(--c1-soft)}
+.flow h3{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:-.03em;margin-bottom:20px}
+.flow h3 .tile{width:34px;height:34px;border-radius:10px}
+.flow ul{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.flow li li b{display:block;font-weight:600;color:var(--ink);font-size:15.5px;letter-spacing:-.01em}
 .flow li li span{display:block;color:var(--muted);font-size:14.5px;line-height:1.45}
-.flow>li:nth-child(2) .tile{background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--blue)}
-.flow>li:nth-child(3) .tile{background:color-mix(in srgb,var(--c3) 16%,var(--card));color:var(--c3)}
-.flow>li:nth-child(4) .tile{background:color-mix(in srgb,var(--c2) 22%,var(--card));color:light-dark(#b26b00,var(--c2))}
-.flow>li:nth-child(5) .tile{background:color-mix(in srgb,var(--c4) 16%,var(--card));color:var(--c4)}
-@media(max-width:1100px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:680px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:440px){.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1060px){.flow{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 28px}.track,.flow>li::before{display:none}}
+@media(max-width:640px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.flow{grid-template-columns:minmax(0,1fr)}}
+
+/* rubros en movimiento */
+.marq{overflow:hidden;padding-block:34px;border-block:1px solid var(--line);margin-bottom:clamp(56px,6vw,80px);-webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.marq div{display:flex;gap:56px;width:max-content;animation:marq 38s linear infinite}
+.marq:hover div{animation-play-state:paused}
+.marq span{font-size:clamp(28px,3.4vw,46px);font-weight:600;letter-spacing:-.04em;color:var(--ink);white-space:nowrap;display:flex;align-items:center;gap:56px}
+.marq span::after{content:'';width:10px;height:10px;border-radius:50%;background:var(--c1)}
+@keyframes marq{to{transform:translateX(-50%)}}
 
 /* códigos y estándar */
-.std{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px}
-.code{padding:clamp(24px,3vw,36px)}
-.code h3{font-size:22px}
-.code>p{color:var(--muted);margin:8px 0 0}
-.anat{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:26px 0 0}
-.anat div{flex:1 1 90px;border-radius:16px;padding:14px 14px 12px;background:var(--soft)}
-.anat div b{display:block;font:700 clamp(30px,3.6vw,44px)/1 var(--mono);letter-spacing:-.04em;color:var(--ink)}
+.std{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px}
+.code{background:var(--s1);border-radius:28px;padding:clamp(26px,3.4vw,42px)}
+.code h3{font-size:24px;letter-spacing:-.03em}
+.code>p{color:var(--muted);margin:10px 0 0;max-width:46ch}
+.anat{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:28px 0 0}
+.anat div{flex:1 1 90px;border-radius:16px;padding:14px 14px 12px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.anat div b{display:block;font:700 clamp(30px,3.4vw,44px)/1 var(--mono);letter-spacing:-.05em;color:var(--ink)}
 .anat div:nth-child(1) b{color:var(--c1)}.anat div:nth-child(3) b{color:var(--blue)}.anat div:nth-child(5) b{color:var(--c3)}
-.anat div span{display:block;margin-top:8px;font-size:13.5px;color:var(--muted);font-weight:600}
-.anat i{align-self:center;font:700 28px var(--mono);color:var(--line2);font-style:normal}
-.zones{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
-.zones span{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;background:var(--soft);font-size:14px;color:var(--muted)}
-.zones b{font:700 13px var(--mono);color:var(--ink)}
-.label{display:flex;align-items:stretch;gap:18px;margin:22px 0 0;padding:16px 18px;border-radius:14px;background:#fff;color:#141414;border:1.5px dashed #c9c9c9;transform:rotate(-1.2deg);box-shadow:0 14px 30px -18px rgba(0,0,0,.4)}
-.label small{display:block;font-size:12.5px;color:#6e6e73;font-weight:600}
-.label b{display:block;font:700 clamp(30px,3.4vw,42px)/1.1 var(--mono);letter-spacing:-.04em;margin:4px 0}
-.label i{flex:1;min-width:90px;background:repeating-linear-gradient(90deg,#141414 0 2px,transparent 2px 4px,#141414 4px 7px,transparent 7px 9px,#141414 9px 10px,transparent 10px 13px);border-radius:2px}
-.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.groups>div{padding:22px}
-.groups h3{display:flex;align-items:center;gap:12px;font-size:18px;margin-bottom:14px}
-.groups .tile{width:36px;height:36px;border-radius:11px}
-.groups ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:7px}
-.groups li{padding:6px 12px;border-radius:999px;background:var(--soft);font-size:14.5px;font-weight:550}
+.anat div span{display:block;margin-top:8px;font-size:13px;color:var(--muted);font-weight:500}
+.anat i{align-self:center;font:700 26px var(--mono);color:var(--line2);font-style:normal}
+.zones{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 0}
+.zones span{display:inline-flex;align-items:center;gap:8px;padding:6px 11px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--line);font-size:13.5px;color:var(--muted)}
+.zones b{font:700 12.5px var(--mono);color:var(--ink)}
+.label{display:flex;align-items:stretch;gap:18px;margin:26px 0 0;padding:16px 18px;border-radius:12px;background:#fff;color:#0f0f10;box-shadow:0 0 0 1px var(--line2),0 18px 34px -22px rgba(0,0,0,.4);transform:rotate(-1.4deg);transition:transform .6s var(--ease)}
+.label:hover{transform:rotate(0) translateY(-3px)}
+.label small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.label b{display:block;font:700 clamp(28px,3.2vw,40px)/1.1 var(--mono);letter-spacing:-.05em;margin:4px 0}
+.label i{flex:1;min-width:90px;background:repeating-linear-gradient(90deg,#0f0f10 0 2px,transparent 2px 4px,#0f0f10 4px 7px,transparent 7px 9px,#0f0f10 9px 10px,transparent 10px 13px);border-radius:2px}
+.groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;align-content:start}
+.groups>div{padding:24px 0;border-top:1px solid var(--line)}
+.groups>div:nth-child(-n+2){border-top:0;padding-top:4px}
+.groups h3{display:flex;align-items:center;gap:10px;font-size:17px;letter-spacing:-.02em;margin-bottom:14px}
+.groups h3 svg{width:18px;height:18px;color:var(--c1)}
+.groups ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.groups li{padding:6px 12px;border-radius:999px;background:var(--s1);font-size:14px;font-weight:500}
 @media(max-width:960px){.std{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:520px){.groups{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.groups{grid-template-columns:minmax(0,1fr)}.groups>div:nth-child(2){border-top:1px solid var(--line);padding-top:24px}}
 
 /* planes */
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
-.plan{display:flex;flex-direction:column;padding:28px 26px 26px}
-.plan.hot{background:var(--grad);color:#fff;box-shadow:0 30px 60px -24px rgba(255,116,23,.65)}
-.plan .badge{align-self:flex-start;font-size:13px;font-weight:750;padding:4px 11px;border-radius:999px;background:var(--soft);color:var(--ink);margin-bottom:14px}
-.plan.hot .badge{background:#fff;color:#c2410c}
-.plan h3{font-size:28px}.plan.hot h3{color:#fff}
-.plan>p{color:var(--muted);margin:8px 0 0;min-height:3.2em}.plan.hot>p{color:#ffe7d6}
-.price{font-size:46px;font-weight:850;letter-spacing:-.045em;line-height:1;margin:20px 0 0!important;color:var(--ink)!important;min-height:0!important}
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:stretch}
+.plan{position:relative;display:flex;flex-direction:column;padding:30px 28px 28px;border-radius:28px;background:#fff;box-shadow:0 0 0 1px var(--line);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.plan:hover{transform:translateY(-4px);box-shadow:0 0 0 1px var(--line2),var(--sh)}
+.plan.hot{background:var(--grad);color:#fff;box-shadow:0 30px 60px -28px rgba(255,116,23,.75)}
+.plan .badge{position:absolute;top:26px;right:26px;font-size:12.5px;font-weight:600;padding:4px 10px;border-radius:999px;background:#fff;color:var(--c1-ink)}
+.plan h3{font-size:26px;letter-spacing:-.03em}.plan.hot h3{color:#fff}
+.plan>p{color:var(--muted);margin:8px 0 0;min-height:3.2em;font-size:15.5px}.plan.hot>p{color:#ffe9da}
+.plan .price{font-size:52px;font-weight:700;letter-spacing:-.06em;line-height:1;margin:26px 0 0!important;color:var(--ink)!important;min-height:0!important;font-variant-numeric:tabular-nums}
 .plan.hot .price{color:#fff!important}
-.price span{font-size:15px;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
-.plan.hot .price span{color:#ffe7d6}
-.lim{margin:10px 0 0;font-weight:650;font-size:14.5px;color:var(--ink)}.plan.hot .lim{color:#fff}
-.plan ul{list-style:none;margin:20px 0 0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;flex:1;align-content:start}
+.price span{font-size:14.5px;font-weight:500;letter-spacing:0;color:var(--muted);margin-left:6px;white-space:nowrap;display:inline-block}
+.plan.hot .price span{color:#ffe9da}
+.lim{margin:12px 0 0;font-weight:600;font-size:14px;color:var(--ink)}.plan.hot .lim{color:#fff}
+.plan ul{list-style:none;margin:24px 0 0;padding:24px 0 0;border-top:1px solid var(--line);display:grid;gap:11px;flex:1;align-content:start}
 .plan.hot ul{border-color:rgba(255,255,255,.3)}
-.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;font-size:15.5px}
-.plan li::before{content:'';width:20px;height:20px;margin-top:2px;border-radius:50%;background:var(--c1-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7417' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/12px no-repeat}
-.plan.hot li::before{background-color:rgba(255,255,255,.95)}
-.plan li.all{font-weight:750;color:var(--ink)}.plan.hot li.all{color:#fff}
-.plan li.all::before{background:var(--soft2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/12px no-repeat}
-.plan .btn{margin-top:22px}
-.plan.hot .btn{background:#141414;color:#fff}
-.plnote{margin:20px 0 0;color:var(--muted);font-size:14px;text-align:center}
+.plan li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;font-size:15px}
+.plan li::before{content:'';width:18px;height:18px;margin-top:2px;border-radius:50%;background:var(--s1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff7417' stroke-width='3.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12.5 4 4 8-9'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan.hot li::before{background-color:#fff}
+.plan li.all{font-weight:600;color:var(--ink)}.plan.hot li.all{color:#fff}
+.plan li.all::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/11px no-repeat}
+.plan.hot li.all::before{background-color:#0f0f10}
+.plnote{margin:24px 0 0;color:var(--muted);font-size:14px;text-align:center}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan>p{min-height:0}}
 
 /* preguntas */
-.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px}
-.faq h2{font-size:clamp(34px,4.4vw,56px)}
-.faq .list{padding:8px 24px}
-.faq details+details{border-top:1px solid var(--line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font-size:17px;font-weight:650;color:var(--ink);min-height:44px}
+.faq{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px}
+.faq h2{font-size:clamp(36px,4.6vw,60px)}
+.faq details{border-top:1px solid var(--line);interpolate-size:allow-keywords}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq details::details-content{height:0;overflow:hidden;transition:height .45s var(--ease),content-visibility .45s allow-discrete}
+.faq details[open]::details-content{height:auto}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--ink);min-height:44px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'';flex:none;width:32px;height:32px;border-radius:50%;background:var(--soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.6' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/15px no-repeat;transition:transform .25s}
+.faq summary::after{content:'';flex:none;width:30px;height:30px;border-radius:50%;background:var(--s1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230f0f10' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/14px no-repeat;transition:transform .45s var(--ease),background-color .25s}
+.faq summary:hover::after{background-color:var(--s2)}
 .faq details[open] summary::after{transform:rotate(45deg)}
-.faq details p{margin:0 0 20px;color:var(--muted);max-width:62ch}
-@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
-.end .box{background:var(--grad);color:#fff;padding:clamp(32px,5vw,64px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;box-shadow:0 30px 60px -24px rgba(255,116,23,.6)}
-.end h2{color:#fff;font-size:clamp(34px,4.6vw,58px);max-width:15ch}
-.end p{margin:12px 0 0;color:#ffe7d6;max-width:46ch}
-.end .btn.soft{background:rgba(255,255,255,.22);color:#fff}
-.end .btn.soft:hover{background:rgba(255,255,255,.32)}
-footer{padding-block:12px calc(30px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:24px}
-footer .brand{box-shadow:none;background:none;padding:0;height:auto}
-@media(prefers-reduced-motion:reduce){.pin i::after,.load i::after{animation:none}.view img,.rail b,.rail span{transition:none}}
+.faq details p{margin:0 0 22px;color:var(--muted);max-width:60ch}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr);gap:24px}}
+.end .box{position:relative;overflow:hidden;background:var(--grad);color:#fff;border-radius:32px;padding:clamp(36px,6vw,80px);display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px}
+.end .box::after{content:'';position:absolute;right:-8%;top:-30%;width:46%;aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,rgba(255,255,255,.28),transparent);pointer-events:none}
+.end h2{color:#fff;font-size:clamp(38px,5.4vw,72px);max-width:13ch;letter-spacing:-.05em}
+.end p{margin:16px 0 0;color:#ffe9da;max-width:44ch;font-size:17px}
+.end .acts{margin-top:0;position:relative;z-index:1}
+.end .btn.line{background:rgba(255,255,255,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.end .btn.line:hover{box-shadow:inset 0 0 0 1px #fff}
+footer{padding-block:28px calc(34px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="ub-i" viewBox="478 136 493 531"><path fill="currentColor" d="M486.1 662.7C484.6 662.3 482.9 660.6 482.4 659C482.1 658.1 482 617.4 482 501.1L482 344.4L482.7 342.5C483.6 340 486.3 337.2 489.7 335C492.6 333.2 502.3 328.3 511 324.4C513.8 323.1 518.7 320.9 521.8 319.4C531.5 314.8 543.4 309.3 546.8 307.8C548.6 307 552.3 305.2 554.9 304C557.6 302.7 559.8 301.7 559.9 301.7C559.9 301.7 562.7 300.4 566.1 298.8C569.4 297.2 575.7 294.3 580 292.3C584.3 290.4 593.4 286.2 600.1 283C606.9 279.9 612.4 277.3 612.5 277.3C612.6 277.3 616.1 275.7 620.3 273.7C624.4 271.7 629.5 269.4 631.5 268.5C633.5 267.6 636.2 266.4 637.5 265.8C640.5 264.3 640.9 264.4 642.6 267.2C643.3 268.5 644.6 270.5 645.3 271.8C646.1 273.1 647.7 275.7 648.8 277.5C650 279.3 652.2 282.9 653.7 285.3C658.3 292.6 661 297.2 661 297.7C661 298 660.7 298.5 660.4 298.8C659.7 299.4 648.4 304.8 631.8 312.3C628.9 313.7 621 317.3 614.3 320.4C607.6 323.5 600.1 327 597.5 328.2C594.9 329.3 590.1 331.6 586.7 333.2C583.3 334.8 578.9 336.8 576.8 337.7C574.8 338.7 569.1 341.3 564.2 343.7C554.9 348 550.9 349.9 536.7 356.5C532.2 358.6 526.4 361.3 523.8 362.5C521.3 363.7 517.4 365.5 515.2 366.5C513 367.5 510.9 368.7 510.6 369C510.1 369.7 510 370.5 510 375.8C510 379.2 510.1 382.2 510.2 382.5C510.4 383 517.4 389.6 525.5 396.8C532.1 402.7 537.9 407.9 541.7 411.5C544.1 413.6 545.5 414.7 545.8 414.5C546.4 414.3 546.5 411.3 546.3 381.3C546.2 359.2 546.3 358.8 548 356.9L548.9 355.8L559.9 355.7C565.9 355.7 571.2 355.7 571.6 355.8C572 355.9 572.7 356.6 573.2 357.4L574.2 358.8L574.2 425.7C574.2 462.5 574.4 492.8 574.5 493C574.8 493.5 581.5 493.3 582.1 492.7C582.5 492.4 582.6 490.3 582.7 482.2C582.8 473.2 582.9 472 583.4 471.2C583.8 470.7 584.4 470.2 584.8 470C585.5 469.8 595.3 469 606 468.3C608.7 468.2 616.2 467.6 622.7 467.2C629.2 466.7 637.8 466.1 641.8 465.8C645.9 465.5 652.3 465.1 656.2 464.8C660 464.6 669.1 464 676.3 463.5C683.6 463 691.7 462.5 694.4 462.3C698.3 462 700.2 462.1 704.7 462.5C707.7 462.8 712 463.2 714.2 463.4C716.4 463.6 718.6 464 719.1 464.2C720.9 465.1 721 466 721 477.6C721 486.4 721.1 488.4 721.5 488.8C722.1 489.4 732 489.8 732.6 489.2C732.9 488.9 733 485.9 733.1 478.1L733.2 467.3L734.1 466.4L734.9 465.6L742.6 466C751 466.4 753.2 466.6 765.8 467.8C780.2 469.2 781.6 469.3 787.5 470C790.6 470.4 795.1 470.9 797.5 471.2C801.2 471.6 812.8 472.8 825.5 474C833.1 474.8 854 477.1 861.8 478C866.5 478.6 866.6 478.8 866.7 483.9C866.8 486.1 866.8 490 866.7 492.7C866.7 495.3 866.8 497.7 866.9 498C867.3 498.5 871.1 499.3 873.1 499.3C873.9 499.3 874.4 499.2 874.6 498.8C874.7 498.4 874.9 466.7 875 428.3C875 362.3 875.1 358.5 875.6 357.7C875.9 357.2 876.6 356.6 877.1 356.2C878 355.6 878.4 355.5 888.7 355.6C900.9 355.7 900.6 355.7 902 358.4C902.7 359.9 902.7 360.2 902.7 387.1C902.7 410.8 902.7 414.4 903.2 414.5C903.8 414.8 909.3 409.8 930 390.7C934.6 386.4 938.5 382.5 938.7 382.1C939.1 381 939.1 370.1 938.7 369.4C938.5 369 936.5 367.9 934.3 366.9C932 365.9 926.5 363.3 922 361.2C912.5 356.6 905.6 353.4 897 349.4C893.6 347.9 888.4 345.4 885.3 344C882.3 342.6 871.5 337.6 861.3 332.9C851.2 328.2 837.7 322 831.5 319.2C825.3 316.3 819 313.4 817.7 312.8C816.3 312.2 812.5 310.5 809.2 308.9C805.9 307.4 800.6 304.9 797.5 303.5C786.7 298.6 786.4 298.4 787.3 296.8C787.6 296.4 790 292.6 792.6 288.4C795.3 284.2 799.5 277.5 801.9 273.5C806.9 265.3 807.2 265 808.1 265C808.4 265 810.9 266 813.5 267.2C816.1 268.4 818.4 269.3 818.5 269.3C818.6 269.3 821.7 270.8 825.4 272.5C829.1 274.3 834.3 276.7 836.8 277.8C839.4 279 844.7 281.4 848.7 283.3C852.6 285.1 859 288 862.8 289.8C866.7 291.6 873.1 294.6 877 296.4C885.1 300.2 897.3 305.9 913.8 313.5C920.1 316.4 927.6 319.9 930.7 321.3C933.7 322.8 938.7 325.1 941.8 326.5C949.9 330.2 957.7 334.1 959.9 335.6C962.4 337.3 964.9 340 965.8 341.9L966.5 343.5L966.6 500.5C966.6 598.8 966.5 658 966.3 658.7C966 660.1 964.7 661.8 963.6 662.4C963.1 662.6 959.5 662.7 952.6 662.7C941.3 662.6 941 662.6 939.7 660.7C939 659.8 939 659.3 939 653.3C939 649.7 938.9 646.5 938.8 646.1C938.7 645.6 935.3 642.5 930.9 638.7C926.6 635.1 920.8 630.1 918 627.6C905.2 616.6 903.6 615.3 903.1 615.7C902.7 616 902.7 619.5 902.7 637.4C902.7 660.7 902.7 660.1 900.7 661.8L899.6 662.7L888.8 662.7C877 662.7 877 662.7 875.5 660.7C874.8 659.8 874.8 659.3 874.8 589.4C874.8 522.2 874.8 518.9 874.2 518.5C873.9 518.3 872.5 518 871.1 517.9C869.7 517.7 866 517.4 863 517.2C848.6 515.9 825.3 514.1 811.2 513.2C806.8 512.9 799.9 512.4 796 512.2C792.1 511.9 784.9 511.5 780 511.2C775.1 510.9 768.7 510.5 765.7 510.3C759.3 510 756.6 509.8 738.2 509.1C721.3 508.4 656.4 508.3 642.5 509C637.8 509.2 630.7 509.5 626.9 509.7C610.7 510.4 598.5 511.1 585 512.2C581.6 512.4 578 512.7 576.9 512.8C575.8 512.8 574.8 513 574.6 513.2C574.4 513.5 574.3 537.4 574.2 586.4C574.2 655.6 574.1 659.2 573.6 660.3C572.3 662.6 572.1 662.7 560.2 662.7C550.2 662.7 549.4 662.6 548.4 662C546.4 660.8 546.5 661.8 546.3 637.7C546.2 621.3 546.1 615.5 545.8 615.4C545.6 615.4 540.1 619.8 533.7 625.4C527.2 631 519.6 637.5 516.7 639.9C509.2 646.3 510 644.8 510 652.5C510 656.7 509.9 659.3 509.6 659.8C508.9 661.1 507.6 662.3 506.5 662.5C504.6 662.8 487.2 662.9 486.1 662.7ZM583.6 661.8L582.8 660.9L582.9 644.5C583 627 583 626.5 584.6 625.8C584.9 625.7 591.2 625.4 598.5 625.3C619.7 624.9 652 624 662 623.7C667 623.5 675.4 623.2 680.5 623C695.5 622.4 707.8 622.3 713.6 622.6L719.1 622.9L720 623.9L721 625L721 637.1C721 647.7 721.1 649.4 721.5 649.8C722.2 650.5 732 650.6 732.6 649.9C732.8 649.6 733 645.3 733.1 637.2L733.2 625L734.1 624.1L735 623.2L744.3 622.9C749.3 622.8 754.6 622.7 756 622.8C757.4 622.9 763.9 623.2 770.5 623.3C783 623.7 797.9 624.1 813.8 624.7C819 624.9 832.4 625.2 843.7 625.3C856.1 625.6 864.5 625.8 865 626C866.9 626.8 866.8 625.8 866.7 645.6L866.7 660.7L865.7 661.7L864.7 662.7L724.6 662.7L584.4 662.7L583.6 661.8ZM677.4 649.9C677.8 649.6 678 648.4 678.2 644.1C678.4 639.2 678.3 638.7 677.7 638L677.1 637.2L653.5 637.8C640.5 638.1 627.9 638.3 625.6 638.3C622.2 638.3 621.3 638.4 620.9 638.9C620.2 639.5 620.1 649.3 620.7 649.9C621.3 650.5 676.6 650.5 677.4 649.9ZM829.8 649.8C830.2 649.4 830.3 648.4 830.3 644.1L830.3 639L829.5 638.7C829 638.5 824.6 638.3 819.6 638.3C814.6 638.3 806.6 638.2 801.8 638C781.3 637.3 774.5 637.2 773.9 637.8C773.1 638.7 773.1 648.8 773.9 649.7C774.4 650.3 775.7 650.3 801.9 650.3C826.3 650.3 829.3 650.3 829.8 649.8ZM512.4 615.7C520.7 608.6 533.8 597.3 535 596.2C535.9 595.4 537.9 593.7 539.6 592.2C541.3 590.8 542.7 589.4 542.7 589.2C542.7 588.6 540.4 586.4 533 580C529.8 577.2 525.4 573.3 523.2 571.3C516.9 565.4 511.3 560.8 510.7 560.8C510.2 560.8 510.2 562.6 510.1 588.3C510 603.5 510.1 616 510.2 616.2C510.4 616.9 511.2 616.7 512.4 615.7ZM938.8 616.1C939.1 615.4 939.1 565.8 938.8 562.9C938.6 561.4 938.4 560.7 938.1 560.7C937.7 560.7 932.3 565.3 921.8 574.7C908.6 586.6 906.3 588.7 906.3 589.3C906.3 589.6 907.5 590.8 908.9 592C911.7 594.4 931.4 611.2 935.2 614.6C937.7 616.7 938.4 617 938.8 616.1ZM908.2 558.3C910.7 556 916.1 551.3 920.1 547.7C924.1 544.1 929.6 539.3 932.3 536.9C935 534.6 937.6 532.2 938.1 531.7L939 530.7L939 517.3L939 503.9L937.1 502C936 501 929.7 495.2 923 489.2C916.3 483.1 909.3 476.7 907.4 475C905.5 473.3 903.7 471.8 903.4 471.8C902.9 471.8 902.8 475.4 902.7 516.7C902.7 541.3 902.7 561.7 902.8 561.9C902.9 562.1 903.1 562.3 903.3 562.3C903.4 562.3 905.6 560.5 908.2 558.3ZM546.4 559.1C546.5 550.9 546.2 472.1 546.1 471.9C545.8 471.4 545.2 471.7 543.2 473.6C542.1 474.7 540 476.6 538.5 477.8C537 479.1 533.9 482 531.5 484.2C529.1 486.4 523.9 491.1 520 494.7C516.1 498.2 512.2 501.8 511.4 502.5L510 503.9L510 517.3L510 530.6L510.9 531.7C511.4 532.3 515.9 536.4 520.9 540.8C526 545.2 533.4 551.8 537.6 555.4C541.8 559.1 545.3 562 545.7 562C546.3 562 546.3 561.7 546.4 559.1ZM829.9 494.9C830.2 494.7 830.3 493.3 830.3 490.9C830.3 487.6 830.3 487.3 829.6 486.9C829.1 486.6 826.5 486.2 823 485.9C811.8 484.8 802.8 484 793.7 483.2C788.6 482.7 782.3 482.1 779.5 481.8C775.5 481.4 774.5 481.4 774.1 481.7C773.5 482.4 773.4 490.5 774 491.1C774.4 491.5 777 491.7 784 492.1C789.2 492.4 798.2 493.1 804 493.5C809.8 493.9 817.1 494.5 820.2 494.7C823.3 494.9 825.9 495.1 826 495.2C826.3 495.5 829.6 495.3 829.9 494.9ZM635.2 489.7C638.1 489.5 648.8 489.3 658.8 489.1C670.1 489 677.3 488.8 677.6 488.6C677.9 488.3 678 486.8 678 483.1C678 478.3 678 478 677.3 477.7C676.8 477.4 675.1 477.4 671.2 477.7C668.3 477.9 663.7 478.2 661 478.3C658.3 478.5 653.8 478.8 651 479C641.3 479.6 630.2 480.3 625.7 480.5C622.6 480.7 621.1 480.9 620.8 481.2C620.2 481.9 620.1 489.8 620.8 490.1C621.2 490.3 626.8 490.2 635.2 489.7ZM939 443.4C939 409.8 939.1 411.4 936.8 413.4C929.9 419.3 905.3 442.2 904.9 443.1C904.6 443.6 904.9 444.1 906.7 445.8C910.3 449.2 919.6 457.7 924.2 461.7C926.6 463.7 930.2 467 932.3 469C937.4 473.7 938 474.1 938.5 473.6C938.9 473.3 939 468.1 939 443.4ZM515.4 470.1C517.6 468.1 520.5 465.6 521.7 464.5C522.9 463.4 525.1 461.4 526.7 460C528.2 458.6 532 455.2 535 452.5C538 449.8 541.3 446.8 542.4 445.8C543.5 444.8 544.3 443.9 544.3 443.5C544.3 443.1 542.1 440.8 537.9 437C534.4 433.7 528.4 428.2 524.5 424.7C514.4 415.4 511.1 412.6 510.5 412.8C510.1 413 510 416.6 510 442.8C510 459.2 510.1 472.8 510.2 473.1C510.6 474.1 511.3 473.7 515.4 470.1Z"/><path fill="#ff7417" d="M846.5 618.1C845.8 618.1 839.5 617.9 832.7 617.7C825.8 617.5 813.9 617.1 806.3 616.9C769.2 615.5 760.2 615.3 748.6 615.3C741.2 615.3 735.7 615.2 735.2 615C733.2 614.3 733.3 616.3 733.3 574.3C733.3 538.3 733.4 535.8 733.9 534.7C734.3 533.9 734.8 533.4 735.5 533.3C737.4 532.9 750.5 531.9 754.8 531.9C760.4 531.8 775.5 532.7 786.7 533.6C788.8 533.8 792.6 534.1 795.1 534.2C798.8 534.4 799.8 534.5 800.4 535L801.2 535.6L801.3 549.9L801.5 564.2L802.3 564.5C802.8 564.8 805.5 565 809 565.1L814.8 565.2L815.2 564.3C815.6 563.7 815.7 560.3 815.7 550.3C815.7 535.2 815.5 536 818.4 536C821.9 536 834 536.7 840 537.2C843.4 537.4 848.8 537.8 852.1 537.9L858.1 538.2L859 539.3L860 540.3L860 578.3L860 616.3L859.2 617.2L858.4 618.2L853.1 618.2C850.2 618.2 847.2 618.2 846.5 618.1ZM590.8 617.2L589.8 616.4L589.7 579.1C589.7 549.7 589.7 541.5 590.1 540.5C590.7 538.5 591.6 538.1 596 537.7C606 536.8 612.9 536.3 620.7 536C625.3 535.8 630.4 535.5 632 535.3C635.1 535 635.8 535.1 636.2 535.9C636.3 536.2 636.4 542.5 636.4 549.8L636.3 563L637.2 563.9C638 564.7 638.2 564.7 640.6 564.5C642 564.4 644.9 564.2 646.9 564.1C649.9 563.9 650.8 563.8 651.2 563.3C651.7 562.8 651.8 561.2 651.8 549.1C651.9 541.6 652 535.2 652.2 534.9C652.5 534.1 653.7 533.7 655.8 533.7C656.7 533.7 659.8 533.4 662.5 533.2C665.2 532.9 671.1 532.5 675.5 532.3C679.9 532.1 686 531.8 689 531.5C699.4 530.6 700 530.6 703.2 531.1C704.8 531.4 708.9 531.9 712.3 532.2C715.7 532.5 718.8 532.9 719.1 533.1C719.4 533.2 720 533.9 720.3 534.4C721 535.5 721 536.5 721 574.1C721 617.2 721.2 614.3 718.7 615C717.7 615.3 716.5 615.3 713.8 615C707.8 614.4 699 614.2 691 614.6C683.9 615 679.9 615.2 650.2 616C643.4 616.2 634.8 616.5 631 616.7C622.7 617.1 608.3 617.6 598.8 617.9L591.8 618.1L590.8 617.2ZM853.5 467.9C851.7 467.8 847.9 467.4 845.2 467C842.4 466.6 837.5 466.1 834.2 465.8C830.9 465.6 826.8 465.1 825.2 464.9C823.5 464.6 820.2 464.2 817.8 464C815.4 463.8 811.3 463.3 808.7 463C806 462.7 801.8 462.2 799.3 462C796.9 461.8 792.6 461.3 789.8 461C787.1 460.7 783.3 460.2 781.3 460C779.4 459.8 776.1 459.4 774 459.2C771.9 458.9 768.9 458.6 767.3 458.5C765.8 458.4 762.2 458.1 759.3 457.8C755.7 457.4 751.4 457.3 744.8 457.4L735.4 457.5L734.4 456.6L733.5 455.7L733.5 416L733.5 376.4L734.2 375.4C734.7 374.8 735.3 374.4 736.4 374.3C756 371 755 371.1 761.2 371.8C764.1 372.1 768.1 372.7 770.2 373C772.2 373.4 775.2 373.8 776.8 374C778.5 374.2 782.1 374.7 784.8 375.1C787.6 375.6 791.9 376.2 794.5 376.5C797.1 376.8 799.7 377.2 800.4 377.4C802.9 378.1 802.8 377.3 802.8 393.5L802.8 408.1L803.6 408.7C804.4 409.3 807.2 409.8 813.1 410.3C816.8 410.7 817.2 410.6 817.5 409.6C817.6 409.2 817.7 402.8 817.7 395.5C817.7 381.1 817.7 380.7 819.4 380.7C820.4 380.7 829.3 381.9 835.8 382.9C838.8 383.3 842.6 383.9 844.3 384.2C846.1 384.4 848.7 384.9 850.1 385.1C851.5 385.4 854.3 385.8 856.3 386C860.5 386.5 861.9 387 862.5 388.5C862.9 389.5 863 396.2 863 428L863 466.4L862 467.4C860.9 468.5 860.1 468.5 853.5 467.9ZM590.3 461C589.8 460.6 589.2 459.7 589 459.1C588.7 458.2 588.7 446.6 588.7 420.3L588.8 382.8L589.6 381.6C590.5 380.2 590.7 380.1 594.2 379.7C595.4 379.5 598.8 379.1 601.5 378.7C616 376.7 619.3 376.3 623.1 376C625.3 375.8 628.3 375.5 629.6 375.3C633.6 374.8 634.9 374.9 635.4 375.8C635.7 376.3 635.9 379.8 635.9 390.2C636.1 406.2 635.9 405.5 639 405.2C644.6 404.7 649.9 403.9 650.6 403.5C651.3 403 651.3 403 651.4 388.2C651.5 375.5 651.6 373.3 652 372.9C652.3 372.5 653.8 372.2 656.3 372C658.4 371.8 661.7 371.4 663.5 371.1C668.5 370.4 670.8 370.1 679 369.2C683.1 368.7 688.9 368 691.8 367.6C699 366.8 699.7 366.8 703.6 368.2C707.6 369.7 710.9 370.8 714.8 371.9C718.6 372.9 719.5 373.4 720.3 374.8C721 375.8 721 376.7 721 414.9L721 454L720.2 454.9C719.5 455.7 719.2 455.8 717.4 455.8C716.4 455.7 713.9 455.5 712 455.2C702.1 453.6 694.1 453.6 678.5 455C674.6 455.4 668.9 455.8 665.8 456C662.7 456.2 657.2 456.7 653.5 457C649.8 457.4 643.8 457.8 640 458C636.2 458.2 631.7 458.5 630 458.7C626.8 459 621.4 459.4 611.3 460C608.3 460.2 603.8 460.6 601.3 460.8C592 461.8 591.3 461.8 590.3 461ZM721.2 353.9C717.4 352.9 716 351.6 710.9 344C709.4 341.7 706.7 337.7 704.9 335.2C701.5 330.2 695.3 321.1 694.4 319.7C694.1 319.2 691.1 314.6 687.7 309.5C684.3 304.4 680.9 299.2 680.2 298C678.6 295.4 673.1 286.9 669 280.5C667.4 278.1 664.9 274.2 663.5 271.8C662.1 269.5 660.2 266.5 659.4 265.2C650 251.1 645.1 237.3 644.3 222.7C643.1 200 651.1 179.5 667.3 163.3C674.4 156.3 680 152.1 687.5 148.4C697.4 143.5 707.2 140.8 718 140C731.7 139 744.4 141.1 756.3 146.4C764.5 150.1 769.5 153.3 776.8 159.4C787.2 168.1 796 181.4 800.5 195.3C805.9 211.9 805 232.1 798 248C797.2 249.7 796.2 252.1 795.7 253.3C795.2 254.5 794.2 256.5 793.4 257.7C792.7 258.9 791.1 261.3 789.9 263.2C787.1 267.5 787 267.8 784 272.7C781 277.6 776.7 284.3 768.5 296.8C763.4 304.6 761.6 307.4 760.9 308.5C758.2 313.1 736.4 345.3 733.7 349C730.4 353.4 726 355.1 721.2 353.9ZM728.8 254.3C740.4 253 750.7 246.1 756.3 235.9C758.3 232.3 759.6 228.8 760 226.3C760.2 225.1 760.5 223.3 760.7 222.2C762 214.5 759.3 204.2 754.2 197.4C749.1 190.5 743 186.2 734 183.3C730.5 182.2 730.5 182.2 724 182.2C717.5 182.2 717.5 182.2 714 183.3C710.3 184.5 705 187 702.4 188.7C701.5 189.3 699.6 191.1 698 192.7C689.4 201.4 685.9 212.1 687.8 224.3C689.7 236.9 698.5 247.4 711.3 252.4C716.6 254.5 722.1 255.1 728.8 254.3Z"/><path fill="#c2410c" d="M847 617.5C846.3 617.1 843.7 617 832.5 617C821.3 617 818.7 616.9 818 616.5C817.3 616.1 814.4 616 801 616C787.6 616 784.7 615.9 784 615.5C783.3 615.1 780.8 615 769.9 615L756.6 615L755.8 614.2L755 613.4L755 579.1C755 550 755.1 544.7 755.5 544C755.8 543.4 756 542 756 539.5C756 537.1 756.1 535.7 756.4 535.4C756.6 535.2 757.7 535 759 535C761.2 535 761.3 534.9 762 534L762.7 533L769.4 533C774.6 533 776.4 533.1 777 533.5C777.6 533.8 779 534 781.6 534L785.3 534L786 535C786.6 535.9 786.9 536 788.4 536C789.4 536 790.5 535.8 791 535.5C792.1 534.9 799 534.8 799.6 535.4C799.9 535.7 800 538 800 543.5C800 549.5 800.1 551.3 800.5 552C800.8 552.6 801 553.9 801 556C801 558.1 800.8 559.4 800.5 560C800.2 560.5 800 561.6 800 562.6C800 564 800.2 564.5 800.8 565.2C801.6 566 801.7 566 808.4 566C813.2 566 815.3 565.9 815.6 565.6C815.9 565.3 816 561.7 816 551.5C816 541.3 816.1 537.7 816.4 537.4C817 536.8 835.9 536.9 837 537.5C837.6 537.9 839.4 538 845 538C850.6 538 852.4 538.1 853 538.5C853.5 538.8 854.6 539 855.6 539C857 539 857.5 539.2 858.2 539.8L859 540.6L859 577.9C859 606.5 858.9 615.3 858.6 615.6C858.4 615.8 857.9 616 857.5 616C857 616 856.4 616.4 856 617L855.3 618L851.6 618C849 618 847.6 617.8 847 617.5ZM700.4 613.6C699 611.7 699 612.9 699 579.9C699 553.6 699.1 548.7 699.5 548C699.9 547.4 700 545.6 700 540C700 534.9 700.1 532.7 700.4 532.4C701 531.8 707.9 531.9 709 532.5C709.6 532.8 711 533 714.1 533C718.2 533 718.4 533 719.2 533.8L720 534.6L720 573.9C720 604 719.9 613.3 719.6 613.6C719 614.2 700.9 614.2 700.4 613.6ZM847 466.5C846.4 466.2 845 466 842.5 466C840 466 838.6 465.8 838 465.5C837.4 465.2 836 465 833 465C830 465 828.6 464.8 828 464.5C827.4 464.2 826.1 464 824 464C821.9 464 820.6 463.8 820 463.5C819.4 463.2 818 463 815 463C812 463 810.6 462.8 810 462.5C809.4 462.2 808.1 462 806 462C803.9 462 802.6 461.8 802 461.5C801.4 461.2 800 461 797 461C794 461 792.6 460.8 792 460.5C791.4 460.2 790.1 460 788 460C785.9 460 784.6 459.8 784 459.5C783.4 459.2 782.1 459 780 459C777.9 459 776.6 458.8 776 458.5C775.4 458.1 773.8 458 770 458C766.2 458 764.6 457.9 764 457.5C763.4 457.2 762.1 457 759.9 457C756.9 457 756.6 456.9 755.8 456.2C755.2 455.5 755 455 755 453.6C755 452.6 755.2 451.5 755.5 451C755.9 450.3 756 444.4 756 411.5C756 381.9 756.1 372.7 756.4 372.4C756.9 371.9 760 371.9 761 372.5C761.6 372.8 762.9 373 765 373C767.1 373 768.4 373.2 769 373.5C769.5 373.8 770.8 374 772.5 374C774.2 374 775.5 374.2 776 374.5C776.5 374.8 777.8 375 779.5 375C781.2 375 782.5 375.2 783 375.5C783.5 375.8 784.8 376 786 376C787.2 376 788.5 376.2 789 376.5C789.6 376.8 790.9 377 793 377C795.1 377 796.4 377.2 797 377.5C797.5 377.8 798.6 378 799.5 378C800.4 378 801.4 378.2 801.6 378.4C801.9 378.7 802 382.5 802 393.6L802 408.4L802.8 409.2C803.5 409.8 804 410 805.4 410C806.4 410 807.5 410.2 808 410.5C808.6 410.8 809.9 411 811.9 411C813.6 411 815.4 411.2 815.9 411.4C816.6 411.8 816.8 411.7 817.4 411C817.9 410.4 818 409.7 818 407.5C818 405.8 818.2 404.5 818.5 404C818.8 403.4 819 402.1 819 400C819 397.9 818.8 396.6 818.5 396C818.2 395.4 818 394 818 391C818 387.3 818.1 386.7 818.8 385.5C819.3 384.5 819.8 384.1 820.4 384.1C821 384 821.6 383.6 822 383C822.7 382 822.8 382 825.4 382C827.2 382 828.5 382.2 829 382.5C829.5 382.8 830.8 383 832.5 383C834.2 383 835.5 383.2 836 383.5C836.5 383.8 837.8 384 839 384C840.2 384 841.5 384.2 842 384.5C842.5 384.8 843.7 385 844.9 385C847.4 385 848 385.3 849 386.8C849.7 388.1 850.6 388.3 852 387.5C852.6 387.2 854 387 856.6 387C860.2 387 860.4 387 861.2 387.8L862 388.6L862 426.3L862 464.1L860.5 465.5L859.1 467L853.4 467C849.2 467 847.6 466.9 847 466.5ZM713.2 454.6C712.8 454.3 710.6 454.1 708 454C704 453.8 702.5 453.5 700.7 452.7C700.3 452.5 700.1 451.1 700 444.5C699.9 439 699.7 436.3 699.4 435.8C698.8 434.6 698.8 385.2 699.5 384C699.9 383.4 700 381.6 700 376.5C700 371.7 700.1 369.7 700.4 369.4C700.9 368.9 703.8 368.9 704.7 369.3C705 369.5 705.6 370.1 705.8 370.7C706.8 372.5 708.4 373 713.1 373C716.7 373 717.3 373.1 718.5 373.8L719.8 374.5L719.9 414.3C720 443.4 719.9 454.2 719.6 454.5C719.1 455.1 714.1 455.2 713.2 454.6Z"/></symbol><symbol id="ub-w" viewBox="269 708 909 195"><path fill="currentColor" d="M357 898.5C336.4 896.7 321.7 892.1 307.7 883.3C289.5 871.9 277.3 853.8 273.9 833C272.7 826 272.7 823.1 272.7 768.5L272.7 714L273.6 712.9L274.6 711.8L299.1 711.8L323.7 711.8L324.6 712.8L325.5 713.7L325.7 764.9C325.9 820.3 325.8 818.1 327.7 824.9C329.2 830.5 333 836.8 337.3 840.8C343 846.1 350.5 849.4 360.3 851C365.3 851.9 374.8 851.9 380.1 851.1C386.8 850.2 395.4 846.9 400.2 843.5C402.3 842 406.3 838 408 835.6C409.7 833.3 412.3 827.9 413.2 824.8C415 818.5 415 818.6 415 764.5C415 720.6 415.1 714.5 415.5 713.7C416.6 711.6 415.7 711.7 441.7 711.7C464.7 711.7 465.5 711.7 466.6 712.3C467.3 712.7 467.8 713.4 468 714.2C468.5 716 468.3 823.2 467.7 827.7C464.2 857.7 445.6 880.7 416.3 891.6C406.5 895.2 399.2 896.9 386.8 898.2C380.2 898.9 363.5 899.1 357 898.5ZM490 895.4C489.4 895.1 488.7 894.4 488.4 893.9C487.9 892.9 487.8 886.8 487.7 804.1C487.6 706.2 487.5 713.7 489.7 712.3C490.8 711.7 491 711.7 552 711.8C618.9 711.9 613.9 711.7 623.3 713.6C635.6 716.1 646.5 721.8 654.3 729.6C661.5 736.8 665.5 744.7 667.2 754.4C668.1 759.8 667.7 768.7 666.4 773.7C663.9 783.1 658.1 791.5 650.1 797.1C648.6 798.2 647.3 799.2 647.3 799.5C647.3 799.7 649.1 800.9 651.2 802.2C658.1 806.3 662.4 810.4 666.7 817C671.5 824.3 673.4 830.4 673.9 839.7C674.4 849.4 672.6 857.8 668.4 865.9C659.4 883 641.2 893.3 616.4 895.3C613.8 895.5 589.2 895.7 551.6 895.8C497.6 895.9 491 895.9 490 895.4ZM696.9 895.7C695.3 895.5 694.8 895.3 693.9 894.4L692.8 893.3L692.8 803.9C692.8 730.7 692.9 714.4 693.3 713.7C693.5 713.3 694.2 712.7 694.8 712.3C695.8 711.7 696.7 711.7 719.8 711.7C746.3 711.7 745.2 711.6 746.2 713.8C746.9 715.5 746.9 891.8 746.2 893.4C745.2 895.8 746.5 895.7 721.4 895.8C709 895.8 698 895.8 696.9 895.7ZM767.8 895.7C767.4 895.7 766.7 895.2 766.1 894.6L765.2 893.6L765.1 804.1C765 724.5 765.1 714.5 765.5 713.7C766.6 711.6 765.6 711.6 792 711.7L816 711.8L816.9 712.8L817.8 713.7L818 748.6C818.1 767.9 818.3 783.7 818.4 783.8C818.8 784.2 819.5 783.6 821.9 780.9C823.1 779.5 826.9 775.3 830.3 771.6C851.5 748.3 859.7 739.3 866.5 731.7C883.1 713.2 883.6 712.7 886 712C886.7 711.8 898.6 711.7 916.7 711.7C945.6 711.7 946.3 711.7 947.1 712.3C948.1 713.1 948.4 714.5 947.8 715.8C947.6 716.4 944.9 719.5 941.8 722.9C938.7 726.2 934.7 730.4 933 732.3C931.3 734.3 927.6 738.2 924.8 741.2C922.1 744.1 919 747.4 918 748.5C917 749.7 911.2 756 905.2 762.5C872.5 798 868.8 802 868.7 802.7C868.7 803.1 870 804.8 873.1 808.1C875.5 810.7 879.8 815.4 882.7 818.5C885.5 821.6 891.1 827.7 895.1 832C910.3 848.2 914 852.3 917.3 856C919.2 858.1 923.3 862.5 926.3 865.8C929.4 869.1 934.2 874.4 937 877.5C940.2 881.1 942.4 883.2 942.9 883.3C943.5 883.4 943.9 882.8 945.5 879.6C953.3 864.4 1010.4 749.3 1022.6 724.3C1026.4 716.4 1029.3 713.5 1034.6 712.2C1036.2 711.7 1039.9 711.7 1057 711.7C1080.3 711.7 1080.1 711.6 1083.7 714.3C1086.7 716.6 1088.1 718.8 1095.2 733.2C1098.9 740.7 1106.4 755.8 1111.8 766.8C1117.3 777.8 1125.4 794.2 1129.8 803.2C1134.3 812.1 1146 835.7 1155.8 855.4C1165.6 875.1 1173.7 891.7 1173.8 892.1C1174.1 893.3 1173.2 895 1171.9 895.5C1170.2 896.2 1119.5 896 1118.1 895.2C1116.7 894.5 1115.8 893.4 1114.9 891.3C1114.4 890.3 1112.5 886.4 1110.7 882.5C1108.8 878.6 1106.1 873.1 1104.8 870.2C1103.4 867.2 1100.8 861.8 1099 858C1097.2 854.2 1094.5 848.5 1093 845.3C1085.9 830.2 1076.8 811 1074.4 806C1073 803 1070.2 797.1 1068.2 793C1061.7 779.3 1056.9 769.8 1056.3 769.8C1055.8 769.8 1055.8 769.8 1053 775.8C1051.8 778.2 1049.2 783.8 1047 788.3C1042.8 797 1036.1 811.2 1031.8 820.3C1030.4 823.4 1028.1 828.4 1026.6 831.5C1025.1 834.6 1022 841.2 1019.7 846.2C1017.3 851.1 1013.3 859.7 1010.7 865.2C1008.1 870.7 1004.9 877.4 1003.6 880.2C1002.3 882.9 1000.3 887.2 999.1 889.7C996.9 894 996.8 894.2 995.2 895L993.5 895.8L940 895.7C882.8 895.6 885.4 895.7 883.5 894.1C882.7 893.4 872.8 882.6 867.5 876.7C854.5 862.3 839.6 845.9 835.8 841.8C833.8 839.6 830.8 836.3 829.2 834.5C824 828.6 819.3 823.7 818.8 823.7C818.1 823.7 818 827.9 818 860.5C818.1 896.2 818.2 893.9 816.1 895.2C815.3 895.8 813.6 895.8 791.8 895.8C779 895.8 768.2 895.8 767.8 895.7ZM605.8 854C611.1 852.6 615.2 849.6 617.1 845.6C618.4 842.9 619.1 838.8 618.7 836.1C617.7 830.1 615.1 826.4 610.1 823.9C605.6 821.6 606.2 821.7 573.5 821.7C551.1 821.7 544 821.8 543.7 822.1C543.2 822.6 543.2 853.7 543.7 854.3C544 854.6 551.1 854.7 573.7 854.7C602.3 854.7 603.3 854.6 605.8 854ZM603.2 779.5C605.8 778.9 608.6 777.3 610 775.8C613 772.4 614.1 766.4 612.6 761.9C611.3 758.1 609.2 755.7 605.4 754.1L603.2 753.2L573.6 753.1C548.7 753 544 753.1 543.7 753.4C543.4 753.8 543.3 757.4 543.4 766.9L543.5 779.8L555 780C575.5 780.3 600.9 780 603.2 779.5Z"/><path fill="#ff7417" d="M1017.1 895.6C1016.2 895.3 1015.3 894 1015.3 893.1C1015.3 892.3 1021.6 878.4 1024.5 872.7C1026 869.7 1026.7 868.2 1028.8 863.3C1029.5 861.8 1031.3 858 1032.8 854.8C1034.3 851.7 1036.2 847.8 1037 846.2C1037.8 844.5 1038.7 842.6 1039 841.8C1039.4 841.1 1041.1 837.5 1042.8 833.7C1044.6 830 1046 826.9 1046 826.8C1046 826.1 1054.9 808.1 1055.5 807.6C1057.2 806.2 1058.8 808.9 1065 823C1065.8 824.7 1068.1 829.7 1070.2 834C1072.2 838.3 1075.3 844.8 1077 848.5C1078.6 852.2 1080.8 856.8 1081.8 858.8C1082.9 860.9 1084.3 863.9 1085.1 865.7C1085.8 867.4 1087.8 871.8 1089.6 875.3C1092.8 882 1094.3 885.2 1096.1 889.7C1097.5 893.4 1097.5 893.5 1096.4 894.6L1095.5 895.6L1086 895.8C1074.1 896.1 1018 896 1017.1 895.6Z"/></symbol></defs></svg>
-<header class="nav pad">
+<div class="bar" id="bar" aria-hidden="true"></div>
+<header class="nav pad" id="nav">
   <div class="wrap">
-    <a class="brand" href="#inicio" aria-label="UBIKA, volver al inicio"><svg class="logo"><use href="#ub-i"/></svg><svg class="w" aria-hidden="true"><use href="#ub-w"/></svg></a>
-    <nav class="pills" aria-label="Secciones"><a href="#inicio" data-nav="recorrido">Recorrido</a><a href="#app" data-nav="app">La app</a><a href="#modulos" data-nav="modulos">Módulos</a><a href="#estandar" data-nav="estandar">Para quién</a><a href="#planes" data-nav="planes">Planes</a><a href="#preguntas" data-nav="preguntas">Preguntas</a></nav>
-    <div class="acts2"><a class="btn dark" href="#planes">Ver planes</a></div>
+    <a class="brand" href="#inicio" aria-label="UBIKA, volver al inicio"><svg class="logo"><use href="#ub-i"/></svg><svg class="word" aria-hidden="true"><use href="#ub-w"/></svg></a>
+    <nav class="links" aria-label="Secciones"><i aria-hidden="true"></i><a href="#inicio" data-nav="recorrido">Recorrido</a><a href="#app" data-nav="app">La app</a><a href="#modulos" data-nav="modulos">Módulos</a><a href="#estandar" data-nav="estandar">Para quién</a><a href="#planes" data-nav="planes">Planes</a><a href="#preguntas" data-nav="preguntas">Preguntas</a></nav>
+    <a class="btn dark" href="#planes">Ver planes</a>
   </div>
 </header>
 
@@ -292,75 +329,74 @@ footer .brand{box-shadow:none;background:none;padding:0;height:auto}
 <section class="film" id="recorrido" aria-label="Recorrido 3D por la bodega">
   <div class="stage">
     <canvas id="gl" tabindex="-1" aria-label="Modelo 3D de una bodega que se arma al bajar por la página"></canvas>
+    <div class="fade"></div>
     <div id="ov"></div>
     <div class="load" id="load"><span id="loadTxt">Cargando la bodega 3D…</span><i></i></div>
-    <nav class="rail" id="rail" aria-label="Pasos del recorrido"></nav>
-    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
-    <p class="hint" id="hint"><i data-lucide="move-3d"></i>Arrastra para girar la bodega</p>
+    <div class="dock" id="dock" role="group" aria-label="Pasos del recorrido"><button type="button" id="prev" aria-label="Paso anterior"><i data-lucide="arrow-left"></i></button><div class="now"><b id="nowT">Inicio</b><div class="segs" id="segs"></div></div><button type="button" id="next" aria-label="Paso siguiente"><i data-lucide="arrow-right"></i></button></div>
+    <p class="cue" id="cue"><i></i>Baja para armar la bodega</p>
+    <p class="hint"><i data-lucide="move-3d"></i>Arrastra para girar</p>
   </div>
 
   <div class="steps">
-    <article class="step" id="inicio" data-i="0"><div class="card">
-      <h1><svg class="lock" viewBox="0 0 1000 660" aria-label="UBIKA" role="img"><use href="#ub-i" x="317" y="0" width="366" height="394"/><use href="#ub-w" x="0" y="440" width="1000" height="214"/></svg></h1>
-      <p class="tag rv">Cada producto en su lugar.</p>
-      <p class="rv">La app de bodega que diseña tu nave en 3D, recibe, ubica, vende, prepara y despacha con sus documentos. Baja y mira cómo se arma la bodega, paso a paso.</p>
-      <div class="acts rv"><button class="btn dark" type="button" data-go="1"><i data-lucide="arrow-down"></i>Empezar el recorrido</button><a class="btn soft" href="#planes">Ver planes</a></div>
-      <div class="chips rv" data-c="0"></div>
-      <ul class="facts rv"><li><b>12</b> módulos</li><li><b>4</b> roles</li><li>Funciona <b>sin internet</b></li></ul>
+    <article class="step" id="inicio" data-i="0"><div class="hero">
+      <h1 class="split">Cada producto en su <em>lugar</em>.</h1>
+      <p class="rv">La app de bodega que diseña tu nave en 3D, recibe, ubica, vende, prepara y despacha con sus documentos. Baja y mírala armarse, paso a paso.</p>
+      <div class="acts rv"><button class="btn dark" type="button" data-go="1">Empezar el recorrido<i data-lucide="arrow-down"></i></button><a class="btn line" href="#planes">Ver planes</a></div>
+      <ul class="facts rv"><li><i data-lucide="layout-grid"></i>12 módulos</li><li><i data-lucide="users"></i>4 roles</li><li><i data-lucide="wifi-off"></i>Funciona sin internet</li></ul>
     </div></article>
 
     <article class="step" id="nave" data-i="1"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="ruler"></i></span><p class="kick">Paso 1<b>Diseño de la bodega</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="ruler"></i></span><p class="kick">Paso 1 de 9<b>Diseño de la bodega</b></p></div>
       <h2 class="rv">Primero, la nave a escala.</h2>
-      <p class="rv">Escribes ancho, largo y alto, y marcas los portones. UBIKA levanta los muros, marca la zona de recepción (REC) y la de despacho (DES) y deja la cuadrícula lista para trabajar.</p>
+      <p class="rv">Escribes ancho, largo y alto, y marcas los portones. UBIKA levanta los muros, marca la zona de recepción (REC) y la de despacho (DES) y deja la cuadrícula lista.</p>
       <div class="chips rv" data-c="1"></div>
     </div></article>
 
     <article class="step" id="racks" data-i="2"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="layers"></i></span><p class="kick">Paso 2<b>Racks y ubicaciones</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="layers"></i></span><p class="kick">Paso 2 de 9<b>Racks y ubicaciones</b></p></div>
       <h2 class="rv">Cada posición con nombre propio.</h2>
-      <p class="rv">Eliges tu rubro y UBIKA propone racks estándar; después los mueves a su lugar. Cada sección y altura recibe un código corto como <span class="mono">R3-S2-A2</span>, y la cota del pasillo se ajusta sola.</p>
+      <p class="rv">Eliges tu rubro y UBIKA propone racks estándar que mueves a su lugar. Cada sección y altura recibe un código corto como <span class="mono">R3-S2-A2</span>, y la cota del pasillo se ajusta sola.</p>
       <div class="chips rv" data-c="2"></div>
     </div></article>
 
     <article class="step" id="recepcion" data-i="3"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="package-check"></i></span><p class="kick">Paso 3<b>Recepción</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="package-check"></i></span><p class="kick">Paso 3 de 9<b>Recepción</b></p></div>
       <h2 class="rv">Llega el camión y entra con su orden.</h2>
       <p class="rv">Se recibe contra la orden de compra, por unidad o por bulto. Cada pallet queda en REC con su etiqueta LPN y la guía de entrada registrada.</p>
       <div class="chips rv" data-c="3"></div>
     </div></article>
 
     <article class="step" id="ubicar" data-i="4"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="map-pin"></i></span><p class="kick">Paso 4<b>Ubicar</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="map-pin"></i></span><p class="kick">Paso 4 de 9<b>Ubicar</b></p></div>
       <h2 class="rv">Cada pallet a la posición que le toca.</h2>
-      <p class="rv">UBIKA sugiere la ubicación según la rotación y el operario la confirma escaneando. Desde ahí el stock está en una posición exacta, no en algún lugar de la bodega.</p>
+      <p class="rv">UBIKA sugiere la ubicación según la rotación y el operario la confirma escaneando. Desde ahí el stock está en una posición exacta.</p>
       <div class="chips rv" data-c="4"></div>
       <p class="small rv">Pasa el cursor o toca un pallet para ver su ubicación y contenido.</p>
     </div></article>
 
     <article class="step" id="ventas" data-i="5"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="shopping-bag"></i></span><p class="kick">Paso 5<b>Ventas, caja y pedidos</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="shopping-bag"></i></span><p class="kick">Paso 5 de 9<b>Ventas, caja y pedidos</b></p></div>
       <h2 class="rv">La venta del mesón llega sola a bodega.</h2>
       <p class="rv">Cliente, productos y documento en tres pasos, con el stock a la vista. Al confirmar, el pedido aparece pendiente en el tablero de la bodega.</p>
       <div class="chips rv" data-c="5"></div>
     </div></article>
 
     <article class="step" id="picking" data-i="6"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="route"></i></span><p class="kick">Paso 6<b>Picking guiado</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="route"></i></span><p class="kick">Paso 6 de 9<b>Picking guiado</b></p></div>
       <h2 class="rv">Una ruta, sin volver sobre los pasos.</h2>
       <p class="rv">La lista se ordena por recorrido: rack, sección y altura. En cada parada se escanea la ubicación y el producto; lo preparado espera en su zona DES.</p>
       <div class="chips rv" data-c="6"></div>
     </div></article>
 
     <article class="step" id="calor" data-i="7"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="flame"></i></span><p class="kick">Paso 7<b>Layout y mapa de calor</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="flame"></i></span><p class="kick">Paso 7 de 9<b>Layout y mapa de calor</b></p></div>
       <h2 class="rv">Mira qué se mueve y dónde.</h2>
-      <p class="rv">Cada posición se pinta según cuánto sale de ella. Lo buscado se marca en celeste con un pin, y UBIKA avisa cuando lo que más sale está en altura.</p>
+      <p class="rv">Cada posición se pinta según cuánto sale de ella. Lo buscado se marca en celeste, y UBIKA avisa cuando lo que más sale está en altura.</p>
       <div class="chips rv" data-c="7"></div>
     </div></article>
 
     <article class="step" id="despacho" data-i="8"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="truck"></i></span><p class="kick">Paso 8<b>Despacho y documentos</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="truck"></i></span><p class="kick">Paso 8 de 9<b>Despacho y documentos</b></p></div>
       <h2 class="rv">Sale el camión, con sus papeles.</h2>
       <p class="rv">La carga se escanea al subir y se confirma. Salen la guía del camión, una guía por cliente y la factura o boleta de cada venta, solo por lo despachado.</p>
       <p class="note rv">Son documentos internos de UBIKA. Para validez ante el SII se emiten como DTE en un facturador certificado.</p>
@@ -368,51 +404,53 @@ footer .brand{box-shadow:none;background:none;padding:0;height:auto}
     </div></article>
 
     <article class="step" id="control" data-i="9"><div class="card">
-      <div class="head2 rv"><span class="tile"><i data-lucide="layout-dashboard"></i></span><p class="kick">Paso 9<b>Resumen y control</b></p></div>
+      <div class="top rv"><span class="tile"><i data-lucide="layout-dashboard"></i></span><p class="kick">Paso 9 de 9<b>Resumen y control</b></p></div>
       <h2 class="rv">Toda la bodega en una mirada.</h2>
-      <p class="rv">Stock por zona, ventas del día, pedidos por preparar, ocupación y exactitud en el inicio. Conteo cíclico, abastecimiento y alertas. Funciona sin internet y se sincroniza en modo nube.</p>
+      <p class="rv">Stock por zona, ventas del día, pedidos por preparar, ocupación y exactitud en el inicio. Conteo cíclico, abastecimiento y alertas, con o sin internet.</p>
       <div class="chips rv" data-c="9"></div>
-      <div class="acts rv"><a class="btn dark" href="#app"><i data-lucide="monitor-smartphone"></i>Ver la app por dentro</a><a class="btn soft" href="#planes">Ver planes</a></div>
+      <div class="acts rv"><a class="btn dark" href="#app">Ver la app por dentro<i data-lucide="arrow-right"></i></a></div>
     </div></article>
   </div>
 </section>
 
 <section class="sec pad" id="app" aria-labelledby="appT">
   <div class="wrap">
-    <div class="head"><h2 id="appT" class="rv">La app por dentro.</h2><p class="rv">Pantallas reales de UBIKA con datos de ejemplo. El mismo diseño en el computador del mesón, la tablet de la supervisora y el teléfono del operario, en modo claro u oscuro y con cuatro paletas de color.</p></div>
+    <div class="head"><h2 id="appT" class="split"><span class="eyebrow">La app</span>Por dentro, igual de simple.</h2><p class="rv">Pantallas reales de UBIKA con una bodega de ejemplo. El mismo diseño en el computador del mesón, la tablet de la supervisora y el teléfono del operario.</p></div>
     <div class="show">
-      <div class="tabs box" role="tablist" aria-label="Pantallas de la app" id="tabs"></div>
+      <div class="tabs" role="tablist" aria-label="Pantallas de la app" id="tabs"><span class="ind" aria-hidden="true"></span></div>
       <div class="screen rv">
-        <div class="win"><div class="bar" aria-hidden="true"><b></b><b></b><b></b><span id="winUrl">ubika · Bodega central</span></div><div class="view" id="view"></div></div>
+        <div class="win"><div class="wb" aria-hidden="true"><b></b><b></b><b></b><span id="winUrl">ubika · Inicio</span></div><div class="view" id="view" role="tabpanel" aria-labelledby="tab-resumen"></div></div>
         <div class="phone" aria-hidden="true"><img src="img/m-resumen.webp" alt="" loading="lazy"></div>
         <p class="cap" id="cap" aria-live="polite"></p>
       </div>
     </div>
     <div class="stats">
-      <div class="stat box"><b data-n="12">12</b><span>módulos en una sola app</span></div>
-      <div class="stat box"><b data-n="4">4</b><span>roles: administrador, supervisor, operario y vendedor</span></div>
-      <div class="stat box"><b data-n="5">5</b><span>formas de pago en el mesón</span></div>
-      <div class="stat box"><b data-n="4">4</b><span>paletas de color, con modo oscuro</span></div>
+      <div class="stat"><b data-n="12">12</b><span>módulos en una sola app</span></div>
+      <div class="stat"><b data-n="4">4</b><span>roles: administrador, supervisor, operario y vendedor</span></div>
+      <div class="stat"><b data-n="5">5</b><span>formas de pago en el mesón</span></div>
+      <div class="stat"><b data-n="0">0</b><span>instalaciones: se abre en el navegador</span></div>
     </div>
   </div>
 </section>
 
-<section class="sec pad" id="modulos" aria-labelledby="modT">
+<section class="sec pad" id="modulos" aria-labelledby="modT" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2 id="modT" class="rv">Una sola app, de la compra al camión.</h2><p class="rv">Los módulos siguen el camino de la mercadería. En el computador se ordenan en áreas (Inicio, Ventas, Entradas, Salidas, Inventario, Bodega 3D y Ajustes) y en el teléfono quedan en la barra inferior.</p></div>
+    <div class="head"><h2 id="modT" class="split"><span class="eyebrow">Módulos</span>De la compra al camión.</h2><p class="rv">Los módulos siguen el camino de la mercadería. En el computador se ordenan en áreas y en el teléfono quedan en la barra inferior.</p></div>
+    <div class="track" aria-hidden="true"><i id="trackI"></i></div>
     <ol class="flow" id="flow"></ol>
   </div>
 </section>
 
-<section class="sec pad" id="estandar" aria-labelledby="stdT">
+<section class="sec pad" id="estandar" aria-labelledby="stdT" style="padding-top:0">
+  <div class="marq" aria-hidden="true"><div id="marq"></div></div>
   <div class="wrap">
-    <div class="head"><h2 id="stdT" class="rv">Hecha para cualquier bodega.</h2><p class="rv">UBIKA no trae una bodega dibujada: eliges tu rubro, pones tus medidas, tus estructuras y tus productos. Por eso funciona igual en la trastienda de una tienda que en una nave con andenes.</p></div>
+    <div class="head"><h2 id="stdT" class="split"><span class="eyebrow">Para quién</span>Hecha para cualquier bodega.</h2><p class="rv">UBIKA no trae una bodega dibujada: eliges tu rubro y pones tus medidas, tus estructuras y tus productos. Funciona igual en una trastienda que en una nave con andenes.</p></div>
     <div class="std">
-      <div class="code box rv">
+      <div class="code rv">
         <h3>Códigos cortos que se leen solos</h3>
         <p>Cada posición se nombra por su rack, sección y altura. Se imprime en la etiqueta, se escanea en el piso y aparece igual en el picking.</p>
-        <div class="anat" aria-label="R3-S2-A2: rack 3, sección 2, altura 2"><div><b>R3</b><span>Rack 3 (la letra dice el tipo)</span></div><i>-</i><div><b>S2</b><span>Sección 2</span></div><i>-</i><div><b>A2</b><span>Altura 2 (A1 es el piso)</span></div></div>
-        <div class="zones"><span><b>P-12</b>posición de piso</span><span><b>REC</b>recepción</span><span><b>DES-1</b>despacho</span><span><b>LPN-000184</b>pallet</span></div>
+        <div class="anat" aria-label="R3-S2-A2: rack 3, sección 2, altura 2"><div><b>R3</b><span>Rack 3; la letra dice el tipo</span></div><i>-</i><div><b>S2</b><span>Sección 2</span></div><i>-</i><div><b>A2</b><span>Altura 2; A1 es el piso</span></div></div>
+        <div class="zones"><span><b>P-12</b>piso</span><span><b>REC</b>recepción</span><span><b>DES-1</b>despacho</span><span><b>LPN-000184</b>pallet</span></div>
         <div class="label" aria-label="Etiqueta de ubicación R3-S2-A2"><div><small>Bodega central · Rack selectivo</small><b>R3-S2-A2</b><small>Cemento y morteros</small></div><i aria-hidden="true"></i></div>
       </div>
       <div class="groups" id="groups"></div>
@@ -420,18 +458,18 @@ footer .brand{box-shadow:none;background:none;padding:0;height:auto}
   </div>
 </section>
 
-<section class="sec pad" id="planes" aria-labelledby="plT">
+<section class="sec pad" id="planes" aria-labelledby="plT" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2 id="plT" class="rv">Elige cómo empezar.</h2><p class="rv">Precio mensual por bodega, en pesos chilenos. Todos funcionan sin internet, se sincronizan en la nube y se pueden subir de plan sin perder lo cargado.</p></div>
+    <div class="head"><h2 id="plT" class="split"><span class="eyebrow">Planes</span>Elige cómo empezar.</h2><p class="rv">Precio mensual por bodega, en pesos chilenos. Todos funcionan sin internet, se sincronizan en la nube y se pueden subir de plan sin perder lo cargado.</p></div>
     <div class="plans" id="plans"></div>
     <p class="plnote">Pago anual: pagas 10 meses y usas 12. Valores netos, más IVA.</p>
   </div>
 </section>
 
-<section class="sec pad" id="preguntas" aria-labelledby="faqT">
+<section class="sec pad" id="preguntas" aria-labelledby="faqT" style="padding-top:0">
   <div class="wrap faq">
-    <h2 id="faqT" class="rv">Antes de empezar.</h2>
-    <div class="list box">
+    <h2 id="faqT" class="split"><span class="eyebrow">Preguntas</span>Antes de empezar.</h2>
+    <div>
       <details><summary>¿Necesito internet para usarla?</summary><p>No. UBIKA funciona en el navegador aunque se corte la conexión. En modo nube se sincroniza con los demás equipos cuando vuelve la señal.</p></details>
       <details><summary>¿Qué equipos sirven?</summary><p>Computador, tablet o teléfono con navegador. Para escanear, una pistola lectora de códigos o la cámara; para las etiquetas LPN, una impresora térmica de etiquetas; y una TV para el tablero de la bodega.</p></details>
       <details><summary>¿Sirve para mi tipo de bodega?</summary><p>Sí. Eliges tu rubro y UBIKA propone racks estándar que puedes ajustar: racks selectivos, estanterías, góndolas o cantilever, con tus medidas y tus productos.</p></details>
@@ -443,23 +481,24 @@ footer .brand{box-shadow:none;background:none;padding:0;height:auto}
   </div>
 </section>
 
-<section class="sec pad end" aria-labelledby="endT">
+<section class="pad end" aria-labelledby="endT">
   <div class="wrap box">
-    <div><h2 id="endT">Arma tu bodega en UBIKA.</h2><p>Diseña tu nave, ordena tus racks y despacha con sus documentos, todo en una sola app.</p></div>
-    <div class="acts"><a class="btn dark" href="#planes">Ver planes</a><button class="btn soft" type="button" data-go="1"><i data-lucide="rotate-ccw"></i>Ver el recorrido</button></div>
+    <div><h2 id="endT" class="split">Arma tu bodega en UBIKA.</h2><p class="rv">Diseña tu nave, ordena tus racks y despacha con sus documentos, todo en una sola app.</p></div>
+    <div class="acts"><a class="btn dark" href="#planes">Ver planes</a><button class="btn line" type="button" data-go="1"><i data-lucide="rotate-ccw"></i>Ver el recorrido</button></div>
   </div>
 </section>
 </main>
 
-<footer class="pad"><div class="wrap"><span class="brand"><svg class="logo"><use href="#ub-i"/></svg><svg class="w" aria-hidden="true" style="width:74px;height:16px"><use href="#ub-w"/></svg></span><span>Escenas 3D ilustrativas. Pantallas reales de la app; productos, clientes y cantidades son de ejemplo.</span></div></footer>
+<footer class="pad"><div class="wrap"><span class="brand"><svg class="logo" style="width:22px;height:24px"><use href="#ub-i"/></svg><svg class="word" aria-hidden="true" style="width:64px;height:14px"><use href="#ub-w"/></svg></span><span>Escenas 3D ilustrativas. Pantallas reales de la app; productos, clientes y cantidades son de ejemplo.</span></div></footer>
 
 <aside class="sheet" id="sheet" role="dialog" aria-labelledby="shT" hidden>
-  <button class="x" type="button" id="shX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-  <div class="head2"><span class="tile" id="shI"></span><p class="kick" id="shK"></p></div>
+  <button class="x" type="button" id="shX" aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <div class="top"><span class="tile" id="shI"></span><p class="kick" id="shK"></p></div>
   <h3 id="shT"></h3>
   <div id="shB"></div>
-  <nav><button class="btn soft" type="button" id="shP">Anterior</button><button class="btn dark" type="button" id="shN">Siguiente punto</button></nav>
+  <nav><button class="btn line" type="button" id="shP"><i data-lucide="arrow-left"></i>Anterior</button><button class="btn dark" type="button" id="shN">Siguiente<i data-lucide="arrow-right"></i></button></nav>
 </aside>
+<div class="zoom" id="zoom" hidden><img alt=""></div>
 <div class="tip" id="tip" hidden></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -480,8 +519,8 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 let seed = 42; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
 const root = document.documentElement;
-const isDark = () => root.dataset.theme === 'dark' || (root.dataset.theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
-const icons = () => { try { window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 2 } }); } catch (e) {} };
+const isDark = () => false;
+const icons = () => { try { window.lucide && lucide.createIcons({ attrs: { 'stroke-width': 1.9 } }); } catch (e) {} };
 
 /* ---------- la nave (metros): 36 × 24, muros de 8 m, portón de recepción a la izquierda y de despacho a la derecha ---------- */
 const LV = [0, 1.75, 3.35, 4.95], RZ = [-10.4, -6.1, -5.0, -0.7], X0 = -12, BAY = 2.7;
@@ -493,9 +532,9 @@ const ICONS = ['sparkles', 'ruler', 'layers', 'package-check', 'map-pin', 'shopp
 const CH = [
   { u0: 0, pins: [{ ref: [2, 1], p: [-6.6, 6.9, -0.4] }, { ref: [3, 0], p: [-12, 5.6, 12.2] }, { ref: [5, 0], p: [-15, 2.2, 2.6] }, { ref: [7, 0], p: [6.9, 2.4, -0.1] }] },
   { u0: .45, pins: [
-    { k: 'Diseño de la bodega', t: 'Medidas de la nave', d: 'Ingresas ancho, largo y alto, y aparece el piso con sus muros a escala. Funciona igual para una trastienda que para una nave con varios andenes.', li: ['Asistente de medidas con plano previo', 'Muros exteriores en gris estándar', 'Superficie calculada al instante'], img: 'medidas', cap: 'Medidas de la nave', p: [0, 8.3, -12] },
+    { k: 'Diseño de la bodega', t: 'Medidas de la nave', d: 'Ingresas ancho, largo y alto, y aparece el piso con sus muros a escala. Funciona igual para una trastienda que para una nave con varios andenes.', li: ['Asistente de medidas con plano previo', 'Muros exteriores en gris estándar', 'Superficie calculada al instante'], img: 'medidas', cap: 'Medidas de la nave, con plano previo', p: [0, 8.3, -12] },
     { k: 'Diseño de la bodega', t: 'Portones y zonas', d: 'Marcas por dónde entra y sale la carga. La zona de recepción (REC) y las de despacho (DES-1, DES-2…) quedan marcadas para ordenar el flujo desde el primer día.', li: ['Portones en cualquier muro', 'Zonas REC y DES con su código', 'Posiciones de piso P-1, P-2…'], img: 'racks', cap: 'Configuración: bodega, zonas y racks', p: [12, 5.5, 12.2] },
-    { k: 'Diseño de la bodega', t: 'Planta, imán y cotas', d: 'Cambias entre la vista 3D y la planta 2D. La cuadrícula con imán ayuda a ubicar todo y las cotas muestran las distancias reales.', li: ['Vista 3D y planta 2D', 'Cuadrícula con imán', 'Cotas en metros'], img: 'editor', cap: 'Editor de la bodega 3D', p: [-19.6, .4, 0] }] },
+    { k: 'Diseño de la bodega', t: 'Planta, imán y cotas', d: 'Cambias entre la vista 3D y la planta 2D. La cuadrícula con imán ayuda a ubicar todo y las cotas muestran las distancias reales.', li: ['Vista 3D y planta 2D', 'Cuadrícula con imán y deshacer', 'Cotas en metros'], img: 'editor', cap: 'Editor de la bodega 3D con cotas en metros', p: [-19.6, .4, 0] }] },
   { u0: .55, pins: [
     { k: 'Racks y ubicaciones', t: 'Racks por secciones y alturas', d: 'Eliges tu rubro y UBIKA propone racks estándar: selectivos de pallets, estanterías, góndolas y cantilever. Cada uno con secciones, alturas, capacidad por posición y las familias que guarda.', li: ['Racks estándar por rubro', 'El orden de la lista es el recorrido de picking', 'Alinear, repartir, duplicar y girar'], img: 'layout', cap: 'Layout: rack R1 por sección y altura', p: [-1.2, 6.9, -6.1] },
     { k: 'Racks y ubicaciones', t: 'Cada posición tiene su código', d: 'Rack, sección y altura forman un código corto como R3-S2-A2. Es el mismo que se escanea en el piso, se imprime en la etiqueta y aparece en las listas de picking.', li: ['R = rack, S = sección, A = altura', 'A1 es el nivel de piso o de picking', 'Las etiquetas antiguas (R03-S02-A2) se siguen leyendo'], p: slotP(2, 1, 1, 0, .9) },
@@ -517,95 +556,120 @@ const CH = [
     { k: 'Picking guiado', t: 'Escaneo en cada parada', d: 'En cada parada se escanea la ubicación y el producto o LPN, y se confirma la cantidad. Si falta algo, queda registrado con su motivo.', li: ['Ubicación, producto o LPN', 'Faltantes con motivo', 'Stock descontado al confirmar'], p: slotP(3, 6, 0, 0, 1.8, -.62) },
     { k: 'Picking guiado', t: 'A la zona de despacho', d: 'Lo preparado queda en su zona DES y el pedido pasa a Completo, listo para cargar.', li: ['Zona DES por pedido', 'Pedido completo en el tablero', 'Listo para cargar y documentar'], p: [11.3, 1.8, 9.6] }] },
   { u0: .38, pins: [
-    { k: 'Mapa de calor', t: 'Calor de salidas', d: 'Cada posición se pinta según cuánto sale de ella: más clara, más movimiento. El violeta no se confunde con los colores de los racks.', li: ['Filtro por producto, familia u ocupación', 'Vista normal, ocupación o calor', 'Pasa el cursor sobre un pallet para ver su dato'], img: 'calor', cap: 'Calor de salidas por ubicación', p: slotP(3, 7, 0, 1, 1.5) },
+    { k: 'Mapa de calor', t: 'Calor de salidas', d: 'Cada posición se pinta según cuánto sale de ella: más clara, más movimiento. El violeta no se confunde con los colores de los racks.', li: ['Filtro por producto, familia u ocupación', 'Vista normal, ocupación o calor', 'Pasa el cursor sobre un pallet para ver su dato'], img: 'calor', cap: 'Calor de salidas por posición', p: slotP(3, 7, 0, 1, 1.5) },
     { k: 'Mapa de calor', t: 'Ranking ABC', d: 'Ubicaciones y productos ordenados por salidas, con su clase A, B o C. Así se decide qué acercar al despacho y qué subir.', li: ['Clase A, B o C por producto', 'Ranking de ubicaciones', 'Base para reordenar la bodega'], p: [8.6, 9.2, -0.7] },
     { k: 'Mapa de calor', t: 'Aviso de altura', d: 'Si lo que más sale está en un nivel alto, UBIKA lo avisa: bajarlo ahorra viajes de grúa y tiempo de picking.', li: ['Detecta productos A en altura', 'Sugiere una posición más baja'], p: slotP(3, 5, 3, 1, 1.4) },
-    { k: 'Buscar', t: 'Buscar y encontrar', d: 'Escribes un producto o un código (o presionas Ctrl K) y la bodega 3D lo marca en celeste con un pin y su ubicación exacta.', li: ['Búsqueda por producto, código o LPN', 'Pin celeste en la vista 3D'], img: 'buscar', cap: 'Ubicación buscada en la bodega 3D', p: slotP(1, 4, 1, 0, 3.4, .1) }] },
+    { k: 'Buscar', t: 'Buscar y encontrar', d: 'Escribes un producto, un código o un LPN (o presionas Ctrl K) y ves su stock por ubicación y por pallet. En la bodega 3D lo buscado se marca en celeste.', li: ['Búsqueda por producto, código o LPN', 'Stock total, por ubicación y por LPN', 'Pin celeste en la vista 3D'], img: 'buscar', cap: 'Buscar stock: por ubicación y por LPN', p: slotP(1, 4, 1, 0, 3.4, .1) }] },
   { u0: .4, pins: [
     { k: 'Despacho', t: 'Carga escaneada', d: 'Cada pedido o pallet se escanea al subir al camión. Al confirmar, se genera la guía, se descuenta lo que salió y los pedidos pasan a Despachado.', li: ['Guía del camión con patente y chofer', 'Solo se documenta lo cargado', 'Despacho directo, sin pedido, cuando hace falta'], img: 'despacho', cap: 'Despacho: carga del camión', p: [12, 4.4, 18] },
-    { k: 'Documentos', t: 'Factura, boleta y guía', d: 'Salen la factura o boleta de cada venta con neto, IVA 19 % y referencias, y una guía de despacho por cliente. Cada documento tiene su correlativo.', li: ['Guías, facturas y boletas en un solo lugar', 'Imprimibles desde la app', 'Documentos internos: para el SII, DTE en facturador certificado'], img: 'factura', cap: 'Factura emitida al despachar', p: [12, 7.2, 13.2] }] },
+    { k: 'Documentos', t: 'Factura, boleta y guía', d: 'Salen la factura o boleta de cada venta con neto, IVA 19 % y referencias, y una guía de despacho por cliente. Cada documento tiene su correlativo.', li: ['Guías, facturas y boletas en un solo lugar', 'Imprimibles desde la app', 'Documentos internos: para el SII, DTE en facturador certificado'], img: 'guias', cap: 'Documentos: guías, facturas y boletas', p: [12, 7.2, 13.2] }] },
   { u0: .2, pins: [
     { k: 'Control', t: 'Conteo cíclico', d: 'Cuentas por zona, rack o familia sin cerrar la bodega. El operario escanea y cuenta; el supervisor revisa las diferencias y aprueba los ajustes con un motivo.', li: ['Conteo por zona, rack o familia', 'Exactitud de inventario en el inicio', 'Ajustes con motivo'], img: 'conteo', cap: 'Conteo cíclico', p: [-1.2, 6.9, -6.1] },
-    { k: 'Abastecimiento', t: 'Qué reponer', d: 'Muestra qué productos hay que reponer por familia y sucursal, y arma la orden de compra al proveedor para recibirla después en el andén.', li: ['Sugerencia de compra', 'Orden de compra en un clic', 'Se recibe contra la misma orden'], p: [-12, 5.6, 12.2] },
+    { k: 'Abastecimiento', t: 'Qué reponer', d: 'Muestra qué productos hay que reponer por familia y sucursal, y arma la orden de compra al proveedor para recibirla después en el andén.', li: ['Quiebres y bajo el punto de reorden', 'Orden de compra sugerida', 'Se recibe contra la misma orden'], img: 'abastecimiento', cap: 'Abastecimiento por producto', p: [-12, 5.6, 12.2] },
     { k: 'Control', t: 'Con o sin internet', d: 'UBIKA funciona en el navegador sin conexión. En modo nube, los equipos de la bodega, el mesón y la oficina ven lo mismo.', li: ['Funciona sin internet', 'Sincronización en modo nube', 'Exportar a Excel y respaldo JSON'], p: [0, 18.5, 0] },
     { k: 'Control', t: 'El inicio de la bodega', d: 'Al entrar, cada día: stock en bodega con las zonas REC, DES y fuera de ubicación, ventas del día, pedidos por preparar, ocupación, exactitud, entradas y salidas, y la actividad reciente.', li: ['Hoy, 7 días o 30 días', 'Stock por familia', 'Alertas y actividad reciente'], img: 'resumen', cap: 'Inicio de UBIKA', p: [-17.6, 6.7, -3] }] }
 ];
 CH.forEach(c => c.pins.forEach(p => { if (p.ref) Object.assign(p, Object.fromEntries(Object.entries(CH[p.ref[0]].pins[p.ref[1]]).filter(([k]) => k !== 'p'))); }));
 
+
 /* ---------- la app por dentro ---------- */
 const SCREENS = [
-  ['resumen', 'layout-dashboard', 'Inicio', '<b>Inicio.</b> Stock en bodega con sus zonas REC, DES y fuera de ubicación, ventas del día, pedidos por preparar, ocupación y la actividad reciente.'],
-  ['venta', 'shopping-bag', 'Ventas', '<b>Ventas.</b> Cliente, productos y documento en tres pasos, con neto, IVA y total. Al confirmar, el pedido llega a bodega.'],
+  ['resumen', 'layout-dashboard', 'Inicio', '<b>Inicio.</b> Stock en bodega con sus zonas REC, DES y fuera de ubicación, ventas del día, pedidos por preparar, ocupación, exactitud y la actividad reciente.'],
+  ['venta', 'shopping-bag', 'Ventas', '<b>Ventas.</b> Cliente, productos y documento en tres pasos, con neto, IVA y total. Avisa si no hay stock suficiente antes de prometer.'],
   ['pedidos2', 'clipboard-list', 'Pedidos', '<b>Pedidos.</b> Cada venta crea su pedido. Estados de pendiente a despachado, con operario y avance del picking.'],
   ['recepcion2', 'package-check', 'Recepción', '<b>Recepción.</b> Contra la orden de compra; cada pallet recibe su LPN y queda en REC hasta ubicarlo.'],
   ['picking2', 'route', 'Picking', '<b>Picking guiado.</b> Ir a la ubicación, escanearla, escanear el producto o LPN e ingresar la cantidad.'],
-  ['layout', 'layers', 'Layout', '<b>Layout.</b> Cada rack por sección y altura, con su ocupación, y las vistas normal, ocupación y calor de salidas.'],
+  ['bodega3d', 'box', 'Bodega 3D', '<b>Bodega 3D.</b> La nave con sus racks, recorrible en 3D o en planta 2D, con vista general y fachada.'],
+  ['calor', 'flame', 'Mapa de calor', '<b>Mapa de calor.</b> Cada posición en violeta según sus salidas de los últimos días, por líneas o por cantidad.'],
   ['despacho', 'truck', 'Despacho', '<b>Despacho.</b> Se escanean los pedidos o LPN al subir al camión y se confirma con su guía.'],
+  ['guias', 'file-text', 'Documentos', '<b>Documentos.</b> Guías de despacho, guías de entrada, facturas y boletas, cada uno con su correlativo.'],
   ['conteo', 'clipboard-check', 'Conteo', '<b>Conteo cíclico.</b> Por zona, rack o familia; el supervisor aprueba las diferencias con un motivo.'],
-  ['racks', 'settings', 'Ajustes', '<b>Ajustes.</b> Rubro y racks estándar, bodega y racks, familias, empresa y documentos, datos local o nube.']
+  ['abastecimiento', 'shopping-cart', 'Abastecimiento', '<b>Abastecimiento.</b> Quiebres, bajo el punto de reorden y órdenes de compra sugeridas por producto.']
 ];
-$('#tabs').innerHTML = SCREENS.map(([f, ic, t], i) => `<button type="button" role="tab" id="tab-${f}" aria-selected="${i ? 'false' : 'true'}" aria-controls="view" data-s="${i}"><span class="tile"><i data-lucide="${ic}"></i></span>${t}</button>`).join('');
+$('#tabs').insertAdjacentHTML('beforeend', SCREENS.map(([f, ic, t], i) => `<button type="button" role="tab" id="tab-${f}" aria-selected="${i ? 'false' : 'true'}" aria-controls="view" tabindex="${i ? -1 : 0}" data-s="${i}"><i data-lucide="${ic}"></i>${t}</button>`).join(''));
 $('#view').innerHTML = SCREENS.map(([f, , t], i) => `<img src="img/${f}.webp" alt="Pantalla de ${t} en UBIKA" ${i ? 'loading="lazy"' : ''} class="${i ? '' : 'on'}">`).join('');
-$('#view').setAttribute('role', 'tabpanel');
 let scr = 0;
-function showScreen(i) { scr = i; $$('#tabs button').forEach((b, k) => b.setAttribute('aria-selected', k === i ? 'true' : 'false')); $$('#view img').forEach((im, k) => im.classList.toggle('on', k === i)); $('#cap').innerHTML = SCREENS[i][3]; $('#winUrl').textContent = 'ubika · ' + SCREENS[i][2]; }
-$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) showScreen(+b.dataset.s); });
-$('#tabs').addEventListener('keydown', e => { if (!/Arrow(Up|Down|Left|Right)/.test(e.key)) return; e.preventDefault(); const n = SCREENS.length, d = /Up|Left/.test(e.key) ? -1 : 1; showScreen((scr + d + n) % n); $$('#tabs button')[scr].focus(); });
-showScreen(0);
+function showScreen(i) {
+  scr = i; const tb = $$('#tabs button');
+  tb.forEach((b, k) => { b.setAttribute('aria-selected', k === i ? 'true' : 'false'); b.tabIndex = k === i ? 0 : -1; });
+  $('#tabs .ind').style.transform = `translateY(${tb[i].offsetTop}px)`;
+  $('#view').setAttribute('aria-labelledby', 'tab-' + SCREENS[i][0]);
+  $$('#view img').forEach((im, k) => im.classList.toggle('on', k === i)); $('#cap').innerHTML = SCREENS[i][3]; $('#winUrl').textContent = 'ubika · ' + SCREENS[i][2];
+}
+$('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { showScreen(+b.dataset.s); stopAuto(); } });
+$('#tabs').addEventListener('keydown', e => { if (!/Arrow(Up|Down|Left|Right)/.test(e.key)) return; e.preventDefault(); const n = SCREENS.length, d = /Up|Left/.test(e.key) ? -1 : 1; showScreen((scr + d + n) % n); $$('#tabs button')[scr].focus(); stopAuto(); });
+/* avanza solo mientras se mira la sección, hasta que la persona elige una pantalla */
+let autoT = null; const stopAuto = () => { clearInterval(autoT); autoT = -1; };
+if (!reduce) { const scrIO = new IntersectionObserver(es => es.forEach(e => { if (autoT === -1) return; clearInterval(autoT); autoT = e.isIntersecting ? setInterval(() => showScreen((scr + 1) % SCREENS.length), 4200) : null; }), { threshold: .45 }); scrIO.observe($('.screen')); }
 
 /* ---------- secciones de texto ---------- */
 const FLOW = [
   ['Entra', 'package-plus', [['Abastecimiento', 'Qué reponer y la orden de compra.'], ['Recepción', 'Contra la orden, con guía de entrada.'], ['Etiquetas LPN', 'Una por pallet o bulto.']]],
   ['Se guarda', 'warehouse', [['Ubicar', 'Posición sugerida y escaneada.'], ['Pallets', 'Cada LPN con su contenido.'], ['Layout y calor', 'Ocupación y salidas por posición.'], ['Conteo cíclico', 'Ajustes con su motivo.']]],
   ['Se vende', 'shopping-bag', [['Ventas y caja', 'Boleta o factura, cinco formas de pago.'], ['Clientes', 'Con RUT, giro y dirección.'], ['Pedidos', 'Nacen de cada venta.']]],
-  ['Sale', 'truck', [['Picking', 'Por recorrido, escaneando.'], ['Despacho', 'Carga confirmada en el camión.'], ['Guías y documentos', 'Guías, facturas y boletas con su correlativo.']]],
+  ['Sale', 'truck', [['Picking', 'Por recorrido, escaneando.'], ['Despacho', 'Carga confirmada en el camión.'], ['Documentos', 'Guías, facturas y boletas con su correlativo.']]],
   ['Se controla', 'layout-dashboard', [['Inicio', 'Stock, ventas, pedidos y alertas.'], ['Tablero para TV', 'La bodega a pantalla completa.'], ['Bodega 3D', 'La nave y sus racks a escala.'], ['Usuarios y roles', 'Cada uno ve lo suyo.']]]
 ];
-$('#flow').innerHTML = FLOW.map(([h, ic, li]) => `<li class="box rv"><h3><span class="tile"><i data-lucide="${ic}"></i></span>${h}</h3><ul>${li.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul></li>`).join('');
+$('#flow').innerHTML = FLOW.map(([h, ic, li]) => `<li class="rv"><h3><span class="tile"><i data-lucide="${ic}"></i></span>${h}</h3><ul>${li.map(([b, s]) => `<li><b>${b}</b><span>${s}</span></li>`).join('')}</ul></li>`).join('');
+const RUBROS = ['Materiales de construcción', 'Ferreterías', 'Distribuidoras', 'Repuestos', 'Alimentos y bebidas', 'Tiendas con trastienda', 'Venta por internet'];
+$('#marq').innerHTML = [...RUBROS, ...RUBROS].map(r => `<span>${r}</span>`).join('');
 const GROUPS = [
-  ['Rubros', 'store', ['Materiales de construcción', 'Ferreterías', 'Distribuidoras', 'Repuestos', 'Alimentos y bebidas', 'Tiendas con trastienda']],
-  ['Estructuras', 'layers', ['Rack selectivo', 'Estanterías', 'Góndolas', 'Cantilever', 'Posiciones de piso', 'Mesón de atención']],
-  ['Equipos', 'monitor-smartphone', ['Computador', 'Tablet', 'Teléfono', 'Pistola lectora', 'Impresora de etiquetas', 'TV para el tablero']],
+  ['Rubros', 'store', ['Construcción', 'Ferreterías', 'Distribuidoras', 'Repuestos', 'Alimentos']],
+  ['Estructuras', 'layers', ['Rack selectivo', 'Estanterías', 'Góndolas', 'Cantilever', 'Piso']],
+  ['Equipos', 'monitor-smartphone', ['Computador', 'Tablet', 'Teléfono', 'Pistola lectora', 'Impresora de etiquetas', 'TV']],
   ['Roles', 'users', ['Administrador', 'Supervisor', 'Operario', 'Vendedor']]
 ];
-$('#groups').innerHTML = GROUPS.map(([h, ic, li]) => `<div class="box rv"><h3><span class="tile"><i data-lucide="${ic}"></i></span>${h}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
+$('#groups').innerHTML = GROUPS.map(([h, ic, li]) => `<div class="rv"><h3><i data-lucide="${ic}"></i>${h}</h3><ul>${li.map(x => `<li>${x}</li>`).join('')}</ul></div>`).join('');
 const PLANS = [
-  { n: 'Bodega', pr: '$39.990', lim: '1 bodega · hasta 3 usuarios', d: 'Para ordenar la bodega y saber dónde está cada cosa.', li: ['Diseño 3D de la nave y sus racks', 'Maestro de productos y stock por ubicación', 'Recepción con guía de entrada', 'Ubicar con código de posición', 'Picking guiado por recorrido', 'Despacho con guía', 'Conteo cíclico con ajustes', 'Etiquetas LPN', 'Sin internet y sincronizada en la nube'] },
-  { n: 'Operación', hot: 1, pr: '$89.990', lim: '1 bodega · hasta 10 usuarios', d: 'Para vender en el mesón y despachar desde la misma app.', li: ['Todo lo de Bodega, y además:', 'Ventas y caja con clientes', 'Pedidos desde cada venta', 'Factura, boleta y guías internas', 'Layout y mapa de calor con ABC', 'Abastecimiento y órdenes de compra', 'Pallets con su contenido', 'Usuarios por rol', 'Tablero de pedidos para TV'] },
-  { n: 'Empresa', pr: '$179.990', lim: 'Hasta 3 bodegas · usuarios sin límite', d: 'Para varias bodegas o sucursales que trabajan conectadas.', li: ['Todo lo de Operación, y además:', 'Varias bodegas y sucursales', 'Abastecimiento por sucursal', 'Alertas de stock', 'Importar productos y ubicaciones', 'Respaldo y exportación Excel o JSON', 'Bodega adicional: $49.990 + IVA al mes'] }
+  { n: 'Bodega', pr: 39990, lim: '1 bodega · hasta 3 usuarios', d: 'Para ordenar la bodega y saber dónde está cada cosa.', li: ['Diseño 3D de la nave y sus racks', 'Maestro de productos y stock por ubicación', 'Recepción con guía de entrada', 'Ubicar con código de posición', 'Picking guiado por recorrido', 'Despacho con guía', 'Conteo cíclico con ajustes', 'Etiquetas LPN', 'Sin internet y sincronizada en la nube'] },
+  { n: 'Operación', hot: 1, pr: 89990, lim: '1 bodega · hasta 10 usuarios', d: 'Para vender en el mesón y despachar desde la misma app.', li: ['Todo lo de Bodega, y además:', 'Ventas y caja con clientes', 'Pedidos desde cada venta', 'Factura, boleta y guías internas', 'Layout y mapa de calor con ABC', 'Abastecimiento y órdenes de compra', 'Pallets con su contenido', 'Usuarios por rol', 'Tablero de pedidos para TV'] },
+  { n: 'Empresa', pr: 179990, lim: 'Hasta 3 bodegas · usuarios sin límite', d: 'Para varias bodegas o sucursales que trabajan conectadas.', li: ['Todo lo de Operación, y además:', 'Varias bodegas y sucursales', 'Abastecimiento por sucursal', 'Alertas de stock', 'Importar productos y ubicaciones', 'Respaldo y exportación Excel o JSON', 'Bodega adicional: $49.990 + IVA al mes'] }
 ];
-$('#plans').innerHTML = PLANS.map(p => `<article class="plan box rv${p.hot ? ' hot' : ''}"><span class="badge"${p.hot ? '' : ' style="visibility:hidden" aria-hidden="true"'}>Recomendado</span><h3>${p.n}</h3><p>${p.d}</p><p class="price">${p.pr}<span>+ IVA al mes</span></p><p class="lim">${p.lim}</p><ul>${p.li.map(x => `<li${/y además/.test(x) ? ' class="all"' : ''}>${x}</li>`).join('')}</ul></article>`).join('');
+const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
+$('#plans').innerHTML = PLANS.map(p => `<article class="plan rv${p.hot ? ' hot' : ''}">${p.hot ? '<span class="badge">Recomendado</span>' : ''}<h3>${p.n}</h3><p>${p.d}</p><p class="price"><b data-pr="${p.pr}">${clp(p.pr)}</b><span>+ IVA al mes</span></p><p class="lim">${p.lim}</p><ul>${p.li.map(x => `<li${/y además/.test(x) ? ' class="all"' : ''}>${x}</li>`).join('')}</ul></article>`).join('');
+$$('.price b').forEach(b => b.style.fontWeight = 'inherit');
 
-/* ---------- pasos, riel y fichas ---------- */
+/* ---------- pasos, control y fichas ---------- */
 const steps = $$('.step'), N = steps.length;
-$('#rail').innerHTML = NAMES.map((n, i) => `<button type="button" data-go="${i}"><span>${n}</span><b></b></button>`).join('');
+$('#segs').innerHTML = NAMES.map(() => '<span><i></i></span>').join('');
 $$('.chips').forEach(el => { const c = +el.dataset.c; el.innerHTML = CH[c].pins.map((p, i) => `<button type="button" data-c="${c}" data-p="${i}">${p.t}</button>`).join(''); });
 let lenis = null;
-function scrollToY(y) { if (lenis) lenis.scrollTo(y, { duration: 1.4 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
-function goTo(i) { const s = steps[i], r = s.getBoundingClientRect(), u = i ? .5 : .2; scrollToY(r.top + scrollY - innerHeight * .55 + u * r.height); }
+function scrollToY(y) { if (lenis) lenis.scrollTo(y, { duration: 1.5 }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' }); }
+function goTo(i) { i = clamp(i, 0, N - 1); const s = steps[i], r = s.getBoundingClientRect(), u = i ? .5 : .2; scrollToY(r.top + scrollY - innerHeight * .55 + u * r.height); }
 document.addEventListener('click', e => {
   const g = e.target.closest('[data-go]'); if (g) { goTo(+g.dataset.go); return; }
   const c = e.target.closest('[data-p]'); if (c) { openPin(+c.dataset.c, +c.dataset.p, true); return; }
-  const a = e.target.closest('a[href^="#"]'); if (a && lenis) { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: -76, duration: 1.4 }); history.replaceState(null, '', a.getAttribute('href')); } }
+  const z = e.target.closest('.shot img'); if (z) { const zm = $('#zoom'); zm.querySelector('img').src = z.src; zm.querySelector('img').alt = z.alt; zm.hidden = false; requestAnimationFrame(() => zm.classList.add('open')); return; }
+  if (e.target.closest('#zoom')) { const zm = $('#zoom'); zm.classList.remove('open'); setTimeout(() => { zm.hidden = true; }, 300); return; }
+  const a = e.target.closest('a[href^="#"]'); if (a && lenis) { const t = document.getElementById(a.getAttribute('href').slice(1)); if (t) { e.preventDefault(); lenis.scrollTo(t, { offset: a.getAttribute('href') === '#inicio' ? 0 : -76, duration: 1.5 }); history.replaceState(null, '', a.getAttribute('href')); } }
 });
+$('#next').onclick = () => goTo(curC + 1);
+$('#prev').onclick = () => goTo(curC - 1);
 
 const sheet = $('#sheet'); let open = null;
 function openPin(c, i, fromChip) {
   const P = CH[c].pins[i]; open = { c, i };
-  $('#shK').innerHTML = `${NAMES[c] === 'Inicio' ? 'UBIKA' : 'Paso ' + c}<b>${esc(P.k)}</b>`; $('#shT').textContent = P.t;
-  $('#shI').innerHTML = `<i data-lucide="${ICONS[c] === 'sparkles' ? 'sparkles' : ICONS[c]}"></i>`;
+  $('#shK').innerHTML = `${c ? 'Paso ' + c + ' de 9' : 'UBIKA'}<b>${esc(P.k)}</b>`; $('#shT').textContent = P.t;
+  $('#shI').innerHTML = `<i data-lucide="${ICONS[c]}"></i>`;
   $('#shB').innerHTML = `<p>${esc(P.d)}</p>${P.li ? `<ul>${P.li.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${P.img ? `<figure class="shot"><div><b></b><b></b><b></b><span>${esc(P.cap)}</span></div><img src="img/${P.img}.webp" alt="${esc(P.cap)}" loading="lazy"${/^m-/.test(P.img) ? ' style="max-height:440px;object-fit:cover;object-position:top"' : ''}></figure>` : ''}`;
   icons();
   const n = CH[c].pins.length; $('#shP').hidden = n < 2; $('#shN').hidden = n < 2;
-  sheet.hidden = false; sheet.scrollTop = 0;
+  if (sheet.hidden) { sheet.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => sheet.classList.add('open'))); }
+  sheet.scrollTop = 0;
   if (fromChip && curC !== c) goTo(c);
   pinEls.forEach(p => p.el.classList.toggle('on', p.c === c && p.i === i));
 }
-function closeSheet() { sheet.hidden = true; open = null; pinEls.forEach(p => p.el.classList.remove('on')); }
+function closeSheet() { if (!open) return; open = null; sheet.classList.remove('open'); setTimeout(() => { if (!open) sheet.hidden = true; }, 420); pinEls.forEach(p => p.el.classList.remove('on')); }
 $('#shX').onclick = closeSheet;
 $('#shN').onclick = () => open && openPin(open.c, (open.i + 1) % CH[open.c].pins.length);
 $('#shP').onclick = () => open && openPin(open.c, (open.i - 1 + CH[open.c].pins.length) % CH[open.c].pins.length);
-addEventListener('keydown', e => { if (e.key === 'Escape' && open) closeSheet(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const zm = $('#zoom'); if (!zm.hidden) { zm.click(); return; } if (open) closeSheet(); return; }
+  if (/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '') || e.altKey || e.ctrlKey || e.metaKey) return;
+  const fr = $('.film').getBoundingClientRect(); if (fr.top > innerHeight * .3 || fr.bottom < innerHeight * .7) return;
+  if (e.key === 'ArrowRight' || e.key === 'j') { e.preventDefault(); goTo(curC + 1); }
+  if (e.key === 'ArrowLeft' || e.key === 'k') { e.preventDefault(); goTo(curC - 1); }
+});
 
 const ov = $('#ov'), pinEls = [];
 CH.forEach((ch, c) => ch.pins.forEach((P, i) => {
@@ -616,10 +680,19 @@ CH.forEach((ch, c) => ch.pins.forEach((P, i) => {
 let curC = -1;
 icons();
 
+/* ---------- títulos que entran palabra por palabra ---------- */
+$$('.split').forEach(h => {
+  const walk = n => { [...n.childNodes].forEach(ch => {
+    if (ch.nodeType === 3) { const frag = document.createDocumentFragment(); ch.textContent.split(/(\s+)/).forEach(t => { if (!t) return; if (/^\s+$/.test(t)) frag.append(t); else { const w = document.createElement('span'); w.className = 'w'; const s = document.createElement('span'); s.textContent = t; w.append(s); frag.append(w); } }); ch.replaceWith(frag); }
+    else if (ch.nodeType === 1 && !ch.classList.contains('eyebrow')) walk(ch);
+  }); };
+  walk(h);
+});
+
 /* ---------- movimiento: scroll suave (Lenis) y apariciones (GSAP) ---------- */
 if (!reduce && window.Lenis) {
   try {
-    lenis = new Lenis({ lerp: .11, smoothWheel: true });
+    lenis = new Lenis({ lerp: .1, smoothWheel: true });
     if (window.gsap) { gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0); }
     else { const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf); }
     if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
@@ -627,17 +700,31 @@ if (!reduce && window.Lenis) {
 }
 if (!reduce && window.gsap && window.ScrollTrigger) {
   gsap.registerPlugin(ScrollTrigger);
-  gsap.from('.step:first-child .lock use', { y: 40, opacity: 0, duration: 1.1, ease: 'expo.out', stagger: .15, delay: .15 });
-  gsap.from('.step:first-child .rv', { y: 22, opacity: 0, duration: .9, ease: 'power3.out', stagger: .08, delay: .45 });
-  steps.slice(1).forEach(s => gsap.from($$('.rv', s), { y: 26, opacity: 0, duration: .8, ease: 'power3.out', stagger: .07, scrollTrigger: { trigger: s, start: 'top 82%', toggleActions: 'play none none reverse' } }));
-  $$('.sec').forEach(sec => { const items = $$('.rv', sec); if (items.length) gsap.from(items, { y: 34, opacity: 0, duration: .9, ease: 'power3.out', stagger: .06, scrollTrigger: { trigger: sec, start: 'top 78%' } }); });
-  $$('.stat b[data-n]').forEach(b => { const o = { v: 0 }, n = +b.dataset.n; gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 90%' }, onUpdate: () => { b.textContent = Math.round(o.v); } }); });
-  gsap.from('.phone', { y: 80, rotate: 4, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.screen', start: 'top 70%' } });
-}
-/* píldora activa en la barra según la sección a la vista */
-{ const navs = $$('.pills a'), map = { recorrido: 'recorrido', app: 'app', modulos: 'modulos', estandar: 'estandar', planes: 'planes', preguntas: 'preguntas' };
-  const navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navs.forEach(a => a.classList.toggle('on', a.dataset.nav === map[e.target.id])); }), { rootMargin: '-45% 0px -50% 0px' });
-  ['recorrido', 'app', 'modulos', 'estandar', 'planes', 'preguntas'].forEach(id => navIO.observe(document.getElementById(id))); }
+  const E = 'expo.out';
+  gsap.from('.hero h1 .w>span', { yPercent: 110, duration: 1.2, ease: E, stagger: .06, delay: .2 });
+  gsap.from('.hero .rv', { y: 20, opacity: 0, duration: 1, ease: E, stagger: .08, delay: .5 });
+  gsap.from('.nav', { y: -20, opacity: 0, duration: 1, ease: E, delay: .1 });
+  steps.slice(1).forEach(s => gsap.from($$('.rv', s), { y: 22, opacity: 0, duration: .9, ease: E, stagger: .06, scrollTrigger: { trigger: s, start: 'top 80%', toggleActions: 'play none none reverse' } }));
+  $$('.sec h2.split, .end h2.split').forEach(h => gsap.from($$('.w>span', h), { yPercent: 110, duration: 1.1, ease: E, stagger: .05, scrollTrigger: { trigger: h, start: 'top 85%' } }));
+  $$('.sec, .end').forEach(sec => { const items = $$('.rv', sec); if (items.length) gsap.from(items, { y: 30, opacity: 0, duration: 1, ease: E, stagger: .06, scrollTrigger: { trigger: items[0], start: 'top 88%' } }); });
+  $$('.stat b[data-n]').forEach(b => { const o = { v: 0 }, n = +b.dataset.n; if (!n) return; gsap.to(o, { v: n, duration: 1.8, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 90%' }, onUpdate: () => { b.textContent = Math.round(o.v); } }); });
+  $$('.price b[data-pr]').forEach(b => { const o = { v: 0 }, n = +b.dataset.pr; gsap.to(o, { v: n, duration: 1.6, ease: 'power3.out', scrollTrigger: { trigger: b, start: 'top 92%' }, onUpdate: () => { b.textContent = clp(Math.round(o.v / 10) * 10); }, onComplete: () => { b.textContent = clp(n); } }); });
+  gsap.from('.phone', { y: 90, rotate: 5, opacity: 0, duration: 1.4, ease: E, scrollTrigger: { trigger: '.screen', start: 'top 70%' } });
+  gsap.from('.win', { clipPath: 'inset(8% 8% 8% 8% round 18px)', duration: 1.4, ease: E, scrollTrigger: { trigger: '.screen', start: 'top 80%' } });
+  const fl = $$('#flow>li');
+  gsap.to('#trackI', { scaleX: 1, ease: 'none', scrollTrigger: { trigger: '#flow', start: 'top 85%', end: 'bottom 55%', scrub: .6, onUpdate: st => fl.forEach((li, k) => li.classList.toggle('lit', st.progress >= k / (fl.length - 1) - .02)) } });
+  gsap.from('.label', { rotate: -8, y: 30, opacity: 0, duration: 1.3, ease: E, scrollTrigger: { trigger: '.label', start: 'top 92%' } });
+} else { $$('#flow>li').forEach(li => li.classList.add('lit')); $('#trackI').style.transform = 'scaleX(1)'; }
+
+/* barra: se esconde al bajar, vuelve al subir; píldora activa que se desliza; progreso de lectura arriba */
+{ const nav = $('#nav'), bar = $('#bar'), links = $$('.links a'), ind = $('.links i'); let lastY = scrollY;
+  const moveInd = a => { if (!a) { ind.style.opacity = 0; return; } ind.style.opacity = 1; ind.style.width = a.offsetWidth + 'px'; ind.style.transform = `translateX(${a.offsetLeft}px)`; };
+  const onScroll = () => { const y = scrollY; nav.classList.toggle('solid', y > 10); if (Math.abs(y - lastY) > 6) { nav.classList.toggle('up', y > lastY && y > 400 && !open); lastY = y; } bar.style.transform = `scaleX(${(y / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4)})`; };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  const navIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const a = links.find(x => x.dataset.nav === e.target.id); links.forEach(x => x.classList.toggle('on', x === a)); moveInd(a); } }), { rootMargin: '-45% 0px -50% 0px' });
+  ['recorrido', 'app', 'modulos', 'estandar', 'planes', 'preguntas'].forEach(id => navIO.observe(document.getElementById(id)));
+  addEventListener('resize', () => moveInd(links.find(x => x.classList.contains('on')))); }
+requestAnimationFrame(() => showScreen(0));
 
 /* ---------- 3D ---------- */
 const T3 = window.THREE, canvas = $('#gl');
@@ -655,7 +742,7 @@ const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: C
 const B = (w, h, d) => new THREE.BoxGeometry(w, h, d);
 const add = (par, geo, mat, x = 0, y = 0, z = 0, sh = true) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = sh; par.add(m); return m; };
 const PALS = {
-  light: { bg: '#f1f1f2', halo: '#ffffff', apron: '#cfd2d6', lines: '#ffffff', slab: '#c9ccd1', blue: '#d4e3fa', grid: '#2f6fe0', wall: '#dfe1e5', door: '#b4b8bf', post: '#1f3b63', hemi: .32, sun: 1.45, exp: .9 },
+  light: { bg: '#ffffff', halo: '#ffffff', apron: '#eef0f3', lines: '#ffffff', slab: '#e3e5e9', blue: '#e3edfd', grid: '#2f6fe0', wall: '#eceef1', door: '#c6cad0', post: '#1f3b63', hemi: .42, sun: 1.3, exp: .95 },
   dark: { bg: '#0f0f11', halo: '#25252b', apron: '#1c1c21', lines: '#4a4a52', slab: '#34343b', blue: '#16294a', grid: '#78a4ff', wall: '#46464e', door: '#55555e', post: '#3566c4', hemi: .35, sun: 1.5, exp: .95 }
 };
 let PAL = isDark() ? PALS.dark : PALS.light;
@@ -1106,7 +1193,7 @@ function pick(x, y, touch) {
 }
 
 /* ---------- avance por scroll ---------- */
-const film = $('.film'), rail = $$('#rail button'), prog = $('#progBar');
+const film = $('.film'), segs = $$('#segs i'), nowT = $('#nowT'), cue = $('#cue');
 function readT() { const vh = innerHeight; let T = 0; for (const s of steps) { const r = s.getBoundingClientRect(); T += clamp((vh * .55 - r.top) / r.height); } return Math.min(T, N - .0001); }
 const effT = T => T >= 1 ? T : T < .5 ? 9.75 : lerp(9.75, 1, io(win(T, .5, 1)));
 const proj = new THREE.Vector3();
@@ -1120,18 +1207,18 @@ function frame(now) {
   const fr = film.getBoundingClientRect(); if (fr.bottom < 0 || fr.top > innerHeight) { if (open) closeSheet(); return; }
   const T = readT(); Ts = reduce ? T : Ts + (T - Ts) * (1 - Math.pow(.0008, Math.min(.25, (now - lastS) / 1000))); lastS = now; if (Math.abs(T - Ts) < 1e-4) Ts = T;
   const time = reduce ? 12 : now / 1000, E = effT(Ts), c = Math.min(N - 1, Math.floor(Ts));
-  if (c !== curC) { curC = c; rail.forEach((b, i) => { b.classList.toggle('on', i === c); if (i === c) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); yawT = 0; pitT = 0; if (open && open.c !== c) closeSheet(); }
-  prog.style.transform = `scaleX(${(Ts / N).toFixed(4)})`;
+  if (c !== curC) { curC = c; nowT.textContent = NAMES[c]; $('#prev').disabled = c === 0; $('#next').disabled = c === N - 1; yawT = 0; pitT = 0; if (open && open.c !== c) closeSheet(); }
+  segs.forEach((s, k) => { s.style.transform = `scaleX(${clamp(Ts - k).toFixed(3)})`; }); cue.style.opacity = (1 - win(Ts, .3, .5)).toFixed(2);
   if (mouse && !drag && now - mouse.t < 60) pick(mouse.x, mouse.y, false);
   else if (!mouse && tipUntil && now > tipUntil) { tipUntil = 0; hoverI = -1; tip.hidden = true; }
   if (mouse && now - mouse.t > 2500 && !tip.hidden) { tip.hidden = true; hoverI = -1; }
-  { const cr = steps[c].querySelector('.card').getBoundingClientRect(); cb = cr.bottom > 0 && cr.top < innerHeight ? cr : null; }
+  { const cr = steps[c].querySelector('.card,.hero').getBoundingClientRect(); cb = cr.bottom > 0 && cr.top < innerHeight ? cr : null; }
   updCam(Ts, time); cam.updateMatrixWorld();
   updScene(E, time);
   R.render(scene, cam);
   LBL.forEach(l => { const vis = E >= l.a && E <= l.b; if (!vis) { l.el.hidden = true; return; } if (place(l.el, l.p, 0, 0)) l.el.style.transform += ' translate(-50%,-50%)'; });
   const u = Ts - c;
-  pinEls.forEach(p => { const act = p.c === c && u >= CH[c].u0 && (c > 0 || Ts < .5); if (!act) { p.el.hidden = true; return; } const P = p.P.p; place(p.el, typeof P === 'function' ? P() : P, -22, -22); });
+  pinEls.forEach(p => { const act = p.c === c && u >= CH[c].u0 && (c > 0 || Ts < .5); if (!act) { p.el.hidden = true; p.shown = false; return; } const P = p.P.p; place(p.el, typeof P === 'function' ? P() : P, -22, -22); if (!p.el.hidden && !p.shown) { p.shown = true; p.el.classList.remove('pop'); void p.el.offsetWidth; p.el.classList.add('pop'); } });
 }
 addEventListener('scroll', () => { if (!tip.hidden && !tipUntil) { tip.hidden = true; hoverI = -1; } mouse = null; }, { passive: true });
 requestAnimationFrame(frame);
