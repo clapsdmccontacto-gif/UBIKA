@@ -369,6 +369,8 @@ a{color:inherit}button{font:inherit;color:inherit}img{max-width:100%}
 .plan li.all::before{background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E") center/11px no-repeat}
 .plan.hot li.all::before{background-color:#0f0f10}
 .plnote{margin:24px 0 0;color:var(--muted);font-size:14px;text-align:center}
+.plact{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 16px;margin:28px auto 0;max-width:860px;padding:18px 24px;border-radius:16px;background:var(--s1);text-align:center;font-size:15px;color:var(--muted)}
+.plact b{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-weight:600}.plact b svg{width:18px;height:18px;color:var(--c1)}
 @media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}.plan>p{min-height:0}}
 
 /* preguntas */
@@ -596,6 +598,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   <div class="wrap">
     <div class="head"><h2 id="plT" class="split"><span class="eyebrow">Planes</span>Elige cómo empezar.</h2><p class="rv">Licencia mensual por bodega, en pesos chilenos. Cada plan trae su instalador para Windows y una clave para tu empresa; todos funcionan sin internet y quedan en línea al conectarse.</p></div>
     <div class="plans" id="plans"></div>
+    <p class="plact rv"><b><i data-lucide="key-round"></i>Activación única por empresa: $49.990 + IVA</b><span>Incluye el espacio en línea de tu empresa, la instalación y la carga inicial de tus productos.</span></p>
     <p class="plnote">Pago anual: pagas 10 meses y usas 12. Valores netos, más IVA. La clave se entrega con el instalador del plan; los celulares entran desde el navegador.</p>
   </div>
 </section>
@@ -616,6 +619,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
       <details><summary>¿Cómo llegan los pedidos?</summary><p>Se crean en la app con cliente, destino y productos, o se importan desde una planilla CSV con el N° de pedido, el cliente, el destino, el código y la cantidad. Así se pueden traer desde tu sistema de ventas o tu tienda en línea.</p></details>
       <details><summary>¿UBIKA emite facturas o boletas?</summary><p>No. UBIKA se dedica a la bodega: entradas, etiquetas, ubicaciones, pedidos y despachos con su guía. Las facturas y boletas se siguen emitiendo en tu sistema de ventas o facturador.</p></details>
       <details><summary>¿Cómo cargo mis productos y ubicaciones?</summary><p>Uno por uno en el maestro de productos, o con las plantillas de Excel de productos y de stock inicial en el plan Empresa, que además exporta todo a Excel.</p></details>
+      <details><summary>¿Hay un cobro inicial?</summary><p>Sí, una activación única de $49.990 + IVA por empresa. Con ella se crea el espacio en línea de tu empresa en la base de datos, se instala UBIKA en tus equipos y se cargan tus productos y ubicaciones. Se paga una sola vez, aunque después cambies de plan.</p></details>
       <details><summary>¿Puedo cambiar de plan?</summary><p>Sí. Instalas el plan nuevo, lo activas con su clave y restauras el último respaldo desde Archivo → Restaurar un respaldo: productos, ubicaciones, usuarios y movimientos quedan iguales. En Empresa, cada bodega extra cuesta $39.990 + IVA al mes.</p></details>
       <details><summary>¿Quién ve qué?</summary><p>Cada usuario entra con su clave y su rol: Administrador, Supervisor u Operario, y solo ve lo que le corresponde. El administrador los crea desde el computador o el celular. Bodega permite hasta 3 usuarios, Operación hasta 10 y Empresa sin límite.</p></details>
     </div>
