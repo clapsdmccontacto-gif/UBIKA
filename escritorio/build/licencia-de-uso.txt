@@ -1,0 +1,13 @@
+﻿LICENCIA DE USO DE UBIKA
+
+1. UBIKA se entrega con una clave de licencia para el plan contratado (Bodega, Operación o Empresa). La clave activa el programa en el computador donde se ingresa.
+
+2. La clave es personal de la empresa que contrató el plan. No debe publicarse ni entregarse a terceros.
+
+3. UBIKA guarda los datos en este computador y una copia de cada documento, movimiento y respaldo en la carpeta Documentos. La empresa es responsable de respaldar esa carpeta (por ejemplo, copiándola a un disco externo o a la nube).
+
+4. Las facturas, boletas y guías que emite UBIKA son documentos internos. Para validez tributaria ante el SII deben emitirse como DTE en un facturador certificado.
+
+5. UBIKA se entrega tal cual, sin garantías adicionales a las acordadas por escrito con la empresa.
+
+Al continuar, acepta estas condiciones.

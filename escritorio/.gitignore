@@ -1,0 +1,6 @@
+node_modules/
+dist/
+salida/
+secret.js
+plan.json
+app/index.html

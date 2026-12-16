@@ -1,0 +1,9 @@
+{
+  "name": "ubika-desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UBIKA para Windows: instaladores de los planes Bodega, Operación y Empresa",
+  "main": "main.js",
+  "scripts": { "construir": "node construir.js" },
+  "devDependencies": { "electron": "^44.12.2", "electron-builder": "^26.18.0", "resedit": "^2.0.3" }
+}
