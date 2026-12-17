@@ -13,6 +13,9 @@
 -- =====================================================================
 
 create extension if not exists pgcrypto with schema extensions;
+-- funciones internas de las reglas de seguridad: en un esquema que la API no publica
+create schema if not exists ubika;
+grant usage on schema ubika to authenticated, service_role;
 
 -- ---------- tablas ----------
 create table if not exists public.empresas (
@@ -99,20 +102,20 @@ returns text language sql immutable as $$
 $$;
 
 -- empresa y rol del usuario conectado
-create or replace function public.mi_empresa()
+create or replace function ubika.mi_empresa()
 returns uuid language sql stable security definer set search_path = public as $$
   select m.empresa_id from public.miembros m join public.empresas e on e.id = m.empresa_id
   where m.user_id = auth.uid() and m.activo and e.activa
 $$;
-create or replace function public.mi_rol()
+create or replace function ubika.mi_rol()
 returns text language sql stable security definer set search_path = public as $$
   select rol from public.miembros where user_id = auth.uid() and activo
 $$;
 
-alter table public.eventos alter column empresa_id set default public.mi_empresa();
+alter table public.eventos alter column empresa_id set default ubika.mi_empresa();
 
 -- la sesión solo lee y escribe si el equipo con que entró sigue activo (no se liberó)
-create or replace function public.equipo_ok()
+create or replace function ubika.equipo_ok()
 returns boolean language sql stable security definer set search_path = public as $$
   select exists (select 1 from public.miembros m join public.dispositivos d on d.id = m.dispositivo_id
                  where m.user_id = auth.uid() and m.activo and d.activo and d.empresa_id = m.empresa_id)
@@ -151,7 +154,7 @@ end $$;
 -- Lo llama la app del celular al entrar.
 create or replace function public.registrar_equipo(p_tipo text, p_huella text, p_nombre text default null)
 returns uuid language plpgsql security definer set search_path = public as $$
-declare emp uuid := public.mi_empresa(); v_id uuid;
+declare emp uuid := ubika.mi_empresa(); v_id uuid;
 begin
   if emp is null then raise exception 'SESION: usuario sin empresa activa'; end if;
   v_id := public._registrar_equipo(emp, p_tipo, p_huella, p_nombre);
@@ -163,8 +166,8 @@ end $$;
 create or replace function public.liberar_equipo(p_id uuid)
 returns void language plpgsql security definer set search_path = public as $$
 begin
-  if coalesce(public.mi_rol(), '') not in ('admin', 'equipo') then raise exception 'PERMISO: solo el administrador libera equipos'; end if;
-  update public.dispositivos set activo = false where id = p_id and empresa_id = public.mi_empresa();
+  if coalesce(ubika.mi_rol(), '') not in ('admin', 'equipo') then raise exception 'PERMISO: solo el administrador libera equipos'; end if;
+  update public.dispositivos set activo = false where id = p_id and empresa_id = ubika.mi_empresa();
   if not found then raise exception 'EQUIPO: no existe en su empresa'; end if;
 end $$;
 
@@ -231,22 +234,22 @@ alter table public.dispositivos enable row level security;
 alter table public.eventos      enable row level security;
 
 drop policy if exists empresas_ver on public.empresas;
-create policy empresas_ver on public.empresas for select to authenticated using (id = public.mi_empresa());
+create policy empresas_ver on public.empresas for select to authenticated using (id = ubika.mi_empresa());
 
 drop policy if exists miembros_ver on public.miembros;
-create policy miembros_ver on public.miembros for select to authenticated using (empresa_id = public.mi_empresa());
+create policy miembros_ver on public.miembros for select to authenticated using (empresa_id = ubika.mi_empresa());
 
 drop policy if exists dispositivos_ver on public.dispositivos;
 create policy dispositivos_ver on public.dispositivos for select to authenticated
-  using (empresa_id = public.mi_empresa() and public.mi_rol() in ('admin', 'equipo'));
+  using (empresa_id = ubika.mi_empresa() and ubika.mi_rol() in ('admin', 'equipo'));
 
 -- Movimientos: leer y agregar solo en su empresa y desde un equipo activado. Sin update ni delete.
 drop policy if exists eventos_ver on public.eventos;
 create policy eventos_ver on public.eventos for select to authenticated
-  using (empresa_id = public.mi_empresa() and public.equipo_ok());
+  using (empresa_id = ubika.mi_empresa() and ubika.equipo_ok());
 drop policy if exists eventos_agregar on public.eventos;
 create policy eventos_agregar on public.eventos for insert to authenticated
-  with check (empresa_id = public.mi_empresa() and public.equipo_ok());
+  with check (empresa_id = ubika.mi_empresa() and ubika.equipo_ok());
 
 -- licencias: sin políticas, nadie la lee desde la app (solo funciones y el panel de Supabase).
 
@@ -256,7 +259,29 @@ grant select on public.empresas, public.miembros, public.dispositivos to authent
 grant select, insert on public.eventos to authenticated;
 revoke execute on function public._registrar_equipo(uuid, text, text, text), public.nueva_empresa(text, text, text) from public, anon, authenticated;
 grant execute on function public._registrar_equipo(uuid, text, text, text), public.nueva_empresa(text, text, text) to service_role;
-grant execute on function public.registrar_equipo(text, text, text), public.liberar_equipo(uuid), public.mi_empresa(), public.mi_rol() to authenticated;
+grant execute on function public.registrar_equipo(text, text, text), public.liberar_equipo(uuid), ubika.mi_empresa(), ubika.mi_rol() to authenticated;
 -- permisos explícitos: funciona aunque el proyecto no dé acceso automático a las tablas nuevas
-grant execute on function public.equipo_ok(), public.plan_limites(text), public.clave_hash(text) to authenticated, service_role;
+grant execute on function ubika.equipo_ok(), public.plan_limites(text), public.clave_hash(text) to authenticated, service_role;
 grant all on public.empresas, public.licencias, public.miembros, public.dispositivos, public.eventos to service_role;
+
+-- ---------- endurecer permisos (incluye el cambio 002) ----------
+-- 1. funciones con ruta de búsqueda fija
+alter function public.plan_limites(text) set search_path = public;
+alter function public.clave_hash(text) set search_path = public, extensions;
+
+-- 2. nadie sin sesión ejecuta funciones de UBIKA; los triggers no se llaman desde la API
+revoke execute on function public._bodega_valida(), public._cupo_usuarios() from public, anon, authenticated;
+revoke execute on function ubika.mi_empresa(), ubika.mi_rol(), ubika.equipo_ok(), public.registrar_equipo(text, text, text),
+  public.liberar_equipo(uuid), public.plan_limites(text), public.clave_hash(text) from public, anon;
+grant execute on function ubika.mi_empresa(), ubika.mi_rol(), ubika.equipo_ok(), public.registrar_equipo(text, text, text),
+  public.liberar_equipo(uuid) to authenticated;
+grant execute on function public.plan_limites(text), public.clave_hash(text) to service_role;
+do $$ begin
+  if exists (select 1 from pg_proc where proname = 'rls_auto_enable' and pronamespace = 'public'::regnamespace) then
+    execute 'revoke execute on function public.rls_auto_enable() from public, anon, authenticated';
+  end if;
+end $$;
+
+-- 3. índices de las llaves foráneas
+create index if not exists licencias_empresa on public.licencias (empresa_id);
+create index if not exists miembros_dispositivo on public.miembros (dispositivo_id);

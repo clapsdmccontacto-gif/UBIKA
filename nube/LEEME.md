@@ -60,3 +60,18 @@ Se probó contra un Supabase local: PostgreSQL 16, PostgREST 12, autenticación 
   - El usuario crea un pedido, y el computador lo recibe y lo guarda en Documentos.
   - Sin señal, el pedido queda en cola y sube solo.
   - El administrador libera el celular y elimina al usuario.
+- **Plan Empresa con dos bodegas (13 comprobaciones):**
+  - Cada bodega sincroniza sus propios datos.
+  - El mismo computador ocupa un solo cupo.
+  - El celular elige la bodega al entrar y no mezcla datos.
+
+Las pruebas de la API y las del computador con el celular se repitieron contra el proyecto real, ya endurecido, con empresas de prueba que se borraron al terminar.
+
+## Seguridad del proyecto
+
+- **Registro público de cuentas cerrado:** solo las funciones del servidor crean usuarios.
+- **Reglas internas apartadas:** las funciones de las reglas de seguridad (`mi_empresa`, `mi_rol`, `equipo_ok`) viven en el esquema `ubika`, que la API no publica.
+- **Lo que la app puede llamar:** solo `registrar_equipo` y `liberar_equipo`.
+- **Sin sesión no se ejecuta nada.**
+- **Asesor de seguridad de Supabase:** quedan solo los avisos esperados (esas dos funciones y la tabla `licencias`, que a propósito no se puede leer desde la app).
+- **Cambios en un proyecto con datos:** se aplican con los archivos de `cambios/`, en orden. `esquema.sql` ya los incluye para instalaciones nuevas.
