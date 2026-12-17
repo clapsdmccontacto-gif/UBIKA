@@ -257,3 +257,6 @@ grant select, insert on public.eventos to authenticated;
 revoke execute on function public._registrar_equipo(uuid, text, text, text), public.nueva_empresa(text, text, text) from public, anon, authenticated;
 grant execute on function public._registrar_equipo(uuid, text, text, text), public.nueva_empresa(text, text, text) to service_role;
 grant execute on function public.registrar_equipo(text, text, text), public.liberar_equipo(uuid), public.mi_empresa(), public.mi_rol() to authenticated;
+-- permisos explícitos: funciona aunque el proyecto no dé acceso automático a las tablas nuevas
+grant execute on function public.equipo_ok(), public.plan_limites(text), public.clave_hash(text) to authenticated, service_role;
+grant all on public.empresas, public.licencias, public.miembros, public.dispositivos, public.eventos to service_role;
