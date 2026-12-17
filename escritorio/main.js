@@ -1,6 +1,6 @@
 'use strict';
 /* UBIKA escritorio: licencia, ventana principal, carpetas de documentos y respaldos. */
-const { app, BrowserWindow, ipcMain, Menu, shell, dialog, session, safeStorage } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, shell, dialog, session, safeStorage, net } = require('electron');
 const path = require('path');
 const fs = require('fs');
 const lic = require('./lic');
@@ -115,7 +115,8 @@ ipcMain.handle('nube:activar', async () => {
   if (!NUBE) return { error: 'Esta versión no tiene servidor configurado' };
   const l = licenciaValida(); if (!l) return { error: 'Licencia no válida' };
   try {
-    const r = await fetch(NUBE.url.replace(/\/+$/, '') + '/functions/v1/activar', {
+    /* net.fetch usa la red de Chromium: respeta el proxy configurado en Windows */
+    const r = await net.fetch(NUBE.url.replace(/\/+$/, '') + '/functions/v1/activar', {
       method: 'POST', headers: { apikey: NUBE.key, Authorization: 'Bearer ' + NUBE.key, 'Content-Type': 'application/json' },
       body: JSON.stringify({ clave: l.key, huella: huellaEquipo(), nombre: require('os').hostname() })
     });
